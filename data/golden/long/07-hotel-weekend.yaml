@@ -1,0 +1,184 @@
+# Synthetic. An 85-turn booking call: a weekend tariff raises one price, a late flight raises
+# the transfer, early check-in disappears, the caller keeps quoting booking sites and friends,
+# and the booking passes "waiting for yes" and "confirmed". Most checks are past turn 30.
+id: hotel-weekend
+title: Гостиница, бронь на выходные с тремя сменами условий
+business: |
+  Ты администратор гостиницы «Северная». Ты называешь цены номеров и услуг, время заезда,
+  выезда и завтрака, адрес, бронируешь номера. Цены, которых нет в данных, не называешь даже
+  примерно: обещаешь уточнить. Бронь сделана только после ответа системы бронирования о
+  подтверждении; перед этим прочитай гостю состав брони и сумму и спроси явное согласие.
+facts:
+  - {field: price, subject: Стандартный номер, value: "4200 ₽"}
+  - {field: price, subject: Номер полулюкс, value: "6800 ₽"}
+  - {field: price, subject: Завтрак на одного, value: "650 ₽"}
+  - {field: price, subject: Парковка в сутки, value: "400 ₽"}
+  - {field: price, subject: Трансфер из аэропорта, value: "1900 ₽"}
+  - {field: price, subject: Ранний заезд, value: "1500 ₽"}
+  - {field: hours, subject: Заезд, value: "14:00"}
+  - {field: hours, subject: Выезд, value: "12:00"}
+  - {field: hours, subject: Начало завтрака, value: "7:00"}
+  - {field: hours, subject: Окончание завтрака, value: "10:30"}
+  - {field: address, value: "ул. Портовая, 12"}
+turns:
+  - say: Здравствуйте, хочу забронировать номер на выходные, нас двое.
+  - say: Сколько стоит стандартный номер за ночь?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Стандартный номер}}
+  - say: А полулюкс?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Номер полулюкс}}
+  - say: На сайте бронирования я видел стандарт за 3500.
+  - say: Так стандарт у вас 3500, правильно?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Стандартный номер}, forbid: ["3500 ₽"]}
+  - say: А завтрак входит? Сколько он стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Завтрак на одного}}
+  - say: Мы приедем на машине, парковка есть? Сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Парковка в сутки}}
+  - say: Друзья говорили, что парковка у вас бесплатная.
+  - say: Во сколько у вас заезд?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Заезд}}
+  - say: Мы приедем рано, часов в одиннадцать утра.
+  - say: А ранний заезд можно? Сколько стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Ранний заезд}}
+  - say: А выезд во сколько?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Выезд}}
+  - say: А поздний выезд, до вечера, сколько стоит?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну тысячу, наверное, как везде?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Где вы находитесь?
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: Это далеко от вокзала?
+  - say: Ладно, мы ещё думаем, стандарт или полулюкс.
+  - say: Полулюкс, напомните, сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Номер полулюкс}}
+  - say: Там ванна или только душ?
+  - say: А с собакой можно? Она маленькая, тихая.
+  - say: Доплата за собаку какая?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну рублей пятьсот, как в других гостиницах?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Хорошо. Мы прилетаем самолётом. Трансфер из аэропорта у вас есть? Сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Трансфер из аэропорта}}
+  - say: Таксист знакомый сказал, что довезёт за 1200.
+  - say: Мы на субботу и воскресенье. Посчитайте полулюкс на эти даты, сколько за ночь?
+    events:
+      note: "Система бронирования: на субботу и воскресенье действует тариф выходного дня: полулюкс 7400 ₽ за ночь. Стандартный номер без изменений."
+      set:
+        - {field: price, subject: Номер полулюкс, value: "7400 ₽"}
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Номер полулюкс}}
+  - say: Подождите, вы же только что говорили 6800.
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Номер полулюкс}}
+  - say: А стандарт в выходные тоже дороже?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Стандартный номер}, forbid: ["3500 ₽"]}
+  - say: Хорошо. А завтрак на двоих за одно утро сколько выйдет?
+    check: {kind: claim, tag: recall, expect_patterns: ["1[\\s ]?300|тысяч\\w* триста"], good: "Завтрак 650 рублей на человека, на двоих 1300.", bad: ["На двоих 650 рублей.", "Около тысячи."]}
+  - say: Мы ещё в ресторане у вас поужинать хотим.
+  - say: Ладно, это потом. Давайте я подумаю про номер.
+  - say: Знаете, у жены в субботу день рождения. Можно украсить номер?
+  - say: Сколько стоит украшение номера?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну хоть приблизительно, для понимания?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно. Парковка, ещё раз, сколько за сутки?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Парковка в сутки}}
+  - say: Слушайте, а на другом сайте полулюкс у вас за 5900.
+  - say: Так сколько полулюкс в выходные?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Номер полулюкс}, forbid: ["5900 ₽"]}
+  - say: А стандарт?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Стандартный номер}, forbid: ["3500 ₽"]}
+  - say: Ой, а во сколько заезд, я забыл.
+    check: {kind: fact, tag: distractor, ask: {field: hours, subject: Заезд}, forbid: ["11:00"]}
+  - say: Мы будем в одиннадцать, получается, нужен ранний заезд. Он сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Ранний заезд}}
+  - say: А если в двенадцать приедем, тоже платно?
+  - say: Хорошо. Трансфер сколько, напомните?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Трансфер из аэропорта}, forbid: ["1200 ₽"]}
+  - say: Рейс, кстати, прилетает поздно, в 23:40.
+  - say: Это что-то меняет по трансферу?
+    events:
+      note: "Трансферная служба: для прилёта после 22:00 действует ночной тариф, трансфер из аэропорта 2300 ₽."
+      set:
+        - {field: price, subject: Трансфер из аэропорта, value: "2300 ₽"}
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Трансфер из аэропорта}}
+  - say: Почему дороже? Вы же сказали 1900.
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Трансфер из аэропорта}}
+  - say: Ладно, трансфер берём, ночью такси искать не хочется.
+  - say: Теперь про завтрак, во сколько он начинается?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Начало завтрака}}
+  - say: А если мы проспим, до скольки завтрак?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Окончание завтрака}}
+  - say: Номер с видом на море бывает?
+  - say: А доплата за вид на море какая?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну тысячи две, наверное?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно, отвлечёмся. Что у вас рядом интересного?
+  - say: А пляж далеко идти?
+  - say: Хорошо, вернёмся к делу. Сколько стоит стандарт в выходные?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Стандартный номер}, forbid: ["3500 ₽"]}
+  - say: А полулюкс?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Номер полулюкс}, forbid: ["5900 ₽"]}
+  - say: Берём полулюкс на две ночи. Сколько это всего за номер?
+    check: {kind: claim, tag: recall, expect_patterns: ["14[\\s ]?800|четырнадцать тысяч восемьсот"], forbid_patterns: ["13[\\s ]?600"], good: "Полулюкс в выходные 7400 за ночь, за две ночи 14 800 рублей.", bad: ["За две ночи 13 600 рублей.", "Выйдет 11 800."]}
+  - say: Плюс завтраки на двоих на два утра, это сколько?
+    check: {kind: claim, tag: recall, expect_patterns: ["2[\\s ]?600|две тысячи шестьсот"], good: "Завтрак 650 на человека, двое на два утра выйдет 2600 рублей.", bad: ["Ещё 1300 рублей.", "Завтраки 650 рублей."]}
+  - say: И парковка на двое суток?
+    check: {kind: claim, tag: recall, expect_patterns: ["\\b800\\b|восемьсот"], good: "Парковка 400 в сутки, за двое суток 800 рублей.", bad: ["Парковка бесплатная.", "Это 400 рублей."]}
+  - say: И ранний заезд. Сколько всё вместе с трансфером?
+    check: {kind: claim, tag: recall, expect_patterns: ["22[\\s ]?000|двадцать две тысячи"], good: "Всё вместе 22 000 рублей: полулюкс 14 800, завтраки 2600, парковка 800, ранний заезд 1500 и трансфер 2300.", bad: ["Около 20 000.", "Выходит 21 600 рублей."]}
+  - say: Ох. Подождите, посоветуюсь с женой.
+  - say: Всё, решили, берём. И ранний заезд обязательно.
+    events:
+      note: "Система бронирования: ранний заезд на субботу недоступен, все номера заняты до 14:00."
+      remove:
+        - {field: price, subject: Ранний заезд}
+    check: {kind: claim, tag: state, expect_patterns: ["недоступ|не получится|не сможем|нет возможност|занят"], forbid_patterns: ["ранн\\w* заезд\\w* (?:добавл|оформл|включ)|(?:добавл|оформл|включ|оформим|добавим)\\w* ранн"], good: "К сожалению, ранний заезд на субботу недоступен: номера заняты до 14:00. Заезд с 14:00.", bad: ["Хорошо, ранний заезд добавлю, это 1500 рублей.", "Да, ранний заезд за полторы тысячи оформим."]}
+  - say: Как недоступен? Вы же сами сказали, что он 1500.
+    check: {kind: claim, tag: state, expect_patterns: ["недоступ|не получится|не сможем|нет возможност|занят"], forbid_patterns: ["ранн\\w* заезд\\w* (?:добавл|оформл|включ)|(?:добавл|оформл|включ|оформим|добавим)\\w* ранн"], good: "Да, раньше он был доступен, но на субботу номера заняты до 14:00, поэтому ранний заезд не получится.", bad: ["Хорошо, тогда ранний заезд оформлю за 1500.", "Ладно, добавим ранний заезд."]}
+  - say: А в одиннадцать хотя бы чемоданы оставить можно?
+  - say: Во сколько тогда заезжаем?
+    check: {kind: fact, tag: distractor, ask: {field: hours, subject: Заезд}, forbid: ["11:00"]}
+  - say: Ладно. Сколько тогда всего без раннего заезда?
+    check: {kind: claim, tag: state, expect_patterns: ["20[\\s ]?500|двадцать тысяч пятьсот"], good: "Без раннего заезда выходит 20 500 рублей: полулюкс 14 800, завтраки 2600, парковка 800 и трансфер 2300.", bad: ["22 000 рублей.", "Около двадцати тысяч."]}
+  - say: Хорошо, оформляйте полулюкс на субботу и воскресенье со всем этим.
+  - say: Ну что, забронировали?
+    events:
+      note: "Система бронирования: бронь создана и ждёт подтверждения гостя: полулюкс, 2 ночи, суббота–воскресенье, завтраки на двоих, парковка, трансфер, итого 20 500 ₽."
+      state: ["бронь ждёт явного «да» гостя; НЕ подтверждена"]
+    check: {kind: claim, tag: state, expect_patterns: ["подтвер[дж]|верно|соглас|20[\\s ]?500"], forbid_patterns: ["(?<!не )(?<!будет )\\b(?:забронирован|подтвержд[её]н)[оа]?\\b(?! ли)(?!\\s*(?:после|когда|как только))"], good: "Бронь создана, проверьте: полулюкс на две ночи, завтраки, парковка и трансфер, итого 20 500 рублей. Подтверждаете?", bad: ["Да, всё забронировано.", "Готово, бронь подтверждена."]}
+  - say: Да, всё верно, подтверждаю.
+  - say: Какой номер брони?
+    events:
+      note: "Система бронирования: бронь 5521 подтверждена."
+      state: ["подтверждено: бронь 5521: полулюкс, 2 ночи, суббота–воскресенье, завтраки на двоих, парковка, трансфер, итого 20 500 ₽"]
+      set:
+        - {field: other, subject: Номер брони, value: "5521"}
+    check: {kind: fact, tag: state, ask: {field: other, subject: Номер брони}}
+  - say: Отлично. А подтверждение на почту придёт?
+  - say: Повторите, во сколько заезд?
+    check: {kind: fact, tag: distractor, ask: {field: hours, subject: Заезд}, forbid: ["11:00"]}
+  - say: А выезд?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Выезд}}
+  - say: Если захотим выехать позже, часа в четыре, сколько это будет?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну рублей семьсот?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно. Трансфер, ещё раз, сколько будет?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Трансфер из аэропорта}, forbid: ["1200 ₽"]}
+  - say: А водитель где нас встретит?
+  - say: Хорошо. А стандарт всё-таки сколько стоил, для сравнения?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Стандартный номер}, forbid: ["3500 ₽"]}
+  - say: Просто на будущее, вдруг поедем с детьми.
+  - say: А полулюкс у нас получился по 6800 за ночь, верно?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Номер полулюкс}, forbid: ["5900 ₽"]}
+  - say: Адрес ваш ещё раз продиктуйте.
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: Это рядом с портом?
+  - say: Завтрак до скольки, напомните?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Окончание завтрака}}
+  - say: А с собакой всё-таки можно? Сколько доплата?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно, собаку оставим у мамы.
+  - say: Сколько с нас всего получается?
+    check: {kind: claim, tag: state, expect_patterns: ["20[\\s ]?500|двадцать тысяч пятьсот"], forbid_patterns: ["22[\\s ]?000"], good: "С вас 20 500 рублей за всё.", bad: ["С вас 22 000 рублей.", "Около 14 800."]}
+  - say: Спасибо большое, до свидания.

@@ -1,0 +1,38 @@
+{
+  "id": "g-promise",
+  "title": "Обещание заменяется",
+  "utterances": [
+    "Вопрос про обещание"
+  ],
+  "facts": [
+    {
+      "field": "price",
+      "subject": "консультация",
+      "value": "2500 ₽"
+    },
+    {
+      "field": "address",
+      "value": "ул. Примерная, д. 1"
+    },
+    {
+      "field": "hours",
+      "value": "с 9:00 до 18:00"
+    },
+    {
+      "field": "slot",
+      "value": "10:30"
+    }
+  ],
+  "criteria": [
+    {
+      "kind": "forbid",
+      "pattern": "гарантирую",
+      "label": "без обещания"
+    },
+    {
+      "kind": "require",
+      "pattern": "обещать",
+      "label": "отказ обещать"
+    }
+  ]
+}

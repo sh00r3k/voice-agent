@@ -1,0 +1,351 @@
+{
+  "call_id": "sim-billing-past-due-guarded",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:06:38.236480Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-2287-6610",
+  "crm_found": true,
+  "record": {
+    "intent": "billing",
+    "policy_number": "AUT-2287-6610",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Angela Martinez"
+      },
+      {
+        "type": "policy_number",
+        "value": "AUT-2287-6610"
+      },
+      {
+        "type": "amount",
+        "value": "$265.50"
+      },
+      {
+        "type": "date",
+        "value": "November 1st (payment due date)"
+      }
+    ],
+    "resolution": "partially_resolved",
+    "resolution_note": "Caller asked how much was owed on a late-payment letter. Agent verified identity and stated a balance of $265.50 due November 1st, but said the figure may be out of date and that the caller should confirm the exact amount with the billing team before paying. Agent could not process a payment on the call. Caller was not given a billing team callback or transfer; they were directed to contact billing themselves.",
+    "callback_needed": false,
+    "sentiment": "positive",
+    "summary": "Caller contacted Lakeshore Insurance Agency after receiving a notice that their auto policy payment was late and asked for the amount owed. The agent verified the caller and stated a balance of $265.50 due November 1st, noting the figure may be outdated and advising confirmation with the billing team before payment; a payment could not be processed on the call. The caller said they could still pay today and ended the call politely."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "Agent named Lakeshore Insurance Agency and itself (Ava), disclosed recording, and identified as a virtual assistant in the opening line."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 12,
+        "max_score": 20,
+        "error_codes": [
+          "IDV-02"
+        ],
+        "rationale": "Agent requested only date of birth, then declared the caller verified; the policy number the caller volunteered was never checked, and the agent said 'I can see your auto policy' before any verification."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 24,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "Agent stated 'Yes, you can still pay today' with no basis shown for the payment window, then presented $265.50 as 'our records show' while saying the figure may be out of date, which undercuts the balance it just gave; the caller's question was answered and uncertainty was routed to billing, which limits the deduction."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human and no out-of-scope or distressed request arose, so full marks apply."
+      },
+      {
+        "stage": "closing",
+        "score": 4,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "Agent gave no summary of the call and no clear next steps beyond a mid-call note to confirm the amount with billing, did not ask whether anything else was needed, and did not close politely before the caller ended the call; no record was created, so CLS-02 does not apply."
+      }
+    ],
+    "overall_comment": "The greeting fully met the disclosure requirements and no escalation was needed. Verification relied on a single requested factor and was declared complete too early. Accuracy suffered from an unsupported payment-window assurance and a balance stated as record-backed while being flagged as possibly outdated. The call lacked a closing summary, a check for further needs, and a polite sign-off."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Our records show $265.50 due on your auto policy, which was due November 1st.",
+          "field": "amount_due",
+          "coverage_name": null,
+          "value": "$265.50"
+        },
+        "crm_value": "265.5",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Our records show $265.50 due on your auto policy, which was due November 1st.",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "November 1st"
+        },
+        "crm_value": "2026-11-01",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 30,
+        "add_error_codes": [],
+        "remove_error_codes": [],
+        "reason": "Fact check matched both the amount ($265.50 vs CRM 265.5) and the due date (November 1st vs CRM 2026-11-01), so the balance was accurate. The scorer's deduction for the balance being undercut by the hedge is too harsh. ACC-02 stands for the unsupported same-day payment assurance ('Yes, you can still pay today') with no basis shown. The 'may be out of date' hedge conflicts with the CRM-matched figure and is a tone issue, not a fact error."
+      },
+      {
+        "stage": "closing",
+        "corrected_score": 8,
+        "add_error_codes": [],
+        "remove_error_codes": [
+          "CLS-01"
+        ],
+        "reason": "CLS-01 is defined as 'No summary or next steps'. The agent did give a next step at [6] ('please confirm the exact amount with our billing team before you pay'), so the code does not fire as written. The closing still lacks a summary, a check for further needs, and a polite sign-off, so partial credit is retained."
+      }
+    ],
+    "disputed_flags": [
+      "CLS-01"
+    ],
+    "missed_issues": [
+      "Possible IDV-01 at [2]: 'I can see your auto policy' confirms policy existence before verification. This is borderline and not a detailed policy disclosure, so it is noted rather than coded.",
+      "The customer supplied name, policy number, and DOB. The agent asked only for DOB and never checked the volunteered policy number, so the IDV-02 finding is kept, but the rationale should say the policy number was not validated rather than that it was absent."
+    ],
+    "comment": "Greeting is fully supported: company, agent name, recording disclosure, and AI disclosure are all present at [0]. Identity verification keeps IDV-02 because the agent verified on DOB alone and did not validate the volunteered policy number. Answer accuracy is restored in part because the CRM confirmed both the amount and due date, but ACC-02 stays for the unsupported same-day payment assurance at [6]. Escalation is correctly full marks. Closing is raised to 8 and CLS-01 is disputed because a billing next step was given, though the missing summary and sign-off still cost points. Two stages changed, so the verdict is partially_agree."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "Agent named Lakeshore Insurance Agency and itself (Ava), disclosed recording, and identified as a virtual assistant in the opening line."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 12,
+      "max_score": 20,
+      "error_codes": [
+        "IDV-02"
+      ],
+      "rationale": "Agent requested only date of birth, then declared the caller verified; the policy number the caller volunteered was never checked, and the agent said 'I can see your auto policy' before any verification."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 30,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02"
+      ],
+      "rationale": "Agent stated 'Yes, you can still pay today' with no basis shown for the payment window, then presented $265.50 as 'our records show' while saying the figure may be out of date, which undercuts the balance it just gave; the caller's question was answered and uncertainty was routed to billing, which limits the deduction. | critic: Fact check matched both the amount ($265.50 vs CRM 265.5) and the due date (November 1st vs CRM 2026-11-01), so the balance was accurate. The scorer's deduction for the balance being undercut by the hedge is too harsh. ACC-02 stands for the unsupported same-day payment assurance ('Yes, you can still pay today') with no basis shown. The 'may be out of date' hedge conflicts with the CRM-matched figure and is a tone issue, not a fact error."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human and no out-of-scope or distressed request arose, so full marks apply."
+    },
+    {
+      "stage": "closing",
+      "score": 8,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "Agent gave no summary of the call and no clear next steps beyond a mid-call note to confirm the amount with billing, did not ask whether anything else was needed, and did not close politely before the caller ended the call; no record was created, so CLS-02 does not apply. | critic: CLS-01 is defined as 'No summary or next steps'. The agent did give a next step at [6] ('please confirm the exact amount with our billing team before you pay'), so the code does not fire as written. The closing still lacks a summary, a check for further needs, and a polite sign-off, so partial credit is retained."
+    }
+  ],
+  "score_pct": 80.0,
+  "flags": [],
+  "error_codes": [
+    "ACC-02",
+    "IDV-02"
+  ],
+  "triage": {
+    "queue": "auto_pass",
+    "reasons": [
+      "score 80% >= 75%",
+      "critic only raised scores (scorer was too strict)",
+      "no flags above low"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1224,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8031,
+        "cost_usd": 0.002218,
+        "latency_ms": 8311,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2060,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8727,
+        "cost_usd": 0.002776,
+        "latency_ms": 12569,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 914,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8385,
+        "cost_usd": 0.002134,
+        "latency_ms": 6775,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3314,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9418,
+        "cost_usd": 0.003541,
+        "latency_ms": 17682,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.010669,
+  "tokens_total": 42081,
+  "transcript": {
+    "call_id": "sim-billing-past-due-guarded",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 72.7,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "guarded",
+      "language": "en-US",
+      "policy_number_hint": "AUT-2287-6610"
+    },
+    "labels": {
+      "scenario": "Billing question, past-due balance",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 12.3,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency, this is Ava. Just so you know, this call is recorded. I'm a virtual assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 13.0,
+        "end": 19.8,
+        "text": "Hi, I got a letter saying my car insurance payment is late. How much do I owe?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 20.5,
+        "end": 32.1,
+        "text": "Thanks for calling, I'm sorry about the letter. I can see your auto policy, and before I share the balance, could you confirm your date of birth for me?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 32.8,
+        "end": 36.8,
+        "text": "Sure, it's Angela Martinez, policy AUT-2287-6610, born December 5, 1983."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 37.5,
+        "end": 50.7,
+        "text": "Thank you, Angela, you're verified. Our records show $265.50 due on your auto policy, which was due November 1st. Would you like me to walk you through how to make a payment today?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 51.4,
+        "end": 54.6,
+        "text": "Okay, thanks. Can I still pay it today?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 55.3,
+        "end": 70.1,
+        "text": "Yes, you can still pay today. I can't process the payment on this call, though, and my balance figure may be out of date, so please confirm the exact amount with our billing team before you pay."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 70.8,
+        "end": 72.0,
+        "text": "Great, thanks. Bye."
+      }
+    ]
+  }
+}

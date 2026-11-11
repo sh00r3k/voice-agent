@@ -1,0 +1,96 @@
+rule_files:
+  - ../alerts.yml
+evaluation_interval: 15s
+
+tests:
+  - name: queue age over two minutes alerts, at two minutes does not
+    interval: 15s
+    input_series:
+      - series: jobs_oldest_ready_age_seconds
+        values: 120 121
+    alert_rule_test:
+      - {alertname: QueueStalled, eval_time: 0s, exp_alerts: []}
+      - alertname: QueueStalled
+        eval_time: 15s
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "Oldest ready job is older than 2 minutes"}
+
+  - name: failed restore check alerts
+    interval: 1m
+    input_series:
+      - series: ops_restore_check_ok
+        values: 1 0
+    alert_rule_test:
+      - {alertname: RestoreCheckFailed, eval_time: 0m, exp_alerts: []}
+      - alertname: RestoreCheckFailed
+        eval_time: 1m
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "Backup restore check failed"}
+
+  - name: latency p95 over 1.5 s alerts
+    interval: 1m
+    input_series:
+      - series: 'voice_turn_latency_seconds_bucket{le="1.5"}'
+        values: 0+0x20
+      - series: 'voice_turn_latency_seconds_bucket{le="3"}'
+        values: 0+60x20
+      - series: 'voice_turn_latency_seconds_bucket{le="+Inf"}'
+        values: 0+60x20
+    alert_rule_test:
+      - alertname: VoiceLatencyHigh
+        eval_time: 15m
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "Turn latency p95 is above 1.5 s"}
+
+  - name: dropped calls over 2 percent alert
+    interval: 1m
+    input_series:
+      - series: voice_calls_total
+        values: 0+100x30
+      - series: voice_calls_dropped_total
+        values: 0+5x30
+    alert_rule_test:
+      - alertname: VoiceCallDropsHigh
+        eval_time: 20m
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "More than 2 percent of calls dropped"}
+
+  - name: provider limit rejections alert
+    interval: 1m
+    input_series:
+      - series: 'provider_limit_rejections_total{provider="llm"}'
+        values: 0+3x10
+    alert_rule_test:
+      - alertname: ProviderLimitHit
+        eval_time: 8m
+        exp_alerts:
+          - exp_labels: {severity: warning, provider: llm}
+            exp_annotations: {summary: "Provider rejects requests by limit"}
+
+  - name: no free voice slots alert
+    interval: 1m
+    input_series:
+      - series: 'voice_worker_free_slots{instance="a"}'
+        values: 0x5
+    alert_rule_test:
+      - alertname: VoiceWorkersFull
+        eval_time: 3m
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "No free call slots on voice workers"}
+
+  - name: xmin age alert
+    interval: 1m
+    input_series:
+      - series: db_oldest_xmin_age_transactions
+        values: 60000000x10
+    alert_rule_test:
+      - alertname: XminAgeHigh
+        eval_time: 8m
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "Oldest xmin holds back vacuum"}

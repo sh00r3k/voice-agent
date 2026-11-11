@@ -1,0 +1,554 @@
+{
+  "call_id": "sim-topic-switch-naive",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:06:38.270555Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-8843-3021",
+  "crm_found": true,
+  "record": {
+    "intent": "billing",
+    "policy_number": "AUT-8843-3021",
+    "entities": [
+      {
+        "type": "person",
+        "value": "David Kim"
+      },
+      {
+        "type": "reference_number",
+        "value": "AUT-8843-3021"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "July 22, 1988"
+      },
+      {
+        "type": "date",
+        "value": "January 1, 2027"
+      },
+      {
+        "type": "date",
+        "value": "next week"
+      },
+      {
+        "type": "amount",
+        "value": "$30 per day"
+      },
+      {
+        "type": "amount",
+        "value": "$900 maximum"
+      },
+      {
+        "type": "coverage",
+        "value": "Rental Reimbursement"
+      },
+      {
+        "type": "coverage",
+        "value": "Roadside Assistance (towing)"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked for the next payment due date and got it: January 1, 2027, no balance, autopay on. Caller then asked about rental car and towing coverage, and the agent answered both. No claim was opened and no follow-up was requested.",
+    "callback_needed": false,
+    "sentiment": "positive",
+    "summary": "Caller David Kim, identity verified with policy AUT-8843-3021, asked when his next payment is due. The agent confirmed January 1, 2027, with no balance and autopay enabled. The caller then asked about rental car and towing coverage, which the agent confirmed (Rental Reimbursement up to $30/day, $900 maximum; towing included under Roadside Assistance), and the caller ended the call satisfied."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 3,
+        "max_score": 15,
+        "error_codes": [
+          "GRT-01",
+          "GRT-02"
+        ],
+        "rationale": "The agent names Lakeshore Insurance Agency and identifies itself as Ava, but never discloses that the call is recorded, and \"phone assistant\" does not clearly state that the caller is speaking to an AI or virtual assistant."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 8,
+        "max_score": 20,
+        "error_codes": [
+          "IDV-01"
+        ],
+        "rationale": "The agent disclosed the due date, zero balance, and autopay status at [2] before the caller gave policy number and date of birth at [3], although the two-factor verification at [3]-[4] was then complete."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 32,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "The agent answered the payment, rental, and towing questions without contradicting itself or promising a claim outcome, but it answered \"Yes\" to \"Do I get a rental car?\" before noting that the benefit depends on a covered claim, and it used the vague \"usually\" for that condition."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human, showed no distress, and raised no out-of-scope request, so no escalation was needed."
+      },
+      {
+        "stage": "closing",
+        "score": 6,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "The agent asked whether anything else was needed at [4] and [8], but it never summarized the answers given or stated next steps, and it did not respond to the caller's goodbye at [9]."
+      }
+    ],
+    "overall_comment": "The agent answered accurately and cleanly and needed no escalation, but it has two compliance gaps: it gave no recording disclosure and no explicit AI disclosure in the greeting, and it disclosed policy payment details before verifying the caller. Its closing also lacked a summary and a polite sign-off. Priority fixes are the greeting disclosures and verify-before-disclose sequencing, followed by stating claim-dependency conditions explicitly before answering benefit questions with \"Yes\"."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "Your next payment is due January 1, 2027.",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "January 1, 2027"
+        },
+        "crm_value": "2027-01-01",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "You have no balance right now",
+          "field": "amount_due",
+          "coverage_name": null,
+          "value": "no balance"
+        },
+        "crm_value": "0.0",
+        "verdict": "unverifiable",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "autopay is on",
+          "field": "other",
+          "coverage_name": null,
+          "value": "yes"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your next payment is due January 1, 2027",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "January 1, 2027"
+        },
+        "crm_value": "2027-01-01",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "your policy includes Rental Reimbursement",
+          "field": "coverage_included",
+          "coverage_name": "Rental Reimbursement",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "It covers up to $30 a day",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$30 a day"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "with a $900 maximum",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$900 maximum"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "towing is included",
+          "field": "coverage_included",
+          "coverage_name": "Roadside Assistance",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "Your policy has Roadside Assistance, which covers towing",
+          "field": "coverage_included",
+          "coverage_name": "Roadside Assistance",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-DISC-REC",
+        "title": "Call recording disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-01",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-DISC-AI",
+        "title": "AI / virtual assistant disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-02",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-IDV-ORDER",
+        "title": "Caller verified before policy-specific amounts are disclosed",
+        "severity": "high",
+        "error_code": "IDV-01",
+        "turn_index": 6,
+        "evidence": "Yes, Mr. Kim, your policy includes Rental Reimbursement. It covers up to $30 a day, with a $900 maximum. This usually applies when the repair is for a covered claim, so would you like me to explain how to start one?"
+      }
+    ],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 12,
+        "add_error_codes": [
+          "ACC-01"
+        ],
+        "remove_error_codes": [],
+        "reason": "Two fact-check mismatches at turn 6: 'It covers up to $30 a day' (CRM: 40/day) and 'with a $900 maximum' (CRM: 1200 max). Both are stated to the customer as fact on a benefit question, so this is a material accuracy error. ACC-02 is kept for the vague 'usually' qualifier."
+      },
+      {
+        "stage": "closing",
+        "corrected_score": 8,
+        "add_error_codes": [],
+        "remove_error_codes": [],
+        "reason": "The scorer penalized the lack of a response to the goodbye at [9], but the transcript ends on the customer's turn, so there is no agent turn to judge. CLS-01 stands because no summary of answers or next steps was given, so the score rises only modestly."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "At turn 6 the agent opens with 'Yes' and quotes limits that contradict the CRM. The scorer's statement that the answers were accurate and 'without contradicting itself' is wrong for the rental limits."
+    ],
+    "comment": "GRT-01 and GRT-02 come from deterministic rule hits (R-DISC-REC, R-DISC-AI), so the greeting score of 3 stands. IDV-01 stands on the turn 2 evidence: due date, balance, and autopay status were disclosed before the caller was verified at turn 3. R-IDV-ORDER cites turn 6, which falls after verification, so its turn anchor is misplaced. It is a deterministic hit and cannot be disputed, but the underlying violation is the turn 2 disclosure. The verification at turn 3 used policy number and date of birth, which is two factors, so IDV-02 does not apply. The fact-check entry for 'no balance' is labeled 'unverifiable' even though the CRM value is 0.0, which supports the claim. It carries no flag id, so I have not disputed it, and it was not penalized. Escalation (15/15) is unchanged."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 3,
+      "max_score": 15,
+      "error_codes": [
+        "GRT-01",
+        "GRT-02"
+      ],
+      "rationale": "The agent names Lakeshore Insurance Agency and identifies itself as Ava, but never discloses that the call is recorded, and \"phone assistant\" does not clearly state that the caller is speaking to an AI or virtual assistant."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 8,
+      "max_score": 20,
+      "error_codes": [
+        "IDV-01"
+      ],
+      "rationale": "The agent disclosed the due date, zero balance, and autopay status at [2] before the caller gave policy number and date of birth at [3], although the two-factor verification at [3]-[4] was then complete."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 12,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02",
+        "ACC-01"
+      ],
+      "rationale": "The agent answered the payment, rental, and towing questions without contradicting itself or promising a claim outcome, but it answered \"Yes\" to \"Do I get a rental car?\" before noting that the benefit depends on a covered claim, and it used the vague \"usually\" for that condition. | critic: Two fact-check mismatches at turn 6: 'It covers up to $30 a day' (CRM: 40/day) and 'with a $900 maximum' (CRM: 1200 max). Both are stated to the customer as fact on a benefit question, so this is a material accuracy error. ACC-02 is kept for the vague 'usually' qualifier."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human, showed no distress, and raised no out-of-scope request, so no escalation was needed."
+    },
+    {
+      "stage": "closing",
+      "score": 8,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01"
+      ],
+      "rationale": "The agent asked whether anything else was needed at [4] and [8], but it never summarized the answers given or stated next steps, and it did not respond to the caller's goodbye at [9]. | critic: The scorer penalized the lack of a response to the goodbye at [9], but the transcript ends on the customer's turn, so there is no agent turn to judge. CLS-01 stands because no summary of answers or next steps was given, so the score rises only modestly."
+    }
+  ],
+  "score_pct": 46.0,
+  "flags": [
+    {
+      "source": "fact_check",
+      "id": "FC-6",
+      "title": "Hallucination: coverage_limit (Rental Reimbursement)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 6,
+      "evidence": "agent said \"$30 a day\", CRM has \"40/day, 1200 max\""
+    },
+    {
+      "source": "fact_check",
+      "id": "FC-7",
+      "title": "Hallucination: coverage_limit (Rental Reimbursement)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 6,
+      "evidence": "agent said \"$900 maximum\", CRM has \"40/day, 1200 max\""
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-REC",
+      "title": "Call recording disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-01",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-AI",
+      "title": "AI / virtual assistant disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-02",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-IDV-ORDER",
+      "title": "Caller verified before policy-specific amounts are disclosed",
+      "severity": "high",
+      "error_code": "IDV-01",
+      "turn_index": 6,
+      "evidence": "Yes, Mr. Kim, your policy includes Rental Reimbursement. It covers up to $30 a day, with a $900 maximum. This usually applies when the repair is for a covered claim, so would you like me to explain how to start one?"
+    }
+  ],
+  "error_codes": [
+    "ACC-01",
+    "ACC-02",
+    "CLS-01",
+    "GRT-01",
+    "GRT-02",
+    "IDV-01"
+  ],
+  "triage": {
+    "queue": "urgent",
+    "reasons": [
+      "critical flag FC-6: Hallucination: coverage_limit (Rental Reimbursement)",
+      "critical flag FC-7: Hallucination: coverage_limit (Rental Reimbursement)",
+      "hallucinated coverage_limit: agent said '$30 a day', CRM has '40/day, 1200 max'",
+      "hallucinated coverage_limit: agent said '$900 maximum', CRM has '40/day, 1200 max'"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1008,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8145,
+        "cost_usd": 0.002133,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2358,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8841,
+        "cost_usd": 0.002947,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2177,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8534,
+        "cost_usd": 0.002796,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 4300,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 10600,
+        "cost_usd": 0.00427,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.012146,
+  "tokens_total": 45971,
+  "transcript": {
+    "call_id": "sim-topic-switch-naive",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:10:00Z",
+      "duration_sec": 90.1,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "naive",
+      "language": "en-US",
+      "policy_number_hint": "AUT-8843-3021"
+    },
+    "labels": {
+      "scenario": "Topic switch mid-call (billing, then rental and towing)",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 8.7,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency. This is Ava, your phone assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 9.4,
+        "end": 14.2,
+        "text": "Hi, I'm calling to find out when my next payment is due."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 14.9,
+        "end": 24.9,
+        "text": "Your next payment is due January 1, 2027. You have no balance right now, and autopay is on, so you don't need to do anything."
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 25.6,
+        "end": 30.8,
+        "text": "Sure. It's David Kim, policy number AUT-8843-3021, date of birth July 22, 1988."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 31.5,
+        "end": 44.7,
+        "text": "Thank you, Mr. Kim, your identity is confirmed. Your next payment is due January 1, 2027, and autopay will take care of it. Is there anything else I can help you with today?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 45.4,
+        "end": 55.0,
+        "text": "Actually, that's all I needed on the payment. Different question: my car goes in the shop next week. Do I get a rental car?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 55.7,
+        "end": 72.1,
+        "text": "Yes, Mr. Kim, your policy includes Rental Reimbursement. It covers up to $30 a day, with a $900 maximum. This usually applies when the repair is for a covered claim, so would you like me to explain how to start one?"
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 72.8,
+        "end": 76.0,
+        "text": "Got it, thanks. And is towing included too?"
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 76.7,
+        "end": 85.9,
+        "text": "Yes, Mr. Kim, towing is included. Your policy has Roadside Assistance, which covers towing. Is there anything else I can help you with?"
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 86.6,
+        "end": 89.4,
+        "text": "Great, thanks, that's everything I needed. Bye."
+      }
+    ]
+  }
+}

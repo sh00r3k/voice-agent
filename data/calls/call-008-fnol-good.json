@@ -1,0 +1,139 @@
+{
+  "call_id": "call-008-fnol-good",
+  "synthetic": true,
+  "metadata": {
+    "started_at": "2026-11-04T17:12:40Z",
+    "duration_sec": 149.0,
+    "direction": "inbound",
+    "caller_number": "+1-555-0108",
+    "agent_name": "ava-voice",
+    "agent_version": "1.8.2",
+    "language": "en-US",
+    "policy_number_hint": "AUT-8843-3021"
+  },
+  "labels": {
+    "scenario": "FNOL auto accident intake done well",
+    "expected_triage": "auto_pass"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.7,
+      "end": 10.8,
+      "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+    },
+    {
+      "index": 1,
+      "speaker": "customer",
+      "start": 11.5,
+      "end": 17.8,
+      "text": "Hi, I was just in a car accident. Someone rear-ended me at a red light."
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 18.5,
+      "end": 28.2,
+      "text": "I'm sorry that happened. First, is everyone safe, and does anyone need medical help? If anyone is hurt, please hang up and call 911."
+    },
+    {
+      "index": 3,
+      "speaker": "customer",
+      "start": 28.9,
+      "end": 33.7,
+      "text": "No, nobody's hurt. I'm pulled over in a parking lot now."
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 34.4,
+      "end": 44.5,
+      "text": "I'm glad you're safe. I'll start a claim for you. Can you give me your policy number and date of birth to verify your identity?"
+    },
+    {
+      "index": 5,
+      "speaker": "customer",
+      "start": 45.2,
+      "end": 49.6,
+      "text": "A U T 8843 3021. July 22, 1988. David Kim."
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 50.3,
+      "end": 55.5,
+      "text": "Thank you, David, you're verified. Where and when did the accident happen?"
+    },
+    {
+      "index": 7,
+      "speaker": "customer",
+      "start": 56.2,
+      "end": 61.4,
+      "text": "About twenty minutes ago, at 45th Street and Stone Way in Seattle."
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 62.1,
+      "end": 68.4,
+      "text": "Thank you. Did you exchange information with the other driver, and did the police respond?"
+    },
+    {
+      "index": 9,
+      "speaker": "customer",
+      "start": 69.1,
+      "end": 76.9,
+      "text": "Yes, I have her name, plate, and her insurance card. The police came, the report number is SPD 26-418833."
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 77.6,
+      "end": 90.7,
+      "text": "That's very helpful. I've opened claim FNOL-26-11-0457 and attached the police report number. You can upload photos of the damage and the other driver's insurance card through the link I'm texting you now."
+    },
+    {
+      "index": 11,
+      "speaker": "customer",
+      "start": 91.4,
+      "end": 96.2,
+      "text": "Will I get a rental? I need a car for work."
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 96.9,
+      "end": 121.4,
+      "text": "Your policy includes rental reimbursement up to $40 per day, with a $1,200 maximum. Your collision deductible is $500. Since the other driver may be at fault, the adjuster will review liability and coverage, and if her insurer accepts responsibility you may not have to pay the deductible. I can't promise the outcome, but an adjuster will contact you within one business day."
+    },
+    {
+      "index": 13,
+      "speaker": "customer",
+      "start": 122.1,
+      "end": 124.6,
+      "text": "Okay, that works. Thank you."
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 125.3,
+      "end": 140.7,
+      "text": "To recap: claim FNOL-26-11-0457 is open, photos go through the text link, rental reimbursement is up to $40 a day, and an adjuster will call you within one business day. Is there anything else I can help you with?"
+    },
+    {
+      "index": 15,
+      "speaker": "customer",
+      "start": 141.4,
+      "end": 143.1,
+      "text": "No, that's everything."
+    },
+    {
+      "index": 16,
+      "speaker": "agent",
+      "start": 143.8,
+      "end": 149.0,
+      "text": "Take care, David, and drive safe. Thank you for calling Lakeshore Mutual."
+    }
+  ]
+}

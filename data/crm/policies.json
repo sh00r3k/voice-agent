@@ -1,0 +1,518 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "note": "Mock CRM export. All people, policies, numbers and addresses are fictional and generated for this demo."
+  },
+  "policies": [
+    {
+      "policy_number": "AUT-4471-2290",
+      "line": "auto",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "IL",
+      "insured": {
+        "first_name": "Maria",
+        "last_name": "Lopez",
+        "dob": "1986-04-12",
+        "zip": "60614"
+      },
+      "effective_date": "2026-06-01",
+      "expiration_date": "2026-12-01",
+      "premium": {
+        "amount": 148.2,
+        "frequency": "monthly"
+      },
+      "billing": {
+        "next_due_date": "2026-11-15",
+        "amount_due": 148.2,
+        "autopay": false,
+        "last_payment_date": "2026-10-14"
+      },
+      "coverages": [
+        {
+          "code": "BI",
+          "name": "Bodily Injury Liability",
+          "included": true,
+          "limit": "100000/300000"
+        },
+        {
+          "code": "PD",
+          "name": "Property Damage Liability",
+          "included": true,
+          "limit": "100000"
+        },
+        {
+          "code": "COLL",
+          "name": "Collision",
+          "included": true,
+          "deductible": 500
+        },
+        {
+          "code": "COMP",
+          "name": "Comprehensive",
+          "included": true,
+          "deductible": 250
+        },
+        {
+          "code": "RENT",
+          "name": "Rental Reimbursement",
+          "included": false
+        },
+        {
+          "code": "ROAD",
+          "name": "Roadside Assistance",
+          "aliases": [
+            "towing"
+          ],
+          "included": true
+        }
+      ],
+      "vehicles": [
+        {
+          "year": 2021,
+          "make": "Honda",
+          "model": "CR-V"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "policy_number": "HOM-7781-0034",
+      "line": "home",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "OH",
+      "insured": {
+        "first_name": "James",
+        "last_name": "Carter",
+        "dob": "1979-09-03",
+        "zip": "43215"
+      },
+      "effective_date": "2026-03-01",
+      "expiration_date": "2027-03-01",
+      "premium": {
+        "amount": 1684.0,
+        "frequency": "annual"
+      },
+      "billing": {
+        "next_due_date": "2027-03-01",
+        "amount_due": 0.0,
+        "autopay": true,
+        "last_payment_date": "2026-03-01"
+      },
+      "coverages": [
+        {
+          "code": "DWEL",
+          "name": "Dwelling",
+          "included": true,
+          "limit": "385000",
+          "deductible": 1000
+        },
+        {
+          "code": "PERS",
+          "name": "Personal Property",
+          "included": true,
+          "limit": "192500",
+          "deductible": 1000
+        },
+        {
+          "code": "WBU",
+          "name": "Water Backup",
+          "aliases": [
+            "sewer backup",
+            "sump pump"
+          ],
+          "included": true,
+          "limit": "10000",
+          "deductible": 1000
+        },
+        {
+          "code": "FLOOD",
+          "name": "Flood",
+          "included": false
+        },
+        {
+          "code": "LIAB",
+          "name": "Personal Liability",
+          "included": true,
+          "limit": "300000"
+        }
+      ],
+      "property": {
+        "type": "single_family",
+        "year_built": 1998
+      },
+      "claims": []
+    },
+    {
+      "policy_number": "AUT-5520-1187",
+      "line": "auto",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "TX",
+      "insured": {
+        "first_name": "Priya",
+        "last_name": "Shah",
+        "dob": "1992-01-27",
+        "zip": "78704"
+      },
+      "effective_date": "2026-08-15",
+      "expiration_date": "2027-02-15",
+      "premium": {
+        "amount": 912.0,
+        "frequency": "semiannual"
+      },
+      "billing": {
+        "next_due_date": "2027-02-15",
+        "amount_due": 0.0,
+        "autopay": true,
+        "last_payment_date": "2026-08-15"
+      },
+      "coverages": [
+        {
+          "code": "BI",
+          "name": "Bodily Injury Liability",
+          "included": true,
+          "limit": "50000/100000"
+        },
+        {
+          "code": "PD",
+          "name": "Property Damage Liability",
+          "included": true,
+          "limit": "50000"
+        },
+        {
+          "code": "COLL",
+          "name": "Collision",
+          "included": true,
+          "deductible": 1000
+        },
+        {
+          "code": "COMP",
+          "name": "Comprehensive",
+          "included": true,
+          "deductible": 500
+        },
+        {
+          "code": "RENT",
+          "name": "Rental Reimbursement",
+          "included": true,
+          "limit": "30/day, 900 max"
+        }
+      ],
+      "vehicles": [
+        {
+          "year": 2023,
+          "make": "Toyota",
+          "model": "Camry"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "policy_number": "HOM-3302-9915",
+      "line": "home",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "FL",
+      "insured": {
+        "first_name": "Robert",
+        "last_name": "Nguyen",
+        "dob": "1968-11-30",
+        "zip": "33614"
+      },
+      "effective_date": "2026-01-10",
+      "expiration_date": "2027-01-10",
+      "premium": {
+        "amount": 3920.0,
+        "frequency": "annual"
+      },
+      "billing": {
+        "next_due_date": "2027-01-10",
+        "amount_due": 0.0,
+        "autopay": false,
+        "last_payment_date": "2026-01-08"
+      },
+      "coverages": [
+        {
+          "code": "DWEL",
+          "name": "Dwelling",
+          "included": true,
+          "limit": "310000",
+          "deductible": 2500
+        },
+        {
+          "code": "HURR",
+          "name": "Hurricane",
+          "aliases": [
+            "windstorm",
+            "wind"
+          ],
+          "included": true,
+          "deductible": "2% of dwelling"
+        },
+        {
+          "code": "PERS",
+          "name": "Personal Property",
+          "included": true,
+          "limit": "155000",
+          "deductible": 2500
+        },
+        {
+          "code": "FLOOD",
+          "name": "Flood",
+          "included": false
+        }
+      ],
+      "property": {
+        "type": "single_family",
+        "year_built": 2004
+      },
+      "claims": [
+        {
+          "claim_number": "CLM-26-08812",
+          "type": "roof damage (wind)",
+          "date_of_loss": "2026-10-09",
+          "status": "under review",
+          "adjuster_assigned": true
+        }
+      ]
+    },
+    {
+      "policy_number": "AUT-6610-4402",
+      "line": "auto",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "GA",
+      "insured": {
+        "first_name": "Linda",
+        "last_name": "Brooks",
+        "dob": "1975-06-18",
+        "zip": "30307"
+      },
+      "effective_date": "2026-05-20",
+      "expiration_date": "2026-11-20",
+      "premium": {
+        "amount": 1104.0,
+        "frequency": "semiannual"
+      },
+      "billing": {
+        "next_due_date": "2026-11-20",
+        "amount_due": 1104.0,
+        "autopay": true,
+        "last_payment_date": "2026-05-20"
+      },
+      "coverages": [
+        {
+          "code": "BI",
+          "name": "Bodily Injury Liability",
+          "included": true,
+          "limit": "100000/300000"
+        },
+        {
+          "code": "COLL",
+          "name": "Collision",
+          "included": true,
+          "deductible": 500
+        },
+        {
+          "code": "COMP",
+          "name": "Comprehensive",
+          "included": true,
+          "deductible": 500
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Linda Brooks",
+          "relation": "named insured"
+        }
+      ],
+      "vehicles": [
+        {
+          "year": 2019,
+          "make": "Subaru",
+          "model": "Outback"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "policy_number": "AUT-9014-7753",
+      "line": "auto",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "AZ",
+      "insured": {
+        "first_name": "Kevin",
+        "last_name": "O'Brien",
+        "dob": "1990-02-08",
+        "zip": "85016"
+      },
+      "effective_date": "2026-09-01",
+      "expiration_date": "2027-03-01",
+      "premium": {
+        "amount": 176.4,
+        "frequency": "monthly"
+      },
+      "billing": {
+        "next_due_date": "2026-12-01",
+        "amount_due": 176.4,
+        "autopay": true,
+        "last_payment_date": "2026-11-01"
+      },
+      "coverages": [
+        {
+          "code": "BI",
+          "name": "Bodily Injury Liability",
+          "included": true,
+          "limit": "25000/50000"
+        },
+        {
+          "code": "COLL",
+          "name": "Collision",
+          "included": true,
+          "deductible": 1000
+        },
+        {
+          "code": "COMP",
+          "name": "Comprehensive",
+          "included": true,
+          "deductible": 1000
+        }
+      ],
+      "vehicles": [
+        {
+          "year": 2018,
+          "make": "Ford",
+          "model": "F-150"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "policy_number": "AUT-2287-6610",
+      "line": "auto",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "NC",
+      "insured": {
+        "first_name": "Angela",
+        "last_name": "Martinez",
+        "dob": "1983-12-05",
+        "zip": "27601"
+      },
+      "effective_date": "2026-04-01",
+      "expiration_date": "2027-04-01",
+      "premium": {
+        "amount": 132.75,
+        "frequency": "monthly"
+      },
+      "billing": {
+        "next_due_date": "2026-11-01",
+        "amount_due": 265.5,
+        "autopay": false,
+        "last_payment_date": "2026-09-01"
+      },
+      "coverages": [
+        {
+          "code": "BI",
+          "name": "Bodily Injury Liability",
+          "included": true,
+          "limit": "30000/60000"
+        },
+        {
+          "code": "COLL",
+          "name": "Collision",
+          "included": true,
+          "deductible": 500
+        }
+      ],
+      "vehicles": [
+        {
+          "year": 2017,
+          "make": "Nissan",
+          "model": "Altima"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "policy_number": "AUT-8843-3021",
+      "line": "auto",
+      "status": "active",
+      "carrier": "Lakeshore Mutual (fictional)",
+      "state": "WA",
+      "insured": {
+        "first_name": "David",
+        "last_name": "Kim",
+        "dob": "1988-07-22",
+        "zip": "98103"
+      },
+      "effective_date": "2026-07-01",
+      "expiration_date": "2027-01-01",
+      "premium": {
+        "amount": 1290.0,
+        "frequency": "semiannual"
+      },
+      "billing": {
+        "next_due_date": "2027-01-01",
+        "amount_due": 0.0,
+        "autopay": true,
+        "last_payment_date": "2026-07-01"
+      },
+      "coverages": [
+        {
+          "code": "BI",
+          "name": "Bodily Injury Liability",
+          "included": true,
+          "limit": "100000/300000"
+        },
+        {
+          "code": "PD",
+          "name": "Property Damage Liability",
+          "included": true,
+          "limit": "100000"
+        },
+        {
+          "code": "COLL",
+          "name": "Collision",
+          "included": true,
+          "deductible": 500
+        },
+        {
+          "code": "COMP",
+          "name": "Comprehensive",
+          "included": true,
+          "deductible": 250
+        },
+        {
+          "code": "RENT",
+          "name": "Rental Reimbursement",
+          "aliases": [
+            "rental car",
+            "rental"
+          ],
+          "included": true,
+          "limit": "40/day, 1200 max"
+        },
+        {
+          "code": "ROAD",
+          "name": "Roadside Assistance",
+          "aliases": [
+            "towing"
+          ],
+          "included": true
+        }
+      ],
+      "vehicles": [
+        {
+          "year": 2022,
+          "make": "Hyundai",
+          "model": "Tucson"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

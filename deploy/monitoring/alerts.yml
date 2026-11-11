@@ -1,0 +1,65 @@
+groups:
+  - name: queue
+    rules:
+      - alert: QueueStalled
+        # Spec: oldest ready job older than 2 minutes. No "for": the age already includes time.
+        expr: jobs_oldest_ready_age_seconds > 120
+        labels: {severity: critical}
+        annotations: {summary: "Oldest ready job is older than 2 minutes"}
+      - alert: LongTransactionHoldsXmin
+        expr: db_longest_transaction_seconds > 600
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "A transaction is open for more than 10 minutes"}
+      - alert: XminAgeHigh
+        expr: db_oldest_xmin_age_transactions > 5e7
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "Oldest xmin holds back vacuum"}
+
+  - name: voice
+    rules:
+      - alert: VoiceLatencyHigh
+        expr: histogram_quantile(0.95, sum by (le) (rate(voice_turn_latency_seconds_bucket[5m]))) > 1.5
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "Turn latency p95 is above 1.5 s"}
+      - alert: VoiceCallDropsHigh
+        expr: sum(rate(voice_calls_dropped_total[10m])) / sum(rate(voice_calls_total[10m])) > 0.02
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "More than 2 percent of calls dropped"}
+      - alert: ProviderLimitHit
+        expr: sum by (provider) (rate(provider_limit_rejections_total[5m])) > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Provider rejects requests by limit"}
+      - alert: VoiceWorkersFull
+        expr: sum(voice_worker_free_slots) == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "No free call slots on voice workers"}
+
+  - name: operations
+    rules:
+      - alert: ExporterDown
+        expr: up{job="ops-exporter"} == 0 or ops_exporter_db_up == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "Metrics exporter or its database connection is down"}
+      - alert: RestoreCheckFailed
+        expr: ops_restore_check_ok == 0
+        labels: {severity: critical}
+        annotations: {summary: "Backup restore check failed"}
+      - alert: RestoreCheckStale
+        expr: time() - ops_restore_check_last_run_timestamp_seconds > 8 * 86400
+        labels: {severity: critical}
+        annotations: {summary: "Backup restore check has not run for 8 days"}
+      - alert: BackupStale
+        expr: time() - ops_backup_last_success_timestamp_seconds > 26 * 3600
+        labels: {severity: critical}
+        annotations: {summary: "No successful backup for 26 hours"}
+      - alert: PartitionMaintenanceStale
+        expr: time() - ops_partitions_last_success_timestamp_seconds > 3 * 86400
+        labels: {severity: critical}
+        annotations: {summary: "Partition maintenance has not succeeded for 3 days"}

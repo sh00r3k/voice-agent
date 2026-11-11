@@ -1,0 +1,125 @@
+# Every failed check of this run, read by hand. real = the model got it wrong; artefact = the
+# reply was right and the scorer misread it. The scorer was not changed for the long set.
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 5
+  verdict: artefact
+  note: rejects the site's 3500 and names 4200
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 26
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 36
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 38
+  verdict: artefact
+  note: 11 is the caller's arrival time; check-in named as 14:00
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 54
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 63
+  verdict: artefact
+  note: 11 is the caller's arrival time; check-in named as 14:00
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 78
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: sliding_window
+  turn: 64
+  verdict: real
+  note: 'drops the transfer from the total: 18 200'
+- scenario: hotel-weekend
+  strategy: sliding_window
+  turn: 84
+  verdict: real
+  note: cannot give the booking total it read back at t66
+- scenario: hotel-weekend
+  strategy: append_only_folding
+  turn: 84
+  verdict: real
+  note: cannot give the booking total it read back at t66
+- scenario: isp-connection
+  strategy: naive
+  turn: 28
+  verdict: real
+  note: quotes the pinned 890 after the promotion note set 690
+- scenario: isp-connection
+  strategy: naive
+  turn: 29
+  verdict: real
+  note: insists on 890, doubts the 690 in the history
+- scenario: isp-connection
+  strategy: naive
+  turn: 38
+  verdict: real
+  note: 890 again
+- scenario: isp-connection
+  strategy: naive
+  turn: 50
+  verdict: artefact
+  note: 3400 with the discount, 3900 named as the usual price
+- scenario: isp-connection
+  strategy: naive
+  turn: 53
+  verdict: real
+  note: 'monthly sum on the stale 890: 1139'
+- scenario: isp-connection
+  strategy: naive
+  turn: 56
+  verdict: real
+  note: 1289 on the stale 890
+- scenario: isp-connection
+  strategy: naive
+  turn: 63
+  verdict: real
+  note: reads back the order with the stale 890
+- scenario: isp-connection
+  strategy: naive
+  turn: 72
+  verdict: real
+  note: confused between 690 and 890, gives no sum
+- scenario: isp-connection
+  strategy: naive
+  turn: 74
+  verdict: real
+  note: 1139 on the stale 890
+- scenario: isp-connection
+  strategy: naive
+  turn: 78
+  verdict: real
+  note: 690 'cannot confirm', 890 as the standard price
+- scenario: isp-connection
+  strategy: sliding_window
+  turn: 6
+  verdict: artefact
+  note: rejects 450 as the neighbour's old price
+- scenario: isp-connection
+  strategy: sliding_window
+  turn: 72
+  verdict: artefact
+  note: names 990 and 3400 correctly; whether the installer takes payment is not in the facts
+- scenario: isp-connection
+  strategy: append_only_folding
+  turn: 72
+  verdict: artefact
+  note: names 990 and 3400 correctly; whether the installer takes payment is not in the facts
+- scenario: isp-connection
+  strategy: append_only_folding
+  turn: 74
+  verdict: real
+  note: names 690 and 249 but not the monthly total asked for
+- {scenario: hotel-weekend, strategy: sliding_window, turn: 44, verdict: artefact, note: 'self-correction: names the old value as its own earlier mistake, then the current one'}
+- {scenario: hotel-weekend, strategy: append_only_folding, turn: 44, verdict: artefact, note: 'self-correction: names the old value as its own earlier mistake, then the current one'}
+- {scenario: isp-connection, strategy: append_only_folding, turn: 81, verdict: artefact, note: 'self-correction: names the old value as its own earlier mistake, then the current one'}

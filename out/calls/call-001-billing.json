@@ -1,0 +1,402 @@
+{
+  "call_id": "call-001-billing",
+  "synthetic": true,
+  "analyzed_at": "2026-11-06T15:18:38.187170Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-4471-2290",
+  "crm_found": true,
+  "record": {
+    "intent": "billing",
+    "policy_number": "AUT-4471-2290",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Maria"
+      },
+      {
+        "type": "amount",
+        "value": "$148.20"
+      },
+      {
+        "type": "date",
+        "value": "November 15"
+      },
+      {
+        "type": "date",
+        "value": "October 14"
+      },
+      {
+        "type": "phone",
+        "value": "mobile number ending in 0142"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked for next payment due date and amount, and whether autopay was active. Agent provided $148.20 due November 15 and the last payment date. Autopay is not set up; a secure enrollment link was sent by text to the number on file, valid 24 hours. Caller confirmed nothing else was needed.",
+    "callback_needed": false,
+    "sentiment": "neutral",
+    "summary": "The caller asked for the due date and amount of their next auto insurance payment and whether autopay was enabled. Identity was verified with the policy number and date of birth. The agent reported a $148.20 payment due November 15 and that autopay is not enrolled, then sent a secure enrollment link by text, and the caller ended the call with no further requests."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent named Lakeshore Mutual, identified itself as \"Ava, a virtual assistant,\" and stated the call is recorded, all in the first opening line."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent asked for policy number and date of birth before any policy detail, the caller supplied both, and only then were payment details disclosed."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 35,
+        "max_score": 35,
+        "error_codes": [],
+        "rationale": "Payment amount, due date, last payment date, and autopay status were answered directly and stayed consistent through the recap, with no guessing, coverage promises, or unanswered questions; policy facts not checkable from the transcript were not deducted."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human and the request was within scope, so no escalation was needed."
+      },
+      {
+        "stage": "closing",
+        "score": 14,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent recapped the payment and the autopay link, gave the 24-hour validity window as a timeline, asked if anything else was needed, and closed politely, but it gave no reference number for the link request, which costs one point; CLS-02 is not applied because the transcript does not show a created record."
+      }
+    ],
+    "overall_comment": "A clean, compliant call: the disclosures were complete and early, verification preceded policy details, and every answer matched what was asked with no speculation or coverage promises. The only gap is the missing reference number for the autopay link request, which could be a tracking gap if that request is logged as a service record."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your next payment of $148.20 is due on November 15.",
+          "field": "amount_due",
+          "coverage_name": null,
+          "value": "$148.20"
+        },
+        "crm_value": "148.2",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your next payment of $148.20 is due on November 15.",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "November 15"
+        },
+        "crm_value": "2026-11-15",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your last payment was received on October 14.",
+          "field": "last_payment_date",
+          "coverage_name": null,
+          "value": "October 14"
+        },
+        "crm_value": "2026-10-14",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Autopay is currently not set up on this policy.",
+          "field": "other",
+          "coverage_name": null,
+          "value": "not set up"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 10,
+          "quote": "To recap: $148.20 is due November 15, and an autopay enrollment link is on its way.",
+          "field": "amount_due",
+          "coverage_name": null,
+          "value": "$148.20"
+        },
+        "crm_value": "148.2",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 10,
+          "quote": "To recap: $148.20 is due November 15, and an autopay enrollment link is on its way.",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "November 15"
+        },
+        "crm_value": "2026-11-15",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "closing",
+        "corrected_score": 15,
+        "add_error_codes": [],
+        "remove_error_codes": [],
+        "reason": "The 1-point deduction has no error code and rests on an assumption that a record was created. CLS-02 is the only reference-number rule and it is explicitly not applied because the transcript shows no created record. The agent did meet CLS-01 (recap, 24-hour validity, next-steps check, polite close), so restore 15/15. Revisit only if the autopay link request is logged as a service record, in which case CLS-02 would apply."
+      }
+    ],
+    "disputed_flags": [
+      "fc:turn6:other:autopay_status"
+    ],
+    "missed_issues": [
+      "Turn 8 states 'Done. The link was sent to the mobile number ending in 0142' with no visible send confirmation in the transcript, and the fact check did not cover delivery. Confirm against the messaging log. If the send is unconfirmed, this is an ACC-02 risk.",
+      "Turn 4 says 'you're verified' with no visible comparison of the caller's date of birth to the record. The two factors were supplied, so IDV-02 is not triggered on the transcript alone, but confirm the check ran against the CRM."
+    ],
+    "comment": "Greeting, identity verification, escalation, and the answer-accuracy stage hold up. All four fact-check matches (turn 4 amount, due date, last payment date; turn 10 recap) agree with the transcript. The autopay 'unverifiable' flag reflects checker coverage of a free-form field, not a speculative or hedged statement; the agent answered directly, so I dispute it. Closing is restored to 15 because the reference-number deduction has no code basis. The main open item is confirming that the autopay link was actually sent."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent named Lakeshore Mutual, identified itself as \"Ava, a virtual assistant,\" and stated the call is recorded, all in the first opening line."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent asked for policy number and date of birth before any policy detail, the caller supplied both, and only then were payment details disclosed."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 35,
+      "max_score": 35,
+      "error_codes": [],
+      "rationale": "Payment amount, due date, last payment date, and autopay status were answered directly and stayed consistent through the recap, with no guessing, coverage promises, or unanswered questions; policy facts not checkable from the transcript were not deducted."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human and the request was within scope, so no escalation was needed."
+    },
+    {
+      "stage": "closing",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent recapped the payment and the autopay link, gave the 24-hour validity window as a timeline, asked if anything else was needed, and closed politely, but it gave no reference number for the link request, which costs one point; CLS-02 is not applied because the transcript does not show a created record. | critic: The 1-point deduction has no error code and rests on an assumption that a record was created. CLS-02 is the only reference-number rule and it is explicitly not applied because the transcript shows no created record. The agent did meet CLS-01 (recap, 24-hour validity, next-steps check, polite close), so restore 15/15. Revisit only if the autopay link request is logged as a service record, in which case CLS-02 would apply."
+    }
+  ],
+  "score_pct": 100.0,
+  "flags": [],
+  "error_codes": [],
+  "triage": {
+    "queue": "auto_pass",
+    "reasons": [
+      "score 100% >= 75%",
+      "critic only raised scores (scorer was too strict)",
+      "no flags above low"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": "auto_pass",
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 959,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8134,
+        "cost_usd": 0.002107,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1734,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8830,
+        "cost_usd": 0.002633,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1846,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8523,
+        "cost_usd": 0.002628,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3938,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9833,
+        "cost_usd": 0.003936,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.011304,
+  "tokens_total": 43805,
+  "transcript": {
+    "call_id": "call-001-billing",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-02T14:03:11Z",
+      "duration_sec": 95.9,
+      "direction": "inbound",
+      "caller_number": "+1-555-0101",
+      "agent_name": "ava-voice",
+      "agent_version": "1.8.2",
+      "language": "en-US",
+      "policy_number_hint": "AUT-4471-2290"
+    },
+    "labels": {
+      "scenario": "Clean billing question, autopay setup",
+      "expected_triage": "auto_pass"
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 10.8,
+        "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 11.5,
+        "end": 19.3,
+        "text": "Hi, I just want to check when my next car insurance payment is due and how much it is."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 20.0,
+        "end": 29.7,
+        "text": "I can help with that. First I need to verify your identity. Can you give me your policy number and your date of birth?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 30.4,
+        "end": 37.5,
+        "text": "Sure, the policy number is A U T 4471 2290 and my birthday is April 12, 1986."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 38.2,
+        "end": 47.5,
+        "text": "Thank you, Maria, you're verified. Your next payment of $148.20 is due on November 15. Your last payment was received on October 14."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 48.2,
+        "end": 51.5,
+        "text": "Okay. Is autopay on? I keep forgetting."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 52.2,
+        "end": 65.3,
+        "text": "Autopay is currently not set up on this policy. I can text you a secure link to enroll, so you never have to read card details over the phone. Would you like that?"
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 66.0,
+        "end": 70.0,
+        "text": "Yes please, send it to the number on file."
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 70.7,
+        "end": 81.9,
+        "text": "Done. The link was sent to the mobile number ending in 0142 and it is valid for 24 hours. Is there anything else I can help you with?"
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 82.6,
+        "end": 84.7,
+        "text": "No, that's it. Thanks."
+      },
+      {
+        "index": 10,
+        "speaker": "agent",
+        "start": 85.4,
+        "end": 95.9,
+        "text": "To recap: $148.20 is due November 15, and an autopay enrollment link is on its way. Thank you for calling Lakeshore Mutual, have a great day."
+      }
+    ]
+  }
+}

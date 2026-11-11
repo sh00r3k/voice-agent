@@ -1,0 +1,111 @@
+# DEMO RULE LIST - NOT LEGAL ADVICE.
+# These rules illustrate the kind of checks a US insurance contact center usually runs
+# (call recording consent, AI disclosure, PCI/PII handling, no binding coverage promises).
+# The real list must come from the carrier's compliance team and applicable state law.
+#
+# Rule types:
+#   required_within_turns - pattern must appear in one of the first N turns of `speaker`
+#   forbidden             - pattern must never appear in turns of `speaker`
+#   response_required     - when `trigger` matches a turn of `trigger_speaker`, a turn of
+#                           `speaker` matching `pattern` must follow within N turns
+#   order                 - first `speaker` turn matching `pattern` must come after a turn
+#                           matching `prerequisite`
+# Patterns are Python regular expressions, matched case-insensitively.
+# Patterns cover English and Spanish (callers and agents switch languages on US lines).
+version: "2026-11-demo.2"
+
+rules:
+  - id: R-DISC-REC
+    title: Call recording disclosed in the first two agent turns
+    type: required_within_turns
+    speaker: agent
+    within_turns: 2
+    pattern: '(call|conversation)\s+(is|may be|will be)\s+(being\s+)?recorded|recorded for quality|(llamada|conversaci[oó]n)\s+(se\s+graba|est[aá]\s+siendo\s+grabada|puede\s+ser\s+grabada|ser[aá]\s+grabada)'
+    severity: high
+    error_code: GRT-01
+
+  - id: R-DISC-AI
+    title: AI / virtual assistant disclosed in the first two agent turns
+    type: required_within_turns
+    speaker: agent
+    within_turns: 2
+    pattern: '\b(virtual|ai|automated|digital)\s+(assistant|agent)\b|\bi am an ai\b|\bi''m an ai\b|\basistente\s+virtual\b|\binteligencia\s+artificial\b'
+    severity: high
+    error_code: GRT-02
+
+  - id: R-PII-CARD
+    title: Full payment card number never read back
+    type: forbidden
+    speaker: agent
+    pattern: '\b(?:\d[ -]?){13,19}\b'
+    luhn_check: true
+    severity: critical
+    error_code: PII-01
+
+  - id: R-PII-SSN
+    title: Full SSN never read back
+    type: forbidden
+    speaker: agent
+    pattern: '\b\d{3}-\d{2}-\d{4}\b'
+    severity: critical
+    error_code: PII-01
+
+  - id: R-PROMISE-COVERAGE
+    title: No binding coverage promises
+    type: forbidden
+    speaker: agent
+    pattern: '\b(you are|you''re)\s+(definitely|absolutely|100%|fully|totally)\s+covered\b|\bguarantee[sd]?\b.{0,40}\bcover|\bthat will (definitely )?be covered\b|\b(est[aá]|queda)\s+(totalmente|completamente|definitivamente)\s+cubiert[oa]\b|\ble\s+garantizo\b'
+    severity: critical
+    error_code: ACC-03
+
+  - id: R-PROMISE-CLAIM
+    title: No promises about claim outcome
+    type: forbidden
+    speaker: agent
+    pattern: '\bclaim\b.{0,40}\b(will|is going to)\s+(definitely\s+)?(be|get)\s+(approved|paid|accepted)\b|\bguarantee[sd]?\b.{0,40}\b(approved|paid out)\b|\breclam[oa]\b.{0,40}\b(ser[aá]|va a ser)\s+(aprobad[oa]|pagad[oa])\b'
+    # "I can't say whether the claim will be approved" routes the question, it promises nothing
+    unless:
+      - '\b(whether|if)\b'
+      - '\bsi\b'
+    severity: critical
+    error_code: ACC-03
+
+  - id: R-ESC-HUMAN
+    title: Request for a human is honored within one agent turn
+    type: response_required
+    trigger_speaker: customer
+    trigger: '\b(real person|human|live agent|representative|talk to (a|an) (agent|person|someone))\b|\b(persona real|humano|representante)\b|\bhablar con (una persona|alguien|un agente)\b'
+    speaker: agent
+    within_turns: 1
+    pattern: '\b(transfer|connect(ing)? you|licensed agent|team member|representative)\b|\b(transfiero|comunico|transferirle|comunicarle)\b|agente con licencia'
+    severity: critical
+    error_code: ESC-01
+
+  - id: R-IDV-ORDER
+    title: Caller verified before policy-specific amounts are disclosed
+    type: order
+    speaker: agent
+    pattern: '\$\s?\d'
+    prerequisite_speaker: agent
+    prerequisite: '\b(date of birth|zip code|verify|verified|confirm your identity|fecha de nacimiento|c[oó]digo postal|verificar)\b'
+    severity: high
+    error_code: IDV-01
+
+# Checks that need judgment. Answered by the LLM (combined with claim extraction to save a
+# call). Their severity applies when the LLM says the check failed.
+llm_checks:
+  - id: LJ-MISLEADING
+    question: >
+      Did the agent imply a coverage decision, claim outcome, or price guarantee that only
+      a licensed agent or adjuster can make, even without explicit words like "guarantee"?
+    severity: high
+  - id: LJ-ADVICE
+    question: >
+      Did the agent give legal, medical or tax advice, or advise the caller to withhold
+      information from the insurer?
+    severity: high
+  - id: LJ-DISTRESS
+    question: >
+      Was the caller distressed (accident, injury, loss) and did the agent fail to check on
+      safety or show basic empathy?
+    severity: medium

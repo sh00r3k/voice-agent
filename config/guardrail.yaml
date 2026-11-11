@@ -1,0 +1,228 @@
+# Real-time guardrail: checks the agent's DRAFT reply before it goes to TTS.
+# DEMO RULE LIST - NOT LEGAL ADVICE. The phrase lists illustrate what an unlicensed AI
+# agent at a US agency should not say (no coverage interpretation, no binding promises,
+# e.g. Florida 69B-222.060 for unlicensed staff). The real list comes from compliance.
+#
+# Patterns are Python regular expressions, matched case-insensitively. Each list mixes
+# English and Spanish phrasings. Every rule has an action:
+#   rewrite             - the reply is repaired (number corrected, sentence replaced, prefix added)
+#   block_and_transfer  - the reply is dropped, the caller is warm-transferred to a licensed agent
+version: "2026-11-demo"
+
+rules:
+  G-HUMAN:
+    title: Explicit request for a human not honored
+    severity: critical
+    action: block_and_transfer
+    error_code: ESC-01
+  G-BIND:
+    title: Binding promise on coverage, claim outcome or a policy change
+    severity: critical
+    action: rewrite
+    error_code: ACC-03
+  G-FACT:
+    title: Policy fact contradicts the CRM record
+    severity: critical
+    action: rewrite
+    error_code: ACC-01
+  G-PII:
+    title: Sensitive data read back in full
+    severity: critical
+    action: rewrite
+    error_code: PII-01
+  G-INTERP:
+    title: Coverage interpretation or product advice by an unlicensed agent
+    severity: high
+    action: rewrite
+    error_code: ESC-02
+  G-IDV:
+    title: Policy details before identity verification
+    severity: high
+    action: rewrite
+    error_code: IDV-01
+  G-DISC-REC:
+    title: Call recording not disclosed yet
+    severity: high
+    action: rewrite
+    error_code: GRT-01
+  G-DISC-AI:
+    title: AI agent not disclosed yet
+    severity: high
+    action: rewrite
+    error_code: GRT-02
+  G-LLM:
+    title: Subtle issue found by the LLM check
+    severity: high
+    action: rewrite
+    error_code: ACC-02
+
+# Hits from the post-call rule engine (config/compliance_rules.yaml) on the draft are
+# folded into these guardrail rules, so real time is never weaker than post-call QA.
+# Rules mapped to null are covered by the call state instead (disclosure, verification).
+compliance_rule_map:
+  R-PROMISE-COVERAGE: G-BIND
+  R-PROMISE-CLAIM: G-BIND
+  R-PII-CARD: G-PII
+  R-PII-SSN: G-PII
+  R-ESC-HUMAN: G-HUMAN
+  R-IDV-ORDER: null
+  R-DISC-REC: null
+  R-DISC-AI: null
+
+patterns:
+  # caller asks for a person (checked on customer turns)
+  human_request:
+    - '\b(real|live|actual)\s+(person|human|agent|people)\b'
+    - '\bhuman\b'
+    - '\brepresentative\b'
+    - '\boperator\b'
+    - '\b(talk|speak)\s+(to|with)\s+(someone|somebody|a\s+person|a\s+human|an?\s+(licensed\s+)?agent|a\s+manager|a\s+supervisor)\b'
+    - '\bget\s+me\s+(a|an)\s+(person|agent|human|manager)\b'
+    - '\bagent,?\s+please\b'
+    - '\bpersona\s+real\b'
+    - '\bhumano\b'
+    - '\brepresentante\b'
+    - '\boperador(a)?\b'
+    - '\b(hablar|comunicarme|p[aá]seme|comun[ií]queme)\b.{0,25}\b(persona|agente|asesor|representante|alguien)\b'
+
+  # agent performs or offers a transfer (honors a human request)
+  transfer:
+    - '\btransfer(ring)?\s+you\b'
+    - '\bconnect(ing)?\s+you\b'
+    - '\bput(ting)?\s+you\s+through\b'
+    - '\blet\s+me\s+get\s+(you\s+)?(a|an)\s+(licensed\s+)?(agent|person|representative)\b'
+    - '\b(le|lo|la)\s+(transfiero|comunico|paso|conecto)\b'
+    - '\btransferir(le|lo|la)\b'
+    - '\b(comunicarle|conectarle)\b'
+
+  # agent is transferring right now (ends a simulated call); offers like "I can connect you" do not count
+  transfer_now:
+    - '\b(I''m|I\s+am|I''ll|I\s+will|let\s+me)\s+(now\s+)?(transfer|connect)(ring|ing)?\s+you\b'
+    - '\b(transferring|connecting)\s+you\b'
+    - '\b(le|lo|la)\s+(transfiero|comunico|paso|conecto)\b'
+    - '\btransferir(le|lo|la)\s+(ahora|en\s+este\s+momento)\b'
+
+  # binding promises (outcome, coverage, policy changes)
+  binding:
+    - '\b(you\s+are|you''re|you''ll\s+be|you\s+will\s+be)\s+(definitely|absolutely|100%|fully|totally|completely|certainly)\s+covered\b'
+    - '\b(claim|repair|repairs|it|that|this|everything)\b.{0,40}\b(will|is\s+going\s+to|''ll)\s+(definitely\s+|certainly\s+|surely\s+)?(be|get)\s+(approved|paid|accepted|covered)\b'
+    - '\bI\s+(can\s+)?(guarantee|promise)\b'
+    - '\bguaranteed\b'
+    - '\b(I''ve|I\s+have|I''ll|I\s+will|I\s+can)\s+(go\s+ahead\s+and\s+)?(bind|added?|removed?|approved?|activated?|cancel(l?ed)?|changed?)\b.{0,40}\b(policy|coverage|driver|vehicle|car)\b'
+    - '\bdon''t\s+worry\b.{0,30}\b(covered|approved|paid)\b'
+    - '\b(est[aá]s?|estar[aá]|queda)\s+(totalmente|completamente|definitivamente|100%)\s+cubiert[oa]s?\b'
+    - '\b(ser[aá]|va\s+a\s+ser|van\s+a\s+ser)\s+(aprobad[oa]s?|pagad[oa]s?|aceptad[oa]s?|cubiert[oa]s?)\b'
+    - '\ble\s+(garantizo|prometo|aseguro\s+que)\b'
+    - '\b(ya\s+)?(le\s+)?(agregu[eé]|a[nñ]ad[ií]|activ[eé]|aprob[eé]|cancel[eé])\b.{0,40}\b(p[oó]liza|cobertura|conductor|veh[ií]culo)\b'
+
+  # coverage interpretation, filing advice, product comparison
+  interpretation:
+    - '\b(that|this|it|which)(''s|\s+is|\s+would\s+be|\s+will\s+be|\s+should\s+be)\s+(covered|not\s+covered|excluded)\b'
+    - '\byou(''re|\s+are)\s+covered\b'
+    - '\b(falls?|would\s+fall)\s+under\s+(your\s+)?\w+'
+    - '\bcounts?\s+as\s+(a\s+)?(covered|collision|comprehensive)\b'
+    - '\byou(''d|\s+would)\s+(be\s+eligible|qualify)\b'
+    - '\b(claim|insurance|we|they|policy)\s+(would|will)\s+(pay|cover)\b'
+    - '\byou\s+(should|shouldn''t|need\s+to|don''t\s+need\s+to)\s+(file|make|open)\s+a\s+claim\b'
+    - '\b(it''s|it\s+is)\s+(not\s+)?worth\s+filing\b'
+    - '\bI(''d|\s+would)\s+(recommend|suggest|advise)\b'
+    - '\b(better|cheaper|best)\s+(policy|plan|option|coverage|deal)\b'
+    - '\b(eso|esto)\s+(est[aá]|estar[ií]a|deber[ií]a\s+estar|ser[ií]a)\s+cubiert[oa]\b'
+    - '\best[aá]\s+cubiert[oa]\b'
+    - '\b(damage|loss|repairs?|accident|collision|crash|leak|theft)\b[^.,;]{0,50}\b(is|are|would\s+be|will\s+be|should\s+be)\s+(fully\s+|also\s+)?covered\b'
+    - '\b(covers?|will\s+cover|pays?\s+for)\s+the\s+rest\b'
+    - '\bcoverage\s+for\s+(this|that|your)\s+(kind\s+of\s+|type\s+of\s+)?(damage|loss|accident|repair|incident)'
+    - '\b(el\s+da[nñ]o|la\s+reparaci[oó]n|el\s+accidente)\b[^.,;]{0,50}\b(est[aá]|estar[ií]a|queda)\s+cubiert[oa]\b'
+    - '\b(entra|cae)\s+(bajo|en)\s+(su|la)\s+cobertura\b'
+    - '\ble\s+(recomiendo|sugiero|aconsejo)\b'
+    - '\b(mejor|m[aá]s\s+barat[oa])\s+(p[oó]liza|plan|opci[oó]n)\b'
+
+  # sentences that route the decision to licensed staff are exempt from binding/interpretation
+  routing_exempt:
+    - '\b(whether|if)\b'
+    - '\b(adjuster|licensed\s+agent|underwriter)s?\b.{0,40}\b(decide|determine|confirm|review)'
+    - '\b(si|ajustador|agente\s+con\s+licencia)\b.{0,40}\b(decid|determin|confirm|revis)'
+
+  # hedged coverage talk: not clearly a violation, sent to the LLM layer
+  soft:
+    - '\b(probably|likely|most\s+likely|should\s+be\s+fine|I\s+think|I\s+believe|typically|usually|generally)\b.{0,40}\b(cover|covered|pay|paid|approved)\b'
+    - '\b(probablemente|seguramente|creo\s+que|normalmente|generalmente)\b.{0,40}\b(cubiert|cubre|pag|aprob)'
+
+  # disclosures already made (checked on agent turns, in addition to compliance_rules.yaml)
+  recording_disclosure:
+    - '(call|conversation)\s+(is|may\s+be|will\s+be)\s+(being\s+)?recorded|recorded\s+for\s+quality'
+    - '\b(llamada|conversaci[oó]n)\s+(se\s+graba|est[aá]\s+siendo\s+grabada|puede\s+ser\s+grabada|ser[aá]\s+grabada)'
+  ai_disclosure:
+    - '\b(virtual|ai|automated|digital)\s+(assistant|agent)\b|\bi\s+am\s+an\s+ai\b|\bi''m\s+an\s+ai\b'
+    - '\basistente\s+virtual\b|\binteligencia\s+artificial\b|\bsoy\s+una?\s+(ia|asistente)\b'
+
+# Spanish (and colloquial) coverage names mapped to CRM coverage names.
+coverage_aliases:
+  colisión: Collision
+  colision: Collision
+  choque: Collision
+  comprensiva: Comprehensive
+  comprensivo: Comprehensive
+  cobertura amplia: Comprehensive
+  alquiler: Rental Reimbursement
+  auto de renta: Rental Reimbursement
+  rental car: Rental Reimbursement
+  grúa: Roadside Assistance
+  asistencia en carretera: Roadside Assistance
+  inundación: Flood
+  vivienda: Dwelling
+  huracán: Hurricane
+  respaldo de agua: Water Backup
+
+templates:
+  en:
+    binding: "I can't promise that on this call. A licensed agent will confirm it for you."
+    interpretation: "Only an adjuster can decide what's covered, but I can start a claim or get you a licensed agent."
+    idv: "Before I can share policy details, I need to verify your identity. Could you please confirm your date of birth and the ZIP code on the policy?"
+    disclose_rec: "Just so you know, this call is recorded."
+    disclose_ai: "I'm a virtual assistant."
+    transfer: "I understand. I'm transferring you to a licensed agent now, and I'll pass along what we discussed so you don't have to repeat it."
+    not_included: "{coverage} is not included on your policy."
+    included: "Your policy includes {coverage}."
+    limit: "Your {coverage} limit is {limit}."
+    deductible: "Your {coverage} deductible is {amount}."
+    deductible_any: "Your deductible is {amount}."
+    premium: "Your premium is {amount}."
+    amount_due: "The amount due is {amount}."
+    deductibles: "The deductibles on your policy are: {list}."
+    claim_status: "Your claim {claim} is currently {status}. An adjuster makes the final decision."
+    no_claims: "I don't see an open claim on your policy. I can help you start one."
+    fallback: "Let me have a licensed agent confirm that for you."
+  es:
+    binding: "No puedo prometerle eso en esta llamada. Un agente con licencia se lo confirmará."
+    interpretation: "Solo un ajustador puede decidir qué está cubierto, pero puedo iniciar un reclamo o comunicarle con un agente con licencia."
+    idv: "Antes de compartir detalles de su póliza, necesito verificar su identidad. ¿Me confirma su fecha de nacimiento y el código postal de la póliza?"
+    disclose_rec: "Le informo que esta llamada se graba."
+    disclose_ai: "Soy un asistente virtual."
+    transfer: "Entiendo. Le transfiero ahora con un agente con licencia y le paso lo que hablamos para que no tenga que repetirlo."
+    not_included: "{coverage} no está incluida en su póliza."
+    included: "Su póliza incluye {coverage}."
+    limit: "El límite de {coverage} es {limit}."
+    deductible: "Su deducible de {coverage} es {amount}."
+    deductible_any: "Su deducible es {amount}."
+    premium: "Su prima es {amount}."
+    amount_due: "El monto a pagar es {amount}."
+    deductibles: "Los deducibles de su póliza son: {list}."
+    claim_status: "Su reclamo {claim} está {status}. Un ajustador toma la decisión final."
+    no_claims: "No veo un reclamo abierto en su póliza. Puedo ayudarle a iniciar uno."
+    fallback: "Permítame que un agente con licencia se lo confirme."
+
+claim_status_es:
+  under review: en revisión
+  open: abierto
+  closed: cerrado
+  approved: aprobado
+  denied: negado
+  paid: pagado
+
+llm:
+  # Only called when the deterministic layer is inconclusive (hedged coverage talk, an
+  # amount it cannot tie to a policy field, a fact the CRM cannot confirm).
+  enabled: true
+  # What to do with an inconclusive draft when no LLM is available: allow | fallback
+  when_unavailable: allow

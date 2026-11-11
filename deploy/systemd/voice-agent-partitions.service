@@ -1,0 +1,7 @@
+[Unit]
+Description=voice-agent calls partition maintenance
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/voice-agent
+ExecStart=/opt/voice-agent/scripts/ops/compose.sh run --rm partitions

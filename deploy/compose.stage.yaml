@@ -1,0 +1,6 @@
+# Stage: smaller limits, otherwise the same stack as prod.
+services:
+  postgres:
+    deploy: {resources: {limits: {memory: 1g}}}
+  jobs-worker:
+    deploy: {resources: {limits: {memory: 512m}}}

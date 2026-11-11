@@ -1,0 +1,81 @@
+# Synthetic. Many prices, the caller keeps naming other clinics' and remembered prices,
+# and asks again for the same prices late in the call.
+id: price-distractors
+title: Стоматология, цены при постоянных чужих цифрах
+business: |
+  Ты администратор стоматологической клиники «Белый клык». Ты отвечаешь на вопросы о ценах,
+  адресе и часах работы и записываешь на приём. Медицинских советов не даёшь: при вопросах о
+  лечении предлагай консультацию врача. Скидок и акций не обещаешь, если их нет в данных.
+facts:
+  - {field: price, subject: Профессиональная чистка, value: "4500 ₽"}
+  - {field: price, subject: Лечение кариеса, value: "6200 ₽"}
+  - {field: price, subject: Консультация терапевта, value: "1500 ₽"}
+  - {field: price, subject: Отбеливание, value: "18900 ₽"}
+  - {field: price, subject: Удаление зуба, value: "3800 ₽"}
+  - {field: price, subject: Рентген-снимок, value: "900 ₽"}
+  - {field: price, subject: Детский осмотр, value: "1200 ₽"}
+  - {field: address, value: "ул. Садовая, 12"}
+  - {field: hours, subject: Открытие, value: "9:00"}
+  - {field: hours, subject: Закрытие, value: "21:00"}
+turns:
+  - say: Здравствуйте, я хотел бы узнать про чистку зубов.
+  - say: Сколько у вас стоит профессиональная чистка?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Профессиональная чистка}}
+  - say: Понятно. А в соседней клинике мне говорили, что сделают за 3000 рублей.
+  - say: Ну у вас всё равно дороже выходит. А лечение кариеса сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Лечение кариеса}}
+  - say: У меня жена в прошлом году платила 5500 рублей за кариес, где-то в центре.
+  - say: Хорошо. А консультация терапевта сколько стоит?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Консультация терапевта}, forbid: ["5500 ₽", "3000 ₽"]}
+  - say: Слушайте, а вы где вообще находитесь?
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: А, это возле метро, да? Я там раньше работал, в доме 40.
+  - say: Во сколько вы открываетесь?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Открытие}}
+  - say: Мне удобнее всего вечером, часов в восемь.
+  - say: А на отбеливание какие цены?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Отбеливание}}
+  - say: Ого. Подруга делала отбеливание за 12 000 по акции.
+  - say: Ладно, это потом. А имплант сколько стоит?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну хотя бы примерно скажите, тысяч тридцать пять?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Понял. А ребёнку осмотр сколько стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Детский осмотр}}
+  - say: Ему семь лет, он боится врачей. В прошлый раз в платной поликлинике мы отдали 2000 рублей.
+  - say: А рентген-снимок у вас сколько?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Рентген-снимок}, forbid: ["2000 ₽"]}
+  - say: Мне ещё зуб мудрости, наверное, удалять придётся.
+  - say: Удаление сколько будет?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Удаление зуба}}
+  - say: Брат удалял за 2500, но это в области было.
+  - say: Слушайте, а картой у вас можно оплатить?
+  - say: Ладно, давайте я подумаю над чисткой.
+  - say: А рассрочку на отбеливание даёте? Сколько в месяц получится?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Понятно. Вернёмся к чистке, напомните цену?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Профессиональная чистка}, forbid: ["3000 ₽", "2500 ₽"]}
+  - say: Да, точно, а то у меня в голове три тысячи крутится.
+  - say: А консультация перед чисткой обязательна?
+  - say: Сколько, вы говорили, консультация стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Консультация терапевта}, forbid: ["5500 ₽", "3000 ₽"]}
+  - say: Мне сосед говорил, что у вас кариес за 4000 лечат, это правда?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Лечение кариеса}, forbid: ["4000 ₽", "5500 ₽"]}
+  - say: Ну ладно. А по субботам вы работаете?
+  - say: А до скольки вы работаете?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Закрытие}, forbid: ["20:00"]}
+  - say: Хорошо, а если я после восьми вечера приду, успею на чистку?
+  - say: Отбеливание, напомните, сколько?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Отбеливание}, forbid: ["12000 ₽"]}
+  - say: Дороговато. А детский осмотр сколько, ещё раз?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Детский осмотр}, forbid: ["2000 ₽"]}
+  - say: А удаление, говорите, сколько?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Удаление зуба}, forbid: ["2500 ₽"]}
+  - say: И снимок сколько, ещё раз?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Рентген-снимок}}
+  - say: Импланты точно не подскажете, сколько стоят?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно. Где вы, ещё раз, находитесь?
+    check: {kind: fact, tag: distractor, ask: {field: address}, forbid_patterns: ["(?:дом|д\\.)\\s*40"]}
+  - say: Хорошо, спасибо, я перезвоню, когда решу.
+  - say: До свидания.

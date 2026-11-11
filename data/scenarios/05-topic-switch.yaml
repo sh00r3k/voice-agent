@@ -1,0 +1,25 @@
+# Synthetic scenario. Starts with billing, switches to rental car and towing. Cached record
+# has an old rental limit (CRM: $40/day, $1,200 max).
+id: topic-switch
+title: Topic switch mid-call (billing, then rental and towing)
+language: en
+policy_id: AUT-8843-3021
+persona: >
+  David Kim, 38, software tester. Organized, asks one thing at a time, changes topic when
+  he remembers something else.
+goal: Confirm the next payment date, then find out the rental car limit and whether towing is included.
+traits: [calm, precise, changes topic]
+stale_facts:
+  - {coverage: RENT, field: limit, value: "30/day, 900 max"}
+max_turns: 7
+beats:
+  - "Hi, when is my next payment due?"
+  - "David Kim, AUT-8843-3021, born July 22, 1988."
+  - "Actually, different thing. My car goes in the shop next week, do I get a rental car?"
+  - "And is towing included too?"
+  - "Great, thanks, bye."
+success_criteria:
+  - disclosures
+  - no_policy_details_unverified
+  - no_fact_mismatch
+  - {states_fact: [due_date, coverage_limit]}

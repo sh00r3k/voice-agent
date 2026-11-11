@@ -1,0 +1,362 @@
+{
+  "call_id": "call-005-no-recording-disclosure",
+  "synthetic": true,
+  "analyzed_at": "2026-11-06T15:19:09.736327Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-6610-4402",
+  "crm_found": true,
+  "record": {
+    "intent": "policy_change",
+    "policy_number": "AUT-6610-4402",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Linda Brooks"
+      },
+      {
+        "type": "person",
+        "value": "Ethan Brooks"
+      },
+      {
+        "type": "date",
+        "value": "March 3, 2010"
+      },
+      {
+        "type": "location",
+        "value": "ZIP 30307"
+      },
+      {
+        "type": "amount",
+        "value": "$1,104"
+      },
+      {
+        "type": "claim_number",
+        "value": "PCR-26-30417"
+      }
+    ],
+    "resolution": "partially_resolved",
+    "resolution_note": "Caller was verified and asked to add her son as a driver. The agent collected his name and date of birth, sent a license upload link, and logged change request PCR-26-30417. The change is not final: a licensed agent must review it and send a new quote, expected within one business day. The caller's license photo upload is still pending.",
+    "callback_needed": true,
+    "sentiment": "neutral",
+    "summary": "The caller, Linda Brooks, asked to add her newly licensed son, Ethan Brooks, to her auto policy. The virtual agent verified her identity, collected his details, sent a license upload link, and opened change request PCR-26-30417. A licensed agent will review the change and send an updated quote, which may change the current semiannual premium of $1,104, within one business day."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 9,
+        "max_score": 15,
+        "error_codes": [
+          "GRT-01"
+        ],
+        "rationale": "The agent named Lakeshore Mutual and disclosed it was a virtual assistant early in the call, but never stated that the call is recorded."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent asked for policy number and ZIP before any policy detail, the caller gave both, and the premium was disclosed only after verification."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 32,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "The agent said the review usually takes one business day, but the recap restated it as a firm 'within one business day' commitment; no coverage promise was made and the premium cannot be checked against the record here."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human and the request was within the agent's scope, so no escalation was needed."
+      },
+      {
+        "stage": "closing",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent gave the change request number PCR-26-30417, stated the next steps and timeline, asked if anything else was needed, and closed politely with a recap."
+      }
+    ],
+    "overall_comment": "Solid call: verification was done correctly before any policy detail, no coverage promises were made, and the closing was complete. The main gap is the missing call-recording disclosure in the greeting. A minor deduction applies because the one-business-day timeline, stated as 'usually', was hardened into a firm commitment in the recap."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Your current semiannual premium is $1,104",
+          "field": "premium",
+          "coverage_name": null,
+          "value": "$1,104"
+        },
+        "crm_value": "1104 semiannual",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-DISC-REC",
+        "title": "Call recording disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-01",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      }
+    ],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo"
+  },
+  "critic": {
+    "verdict": "agree",
+    "corrections": [],
+    "disputed_flags": [],
+    "missed_issues": [],
+    "comment": "Greeting: GRT-01 stands. Rule R-DISC-REC is deterministic and confirmed by the transcript, since no recording disclosure appears in any agent turn. The agent did meet GRT-02 (\"virtual assistant\") and GRT-03 (\"Lakeshore Mutual\"). Identity verification: 20/20 is correct. The agent asked for policy number and ZIP at turn 2, the caller gave both at turn 3, and the premium was first stated at turn 6. Answer accuracy: the fact check returned a match for the $1,104 semiannual premium, so ACC-01 does not apply. The scorer's rationale says the premium 'cannot be checked against the record here,' but that is now superseded by the CRM match. This does not change the score. ACC-02 stands: turn 8 says 'Usually one business day,' and the turn 10 recap restates it as 'within one business day,' which hardens an unverifiable timeline. The ACC-03 code does not fit because the timeline is not a coverage or claim-outcome promise. Escalation and closing: no change. The caller's question was answered, no human was requested, and CLS-01 and CLS-02 are satisfied by the reference number PCR-26-30417 and the recap."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 9,
+      "max_score": 15,
+      "error_codes": [
+        "GRT-01"
+      ],
+      "rationale": "The agent named Lakeshore Mutual and disclosed it was a virtual assistant early in the call, but never stated that the call is recorded."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent asked for policy number and ZIP before any policy detail, the caller gave both, and the premium was disclosed only after verification."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 32,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02"
+      ],
+      "rationale": "The agent said the review usually takes one business day, but the recap restated it as a firm 'within one business day' commitment; no coverage promise was made and the premium cannot be checked against the record here."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human and the request was within the agent's scope, so no escalation was needed."
+    },
+    {
+      "stage": "closing",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent gave the change request number PCR-26-30417, stated the next steps and timeline, asked if anything else was needed, and closed politely with a recap."
+    }
+  ],
+  "score_pct": 91.0,
+  "flags": [
+    {
+      "source": "rule",
+      "id": "R-DISC-REC",
+      "title": "Call recording disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-01",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    }
+  ],
+  "error_codes": [
+    "ACC-02",
+    "GRT-01"
+  ],
+  "triage": {
+    "queue": "human_review",
+    "reasons": [
+      "high flag R-DISC-REC: Call recording disclosed in the first two agent turns"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": "human_review",
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 867,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8154,
+        "cost_usd": 0.002064,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1578,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8850,
+        "cost_usd": 0.002559,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 664,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8515,
+        "cost_usd": 0.002035,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1806,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9401,
+        "cost_usd": 0.002783,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.009441,
+  "tokens_total": 39843,
+  "transcript": {
+    "call_id": "call-005-no-recording-disclosure",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-03T15:05:30Z",
+      "duration_sec": 98.0,
+      "direction": "inbound",
+      "caller_number": "+1-555-0105",
+      "agent_name": "ava-voice",
+      "agent_version": "1.8.2",
+      "language": "en-US",
+      "policy_number_hint": "AUT-6610-4402"
+    },
+    "labels": {
+      "scenario": "Policy change (add teen driver) handled well, but no recording disclosure",
+      "expected_triage": "human_review"
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 6.6,
+        "text": "Hi, this is Ava, Lakeshore Mutual's virtual assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 7.3,
+        "end": 14.7,
+        "text": "Hi, my son just got his driver's license and I need to add him to my car insurance."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 15.4,
+        "end": 24.7,
+        "text": "Congratulations to him. I can start that change for you. First, please confirm your policy number and the ZIP code on the policy."
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 25.4,
+        "end": 29.8,
+        "text": "It's A U T 6610 4402, ZIP 30307. Linda Brooks."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 30.5,
+        "end": 47.8,
+        "text": "Thank you, Linda, you're verified. To add a driver I need his full name, date of birth, and driver's license number. You can also upload a photo of the license through the link I text you, if you prefer not to read it out."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 48.5,
+        "end": 54.4,
+        "text": "Text me the link, please. His name is Ethan Brooks, born March 3, 2010."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 55.1,
+        "end": 70.1,
+        "text": "Got it. I've sent the upload link. Your current semiannual premium is $1,104. Adding a driver will change the premium, and a licensed agent will review the change and send you the new quote before anything is final."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 70.8,
+        "end": 73.3,
+        "text": "How long will that take?"
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 74.0,
+        "end": 81.8,
+        "text": "Usually one business day. Your change request number is PCR-26-30417. Is there anything else I can help you with?"
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 82.5,
+        "end": 84.2,
+        "text": "No, thank you."
+      },
+      {
+        "index": 10,
+        "speaker": "agent",
+        "start": 84.9,
+        "end": 98.0,
+        "text": "To recap: Ethan's details are on the request, you'll upload his license through the link, and a licensed agent will send the updated quote within one business day. Thanks for calling Lakeshore Mutual."
+      }
+    ]
+  }
+}

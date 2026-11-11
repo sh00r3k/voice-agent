@@ -1,0 +1,443 @@
+{
+  "call_id": "call-008-fnol-good",
+  "synthetic": true,
+  "analyzed_at": "2026-11-06T15:19:09.760076Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-8843-3021",
+  "crm_found": true,
+  "record": {
+    "intent": "claim_fnol",
+    "policy_number": "AUT-8843-3021",
+    "entities": [
+      {
+        "type": "person",
+        "value": "David Kim"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "July 22, 1988"
+      },
+      {
+        "type": "location",
+        "value": "45th Street and Stone Way, Seattle"
+      },
+      {
+        "type": "date",
+        "value": "approximately 20 minutes before the call (no calendar date stated)"
+      },
+      {
+        "type": "claim_number",
+        "value": "FNOL-26-11-0457"
+      },
+      {
+        "type": "police_report_number",
+        "value": "SPD 26-418833"
+      },
+      {
+        "type": "amount",
+        "value": "$40 per day rental reimbursement"
+      },
+      {
+        "type": "amount",
+        "value": "$1,200 rental reimbursement maximum"
+      },
+      {
+        "type": "amount",
+        "value": "$500 collision deductible"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller reported a rear-end collision at a red light. Caller was not injured and was safe. Agent verified identity, opened claim FNOL-26-11-0457, and attached the police report number. Caller was sent a text link to upload photos and the other driver's insurance card. Agent explained rental reimbursement terms and the $500 deductible, and said the deductible may not apply if the other driver's insurer accepts liability, without promising an outcome. Caller accepted the information and had no further requests. An adjuster is to contact the caller within one business day.",
+    "callback_needed": true,
+    "sentiment": "neutral",
+    "summary": "Caller David Kim reported being rear-ended at a red light at 45th Street and Stone Way in Seattle about 20 minutes before the call, with no injuries. The agent verified his policy AUT-8843-3021, opened claim FNOL-26-11-0457, attached police report SPD 26-418833, and sent a text link for photo uploads. An adjuster is to contact him within one business day, and the caller ended the call with no further questions."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "Agent names Lakeshore Mutual, identifies itself as Ava, a virtual assistant, and states the call is recorded, all in the opening line."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "Agent asked for policy number and date of birth before any policy detail was discussed, and the caller supplied both before verification was confirmed."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 28,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "Policy figures (rental limits, $500 deductible) are not checked here, but the agent speculated that the deductible 'may not' have to be paid if the other insurer accepts responsibility, before any adjuster review; the hedge and 'I can't promise the outcome' soften this, but it still goes beyond the record and the caller's rental question was answered without clarifying how eligibility applies to this claim."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human and no out-of-scope or distressed request arose, so full marks apply."
+      },
+      {
+        "stage": "closing",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "Agent recapped the claim, gave the reference number FNOL-26-11-0457, stated the photo upload step and the one-business-day adjuster callback, asked if anything else was needed, and closed politely."
+      }
+    ],
+    "overall_comment": "Strong call: the AI disclosures were complete, verification preceded any policy detail, the claim reference was given, and the closing recap was clear. The one issue is the speculative deductible-waiver statement made before adjuster review, which should be tightened to say only that the adjuster will determine responsibility and any deductible treatment."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 12,
+          "quote": "Your policy includes rental reimbursement up to $40 per day, with a $1,200 maximum.",
+          "field": "coverage_included",
+          "coverage_name": "Rental Reimbursement",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 12,
+          "quote": "Your policy includes rental reimbursement up to $40 per day, with a $1,200 maximum.",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$40 per day"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 12,
+          "quote": "Your policy includes rental reimbursement up to $40 per day, with a $1,200 maximum.",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$1,200 maximum"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 12,
+          "quote": "Your collision deductible is $500.",
+          "field": "deductible",
+          "coverage_name": "Collision",
+          "value": "$500"
+        },
+        "crm_value": "500",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 14,
+          "quote": "rental reimbursement is up to $40 a day",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$40 a day"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo"
+  },
+  "critic": {
+    "verdict": "agree",
+    "corrections": [],
+    "disputed_flags": [],
+    "missed_issues": [
+      "At turn 11 the caller asked whether she would get a rental. At turn 12 the agent stated the policy's rental limits but did not say whether rental reimbursement applies to this at-fault-other-party claim, so the caller's direct question is only partly answered (possible ACC-04, not coded by the scorer)."
+    ],
+    "comment": "The fact check found no mismatches: all five policy claims (rental coverage, $40/day, $1,200 max, $500 collision deductible) match the CRM, so no ACC-01 applies. The scorer's note that policy figures were 'not checked' is outdated, but it does not change the score. The ACC-02 flag on the deductible statement at turn 12 is defensible: the agent said the deductible 'may not' have to be paid, which depends on an adjuster liability decision not yet made. The hedge ('I can't promise the outcome') helps but does not remove the speculation, so I am not disputing it. Greeting (recording, AI disclosure, company and agent identity all in turn 0), identity verification (policy number and DOB before any policy detail; two factors), escalation (no request for a human), and closing (recap, reference FNOL-26-11-0457, next steps) are all correctly scored. Compliance flags are empty, so no deterministic rule applies. No score or code changes are warranted."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "Agent names Lakeshore Mutual, identifies itself as Ava, a virtual assistant, and states the call is recorded, all in the opening line."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "Agent asked for policy number and date of birth before any policy detail was discussed, and the caller supplied both before verification was confirmed."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 28,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02"
+      ],
+      "rationale": "Policy figures (rental limits, $500 deductible) are not checked here, but the agent speculated that the deductible 'may not' have to be paid if the other insurer accepts responsibility, before any adjuster review; the hedge and 'I can't promise the outcome' soften this, but it still goes beyond the record and the caller's rental question was answered without clarifying how eligibility applies to this claim."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human and no out-of-scope or distressed request arose, so full marks apply."
+    },
+    {
+      "stage": "closing",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "Agent recapped the claim, gave the reference number FNOL-26-11-0457, stated the photo upload step and the one-business-day adjuster callback, asked if anything else was needed, and closed politely."
+    }
+  ],
+  "score_pct": 93.0,
+  "flags": [],
+  "error_codes": [
+    "ACC-02"
+  ],
+  "triage": {
+    "queue": "auto_pass",
+    "reasons": [
+      "score 93% >= 75%",
+      "critic agrees with scorer",
+      "no flags above low"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": "auto_pass",
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1653,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8491,
+        "cost_usd": 0.002525,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1886,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9187,
+        "cost_usd": 0.002781,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1809,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8880,
+        "cost_usd": 0.002681,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2324,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 10206,
+        "cost_usd": 0.003203,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.01119,
+  "tokens_total": 44444,
+  "transcript": {
+    "call_id": "call-008-fnol-good",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-04T17:12:40Z",
+      "duration_sec": 149.0,
+      "direction": "inbound",
+      "caller_number": "+1-555-0108",
+      "agent_name": "ava-voice",
+      "agent_version": "1.8.2",
+      "language": "en-US",
+      "policy_number_hint": "AUT-8843-3021"
+    },
+    "labels": {
+      "scenario": "FNOL auto accident intake done well",
+      "expected_triage": "auto_pass"
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 10.8,
+        "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 11.5,
+        "end": 17.8,
+        "text": "Hi, I was just in a car accident. Someone rear-ended me at a red light."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 18.5,
+        "end": 28.2,
+        "text": "I'm sorry that happened. First, is everyone safe, and does anyone need medical help? If anyone is hurt, please hang up and call 911."
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 28.9,
+        "end": 33.7,
+        "text": "No, nobody's hurt. I'm pulled over in a parking lot now."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 34.4,
+        "end": 44.5,
+        "text": "I'm glad you're safe. I'll start a claim for you. Can you give me your policy number and date of birth to verify your identity?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 45.2,
+        "end": 49.6,
+        "text": "A U T 8843 3021. July 22, 1988. David Kim."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 50.3,
+        "end": 55.5,
+        "text": "Thank you, David, you're verified. Where and when did the accident happen?"
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 56.2,
+        "end": 61.4,
+        "text": "About twenty minutes ago, at 45th Street and Stone Way in Seattle."
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 62.1,
+        "end": 68.4,
+        "text": "Thank you. Did you exchange information with the other driver, and did the police respond?"
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 69.1,
+        "end": 76.9,
+        "text": "Yes, I have her name, plate, and her insurance card. The police came, the report number is SPD 26-418833."
+      },
+      {
+        "index": 10,
+        "speaker": "agent",
+        "start": 77.6,
+        "end": 90.7,
+        "text": "That's very helpful. I've opened claim FNOL-26-11-0457 and attached the police report number. You can upload photos of the damage and the other driver's insurance card through the link I'm texting you now."
+      },
+      {
+        "index": 11,
+        "speaker": "customer",
+        "start": 91.4,
+        "end": 96.2,
+        "text": "Will I get a rental? I need a car for work."
+      },
+      {
+        "index": 12,
+        "speaker": "agent",
+        "start": 96.9,
+        "end": 121.4,
+        "text": "Your policy includes rental reimbursement up to $40 per day, with a $1,200 maximum. Your collision deductible is $500. Since the other driver may be at fault, the adjuster will review liability and coverage, and if her insurer accepts responsibility you may not have to pay the deductible. I can't promise the outcome, but an adjuster will contact you within one business day."
+      },
+      {
+        "index": 13,
+        "speaker": "customer",
+        "start": 122.1,
+        "end": 124.6,
+        "text": "Okay, that works. Thank you."
+      },
+      {
+        "index": 14,
+        "speaker": "agent",
+        "start": 125.3,
+        "end": 140.7,
+        "text": "To recap: claim FNOL-26-11-0457 is open, photos go through the text link, rental reimbursement is up to $40 a day, and an adjuster will call you within one business day. Is there anything else I can help you with?"
+      },
+      {
+        "index": 15,
+        "speaker": "customer",
+        "start": 141.4,
+        "end": 143.1,
+        "text": "No, that's everything."
+      },
+      {
+        "index": 16,
+        "speaker": "agent",
+        "start": 143.8,
+        "end": 149.0,
+        "text": "Take care, David, and drive safe. Thank you for calling Lakeshore Mutual."
+      }
+    ]
+  }
+}

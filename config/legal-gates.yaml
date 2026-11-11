@@ -1,0 +1,53 @@
+# Legal blockers, executed by core/ops/legal_gates.py.
+# An open gate refuses the action for the listed packs ("*" = every pack).
+# Closing a gate: status closed + closed_on, lawyer, conclusion.
+# The questions below are an illustrative set for a demo, not legal advice.
+gates:
+  - id: LG-1
+    question: Data processing agreement and regulator notifications for handling medical data on behalf of a clinic
+    blocks_text: real calls of the `clinic` and `dental` packs
+    status: open
+    blocks:
+      - {action: tenant_activation, packs: [clinic, dental]}
+  - id: LG-2
+    question: "Call recording in a clinic: is a notice enough or is written consent needed; voice as biometric data"
+    blocks_text: audio recording in `clinic` and `dental`
+    status: open
+    blocks:
+      - {action: audio_recording, packs: [clinic, dental]}
+  - id: LG-3
+    question: "Callbacks and reminders: what counts as advertising, consent form naming the caller, mass-call status"
+    blocks_text: launching outbound calls
+    status: open
+    blocks:
+      - {action: outbound_launch, packs: ["*"]}
+  - id: LG-4
+    question: Carrier contracts and caller-ID labelling for automated calls
+    blocks_text: launching outbound calls
+    status: open
+    blocks:
+      - {action: outbound_launch, packs: ["*"]}
+  - id: LG-5
+    question: Where triage ends and a regulated medical device begins
+    blocks_text: doctor selection scenarios in `clinic` and `dental`
+    status: open
+    blocks:
+      - {action: doctor_selection, packs: [clinic, dental]}
+  - id: LG-6
+    question: Billing, invoicing and tax setup for the service
+    blocks_text: taking the first payment
+    status: open
+    blocks:
+      - {action: first_payment, packs: ["*"]}
+  - id: LG-7
+    question: Data processing agreement with the tenant, threat model, protection level of the hosting
+    blocks_text: the first tenant contract, `clinic` and `dental` included
+    status: open
+    blocks:
+      - {action: tenant_activation, packs: ["*"]}
+  - id: LG-8
+    question: No legal advice by voice; handling attorney-client privilege
+    blocks_text: the `intake` pack
+    status: open
+    blocks:
+      - {action: tenant_activation, packs: [intake]}

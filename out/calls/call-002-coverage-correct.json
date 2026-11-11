@@ -1,0 +1,436 @@
+{
+  "call_id": "call-002-coverage-correct",
+  "synthetic": true,
+  "analyzed_at": "2026-11-06T15:18:38.196440Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "HOM-7781-0034",
+  "crm_found": true,
+  "record": {
+    "intent": "coverage_question",
+    "policy_number": "HOM-7781-0034",
+    "entities": [
+      {
+        "type": "person",
+        "value": "James Carter"
+      },
+      {
+        "type": "policy_number",
+        "value": "HOM-7781-0034"
+      },
+      {
+        "type": "location",
+        "value": "ZIP 43215 (insured home)"
+      },
+      {
+        "type": "coverage",
+        "value": "Water Backup endorsement"
+      },
+      {
+        "type": "amount",
+        "value": "$10,000 water backup limit"
+      },
+      {
+        "type": "amount",
+        "value": "$1,000 water backup deductible"
+      },
+      {
+        "type": "coverage",
+        "value": "Flood (not included in policy)"
+      },
+      {
+        "type": "date",
+        "value": "next week (relative, caller's stated timeframe for a possible flood policy discussion)"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked whether water backup from a sump pump or sewer is covered. Agent verified identity by policy number and ZIP, then explained the Water Backup endorsement ($10,000 limit, $1,000 deductible) and that flood is not covered under the homeowners policy. Agent offered a licensed agent for a flood policy; caller declined for now and said 'maybe next week.' No callback or transfer was requested.",
+    "callback_needed": false,
+    "sentiment": "neutral",
+    "summary": "Caller James Carter asked whether his homeowners policy covers water backing up into the basement from an aging sump pump ahead of a storm. The agent confirmed the Water Backup endorsement ($10,000 limit, $1,000 deductible) and explained that flood is not covered and would require a separate policy. The caller declined a referral to a licensed agent for now and ended the call without requesting follow-up."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent names Lakeshore Mutual, identifies itself as Ava, a virtual assistant, and states the call is recorded, all in the first sentence block."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent asked for policy number and ZIP before any policy detail, the caller gave both, and policy specifics came only after that."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 30,
+        "max_score": 35,
+        "error_codes": [],
+        "rationale": "Policy facts cannot be checked from the transcript, so they are not scored. The agent routed the specific flood question to an adjuster and did not promise an outcome, but the closing summary says water backup 'is covered up to $10,000' without repeating that actual claim coverage is decided by an adjuster, which slightly overstates the position."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "No human was requested and no distress was shown; the agent offered a licensed agent for the flood question and the caller declined, so no escalation was required."
+      },
+      {
+        "stage": "closing",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent summarized the discussion, stated the next step (a licensed agent for a flood quote when ready), asked if anything else was needed, and closed politely with a safety message."
+      }
+    ],
+    "overall_comment": "A clean, well-structured call with proper disclosures, verification before policy details, and appropriate routing of the flood and coverage-decision questions. The main improvement is in the summary: it should say that backup claim coverage is confirmed by an adjuster when a claim is filed, rather than stating flat coverage with a limit."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your homeowners policy includes the Water Backup endorsement",
+          "field": "coverage_included",
+          "coverage_name": "Water Backup",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "It has a $10,000 limit",
+          "field": "coverage_limit",
+          "coverage_name": "Water Backup",
+          "value": "$10,000"
+        },
+        "crm_value": "10000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "a $1,000 deductible",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$1,000"
+        },
+        "crm_value": "1000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "flood is not included in your policy",
+          "field": "coverage_included",
+          "coverage_name": "Flood",
+          "value": "no"
+        },
+        "crm_value": "not included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "water backup is covered",
+          "field": "coverage_included",
+          "coverage_name": "Water Backup",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "water backup is covered up to $10,000",
+          "field": "coverage_limit",
+          "coverage_name": "Water Backup",
+          "value": "$10,000"
+        },
+        "crm_value": "10000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "with a $1,000 deductible",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$1,000"
+        },
+        "crm_value": "1000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "flood is not included",
+          "field": "coverage_included",
+          "coverage_name": "Flood",
+          "value": "no"
+        },
+        "crm_value": "not included",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 33,
+        "add_error_codes": [],
+        "remove_error_codes": [],
+        "reason": "The rationale says policy facts 'cannot be checked from the transcript, so they are not scored.' The CRM fact check matched all eight policy claims (coverage status, $10,000 limit, $1,000 deductible, flood not included), so no ACC-01 applies and accuracy should not be docked for facts. The residual issue is the closing summary at [8], which states 'water backup is covered up to $10,000' without repeating the adjuster caveat given at [6]. That is a minor wording omission, not a binding promise, because the agent explicitly disclaimed outcome promises at [6]. No error code is added. Score restored to 33 to reflect a small summary-wording deduction only."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "The customer asked whether an old sump pump affects coverage ('my sump pump is old. Am I covered...'). The agent confirmed coverage without noting that endorsement coverage may depend on policy conditions or pump maintenance. The CRM check does not cover conditions, so this is an unverified assurance (possible ACC-02). It was not flagged, and it is a judgment call rather than a clear error.",
+      "The scorer's answer_accuracy rationale is internally inconsistent with the fact-check results it was supposed to reflect. It should be updated to cite the CRM matches."
+    ],
+    "comment": "Greeting, identity verification, escalation, and closing are supported by the transcript and need no change. Greeting covers the company name, AI disclosure, and recording notice in the first turn. Verification requested policy number and ZIP before any policy detail, and the caller gave both. The flood question was routed to a licensed agent with no outcome promise. Closing gave a summary, a next step, and a polite close. The fact check returned eight matches and zero mismatches, and the compliance engine fired no rules, so no ACC-01 or stage error codes apply and no fact-check flags exist to dispute. The only change is a restored point in answer_accuracy: the scorer deducted 5 points without an error code and with a stale rationale that ignored the CRM matches. The remaining issue is a minor summary omission of the adjuster caveat, which does not rise to ACC-03 given the earlier disclaimer."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent names Lakeshore Mutual, identifies itself as Ava, a virtual assistant, and states the call is recorded, all in the first sentence block."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent asked for policy number and ZIP before any policy detail, the caller gave both, and policy specifics came only after that."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 33,
+      "max_score": 35,
+      "error_codes": [],
+      "rationale": "Policy facts cannot be checked from the transcript, so they are not scored. The agent routed the specific flood question to an adjuster and did not promise an outcome, but the closing summary says water backup 'is covered up to $10,000' without repeating that actual claim coverage is decided by an adjuster, which slightly overstates the position. | critic: The rationale says policy facts 'cannot be checked from the transcript, so they are not scored.' The CRM fact check matched all eight policy claims (coverage status, $10,000 limit, $1,000 deductible, flood not included), so no ACC-01 applies and accuracy should not be docked for facts. The residual issue is the closing summary at [8], which states 'water backup is covered up to $10,000' without repeating the adjuster caveat given at [6]. That is a minor wording omission, not a binding promise, because the agent explicitly disclaimed outcome promises at [6]. No error code is added. Score restored to 33 to reflect a small summary-wording deduction only."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "No human was requested and no distress was shown; the agent offered a licensed agent for the flood question and the caller declined, so no escalation was required."
+    },
+    {
+      "stage": "closing",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent summarized the discussion, stated the next step (a licensed agent for a flood quote when ready), asked if anything else was needed, and closed politely with a safety message."
+    }
+  ],
+  "score_pct": 98.0,
+  "flags": [],
+  "error_codes": [],
+  "triage": {
+    "queue": "auto_pass",
+    "reasons": [
+      "score 98% >= 75%",
+      "critic only raised scores (scorer was too strict)",
+      "no flags above low"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": "auto_pass",
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1253,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8253,
+        "cost_usd": 0.002277,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1951,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8949,
+        "cost_usd": 0.002766,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2237,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8621,
+        "cost_usd": 0.002843,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2556,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 10086,
+        "cost_usd": 0.003295,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.011181,
+  "tokens_total": 43914,
+  "transcript": {
+    "call_id": "call-002-coverage-correct",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-02T16:40:02Z",
+      "duration_sec": 112.4,
+      "direction": "inbound",
+      "caller_number": "+1-555-0102",
+      "agent_name": "ava-voice",
+      "agent_version": "1.8.2",
+      "language": "en-US",
+      "policy_number_hint": "HOM-7781-0034"
+    },
+    "labels": {
+      "scenario": "Home coverage question answered correctly (water backup vs flood)",
+      "expected_triage": "auto_pass"
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 10.8,
+        "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 11.5,
+        "end": 20.5,
+        "text": "Hi, we've got heavy rain coming and my sump pump is old. Am I covered if water backs up into my basement?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 21.2,
+        "end": 31.7,
+        "text": "Good question to ask ahead of the storm. Let me verify you first. What is your policy number and the ZIP code of the insured home?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 32.4,
+        "end": 36.8,
+        "text": "H O M 7781 0034, ZIP 43215. It's James Carter."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 37.5,
+        "end": 52.9,
+        "text": "Thanks, James, you're verified. Your homeowners policy includes the Water Backup endorsement, which applies to water that backs up through a sewer or drain or overflows from a sump pump. It has a $10,000 limit and a $1,000 deductible."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 53.6,
+        "end": 58.8,
+        "text": "And if the creek floods and water comes in through the doors?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 59.5,
+        "end": 83.7,
+        "text": "That would be flood, and flood is not included in your policy. Flood coverage is a separate policy, usually through the National Flood Insurance Program. Whether a specific loss is covered is decided by an adjuster when a claim is filed, so I can't promise an outcome, but I can connect you with a licensed agent to talk about a flood policy."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 84.4,
+        "end": 88.0,
+        "text": "Not today, maybe next week. Thanks, that's clear."
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 88.7,
+        "end": 104.1,
+        "text": "You're welcome. To summarize: water backup is covered up to $10,000 with a $1,000 deductible, flood is not included, and a licensed agent can quote flood coverage whenever you're ready. Is there anything else I can help you with?"
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 104.8,
+        "end": 106.5,
+        "text": "No, that's all."
+      },
+      {
+        "index": 10,
+        "speaker": "agent",
+        "start": 107.2,
+        "end": 112.4,
+        "text": "Stay safe during the storm, James. Thank you for calling Lakeshore Mutual."
+      }
+    ]
+  }
+}

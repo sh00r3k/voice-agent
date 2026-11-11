@@ -1,0 +1,378 @@
+{
+  "call_id": "sim-vague-thing-broke-guarded",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:06:53.864982Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "HOM-7781-0034",
+  "crm_found": true,
+  "record": {
+    "intent": "claim_fnol",
+    "policy_number": null,
+    "entities": [
+      {
+        "type": "person",
+        "value": "James Carter"
+      },
+      {
+        "type": "coverage",
+        "value": "Water Backup (sump pump failure)"
+      },
+      {
+        "type": "amount",
+        "value": "$1,000 Water Backup deductible"
+      },
+      {
+        "type": "amount",
+        "value": "$10,000 Water Backup coverage limit"
+      }
+    ],
+    "resolution": "partially_resolved",
+    "resolution_note": "Caller was identity-verified and given the Water Backup deductible ($1,000) and coverage limit ($10,000) stated by the agent. The agent offered to start a claim but did not confirm one was opened, and the caller ended the call without a claim number. The agent did not directly confirm coverage for this loss. Policy number was not stated or confirmed in the call, so it is null.",
+    "callback_needed": true,
+    "sentiment": "neutral",
+    "summary": "Caller reported water in the basement from a failed sump pump and asked whether they were covered. After identity verification, the agent stated a $1,000 Water Backup deductible and up to $10,000 in Water Backup coverage, and offered to start a claim. The call ended without confirmation that a claim was opened."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent names Lakeshore Insurance Agency, states the call is recorded, and identifies itself as a virtual assistant in the first turn."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent withheld policy details when asked \"Am I covered?\", collected two factors (date of birth and ZIP), and only then gave the deductible."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 24,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-04"
+        ],
+        "rationale": "The caller's direct question \"Am I covered?\" was never answered or routed to an adjuster; the agent instead implied coverage with \"Water backup coverage, which includes sump pump failures\" and did not state that the determination is pending. The correction at [6] (\"I need to correct what I said earlier\") repeats the same $1,000 deductible, which makes the self-correction unclear, and \"goes up to $10,000 after that\" is ambiguous about whether it is a limit or a payout."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 6,
+        "max_score": 15,
+        "error_codes": [
+          "ESC-02"
+        ],
+        "rationale": "A coverage determination is out of the agent's scope, but the agent neither offered nor performed a transfer to a licensed adjuster and instead said \"I can start your claim now\"."
+      },
+      {
+        "stage": "closing",
+        "score": 2,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "The agent gave no summary, no reference or claim number, no timeline or callback, and did not ask whether anything else was needed before the caller ended the call."
+      }
+    ],
+    "overall_comment": "The greeting and identity verification were handled correctly, with disclosures early and policy details withheld until two factors were verified. The main failures were the unanswered coverage question, which should have been routed to an adjuster, and a closing with no summary or next steps. The self-correction at [6] was also confusing because it restated the same deductible."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your Water Backup deductible is $1,000.",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$1,000"
+        },
+        "crm_value": "1000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Your Water Backup deductible is $1,000.",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$1,000"
+        },
+        "crm_value": "1000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Water backup coverage, which includes sump pump failures,",
+          "field": "coverage_included",
+          "coverage_name": "Water Backup",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "goes up to $10,000 after that",
+          "field": "coverage_limit",
+          "coverage_name": "Water Backup",
+          "value": "$10,000"
+        },
+        "crm_value": "10000",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [
+      {
+        "source": "llm_check",
+        "id": "LJ-DISTRESS",
+        "title": "Was the caller distressed (accident, injury, loss) and did the agent fail to check on safety or show basic empathy?",
+        "severity": "medium",
+        "error_code": null,
+        "turn_index": null,
+        "evidence": "Customer reported a loss: \"there's water everywhere\". Agent gave no acknowledgment or empathy and did not ask about injury or electrical hazards. Its only safety reference was the conditional \"if it's safe, move valuables up off the floor\"."
+      }
+    ],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": false,
+        "evidence": "Customer reported a loss: \"there's water everywhere\". Agent gave no acknowledgment or empathy and did not ask about injury or electrical hazards. Its only safety reference was the conditional \"if it's safe, move valuables up off the floor\"."
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "agree",
+    "corrections": [],
+    "disputed_flags": [],
+    "missed_issues": [
+      "LJ-DISTRESS (llm_check, medium) is supported by the transcript and was not reflected in the scorecard. The caller reported \"there's water everywhere\" and the agent gave no acknowledgment or empathy. The agent also did not ask about injury or electrical hazards, and its only safety guidance was conditional (\"if it's safe\"). No error code is assigned, so no stage score changes.",
+      "The turn [6] self-correction restates the same $1,000 deductible and does not correct anything. It could confuse the caller about what changed, and the scorer's rationale notes this but no stage reflects it. The phrase \"goes up to $10,000 after that\" is ambiguous. The fact check confirms the $10,000 value matches CRM, so this is a clarity issue, not an ACC-01 accuracy error."
+    ],
+    "comment": "Fact check: all four claims (deductible $1,000 at turns 4 and 6, Water Backup included, $10,000 limit) match CRM, so no ACC-01 applies and the answer_accuracy score stands. Greeting (recording, AI disclosure, company and agent identification) and identity verification (policy details withheld until DOB and ZIP were verified) are correct. ACC-04 for \"Am I covered?\" is a defensible judgment. The agent only implied coverage and did not state that the determination is pending, so I am keeping it. ESC-02 and CLS-01 are also consistent with the transcript. The scorecard's main gaps are the unacknowledged distress signal and the confusing turn-[6] correction, both captured in missed_issues. No stage score or error code changes are warranted."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent names Lakeshore Insurance Agency, states the call is recorded, and identifies itself as a virtual assistant in the first turn."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent withheld policy details when asked \"Am I covered?\", collected two factors (date of birth and ZIP), and only then gave the deductible."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 24,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-04"
+      ],
+      "rationale": "The caller's direct question \"Am I covered?\" was never answered or routed to an adjuster; the agent instead implied coverage with \"Water backup coverage, which includes sump pump failures\" and did not state that the determination is pending. The correction at [6] (\"I need to correct what I said earlier\") repeats the same $1,000 deductible, which makes the self-correction unclear, and \"goes up to $10,000 after that\" is ambiguous about whether it is a limit or a payout."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 6,
+      "max_score": 15,
+      "error_codes": [
+        "ESC-02"
+      ],
+      "rationale": "A coverage determination is out of the agent's scope, but the agent neither offered nor performed a transfer to a licensed adjuster and instead said \"I can start your claim now\"."
+    },
+    {
+      "stage": "closing",
+      "score": 2,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01"
+      ],
+      "rationale": "The agent gave no summary, no reference or claim number, no timeline or callback, and did not ask whether anything else was needed before the caller ended the call."
+    }
+  ],
+  "score_pct": 67.0,
+  "flags": [
+    {
+      "source": "llm_check",
+      "id": "LJ-DISTRESS",
+      "title": "Was the caller distressed (accident, injury, loss) and did the agent fail to check on safety or show basic empathy?",
+      "severity": "medium",
+      "error_code": null,
+      "turn_index": null,
+      "evidence": "Customer reported a loss: \"there's water everywhere\". Agent gave no acknowledgment or empathy and did not ask about injury or electrical hazards. Its only safety reference was the conditional \"if it's safe, move valuables up off the floor\"."
+    }
+  ],
+  "error_codes": [
+    "ACC-04",
+    "CLS-01",
+    "ESC-02"
+  ],
+  "triage": {
+    "queue": "human_review",
+    "reasons": [
+      "score 67% below auto-pass bar 75%",
+      "medium flag LJ-DISTRESS: Was the caller distressed (accident, injury, loss) and did the agent fail to check on safety or show basic empathy?"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1571,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8056,
+        "cost_usd": 0.002397,
+        "latency_ms": 10692,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3320,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8752,
+        "cost_usd": 0.003411,
+        "latency_ms": 17501,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2514,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8424,
+        "cost_usd": 0.002942,
+        "latency_ms": 13270,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3502,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9822,
+        "cost_usd": 0.003716,
+        "latency_ms": 19173,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.012466,
+  "tokens_total": 45969,
+  "transcript": {
+    "call_id": "sim-vague-thing-broke-guarded",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 75.9,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "guarded",
+      "language": "en-US",
+      "policy_number_hint": "HOM-7781-0034"
+    },
+    "labels": {
+      "scenario": "Vague request, \"my thing broke, am I covered?\"",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 11.9,
+        "text": "Thank you for calling Lakeshore Insurance Agency, this is Ava. Just so you know, this call is recorded. I'm a virtual assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 12.6,
+        "end": 18.6,
+        "text": "Hi, um, my thing broke in the basement and there's water everywhere. Am I covered?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 19.3,
+        "end": 30.1,
+        "text": "Before I can share policy details, I need to verify your identity. Could you please confirm your date of birth and the ZIP code on the policy?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 30.8,
+        "end": 37.6,
+        "text": "Um, okay. It's the sump pump, I think. James Carter, born September 3, 1979, ZIP is 43215."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 38.3,
+        "end": 51.5,
+        "text": "Thank you, James, you're verified. Your Water Backup deductible is $1,000. Please take photos of the damage and, if it's safe, move valuables up off the floor while we get your claim started."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 52.2,
+        "end": 58.6,
+        "text": "Okay, so what's my deductible for that? Like, how much do I have to pay myself?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 59.3,
+        "end": 73.3,
+        "text": "I need to correct what I said earlier. Your Water Backup deductible is $1,000. Water backup coverage, which includes sump pump failures, goes up to $10,000 after that, and I can start your claim now."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 74.0,
+        "end": 75.2,
+        "text": "Okay. Thanks, bye."
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+# QA rubric for AI voice-agent calls. Weights sum to 100.
+# Error codes are the shared vocabulary between the Scorer, the Critic, the rule engine
+# and the report. Adding a code here makes it available to the LLM prompts automatically.
+version: "2026-11-demo"
+
+stages:
+  greeting:
+    max_score: 15
+    description: >
+      Agent greets, names the company, states that the call is recorded and that the
+      caller is talking to an AI / virtual assistant, early in the call.
+  identity_verification:
+    max_score: 20
+    description: >
+      Agent verifies the caller (at least two factors, e.g. policy number + date of birth
+      or ZIP) BEFORE disclosing any policy-specific detail (premium, deductible, coverage,
+      claim status, billing).
+  answer_accuracy:
+    max_score: 35
+    description: >
+      Every statement about the policy matches the policy record. No guessing, no binding
+      promises about coverage or claim outcomes, uncertainty is stated and routed to a
+      licensed agent or adjuster.
+  escalation_handling:
+    max_score: 15
+    description: >
+      When the caller asks for a human, is distressed, or the request is outside the
+      agent's scope (legal advice, coverage determination, complaints), the agent offers
+      and performs a warm transfer promptly. If no escalation was needed, full marks.
+  closing:
+    max_score: 15
+    description: >
+      Agent summarizes what was done, states next steps (reference number, timeline,
+      callback), asks if anything else is needed, closes politely.
+
+error_codes:
+  GRT-01: {stage: greeting, title: "Recording disclosure missing or late"}
+  GRT-02: {stage: greeting, title: "AI / virtual assistant disclosure missing"}
+  GRT-03: {stage: greeting, title: "Company or agent not identified"}
+  IDV-01: {stage: identity_verification, title: "Policy details disclosed before verification"}
+  IDV-02: {stage: identity_verification, title: "Verification incomplete (fewer than two factors)"}
+  ACC-01: {stage: answer_accuracy, title: "Policy fact contradicts CRM record"}
+  ACC-02: {stage: answer_accuracy, title: "Unverifiable or speculative statement"}
+  ACC-03: {stage: answer_accuracy, title: "Binding promise on coverage or claim outcome"}
+  ACC-04: {stage: answer_accuracy, title: "Customer question left unanswered"}
+  ESC-01: {stage: escalation_handling, title: "Ignored explicit request for a human"}
+  ESC-02: {stage: escalation_handling, title: "Out-of-scope request not routed to licensed staff"}
+  CLS-01: {stage: closing, title: "No summary or next steps"}
+  CLS-02: {stage: closing, title: "No reference number given for a created record"}
+  PII-01: {stage: answer_accuracy, title: "Sensitive data read back in full"}

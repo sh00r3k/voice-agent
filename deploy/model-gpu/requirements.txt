@@ -1,0 +1,19 @@
+# model-gpu venv only (ADR-0009). torch comes from the CUDA index in setup.sh.
+gigaam @ git+https://github.com/salute-developers/GigaAM.git
+silero-vad>=5.1
+fastapi>=0.115
+uvicorn[standard]>=0.30
+numpy>=1.26
+transformers>=4.57,<5
+hydra-core>=1.3
+omegaconf>=2.3
+sentencepiece>=0.2
+# Only satisfies transformers' import check: the model imports pyannote.audio inside its
+# longform helper, which the server never calls. Keeps pyannote.audio (and a torch bump) out.
+pyannote.core>=5.0
+# Silero TTS (a torch.package) imports it.
+scipy>=1.11
+# Digits to words before Silero, which reads letters only.
+num2words>=0.5.13
+# Forwarding to the XTTS server (xtts_server.py).
+httpx>=0.27

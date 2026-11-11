@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.12 .venv
+      - run: uv pip install --python .venv/bin/python -e '.[dev]'
+      - run: .venv/bin/ruff check callqa core apps packs tests
+      - run: .venv/bin/python scripts/gauntlet/check_boundaries.py
+      - run: .venv/bin/mypy
+      - run: .venv/bin/python -m pytest -q
+      - run: .venv/bin/python -m core.qa.regression --agent apps.voice.regression_agent:engine_agent --scenarios packs/reference/regression_scenarios
+      - run: .venv/bin/python -m core.sim packs/reference

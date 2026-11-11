@@ -1,0 +1,97 @@
+{
+  "call_id": "call-001-billing",
+  "synthetic": true,
+  "metadata": {
+    "started_at": "2026-11-02T14:03:11Z",
+    "duration_sec": 95.9,
+    "direction": "inbound",
+    "caller_number": "+1-555-0101",
+    "agent_name": "ava-voice",
+    "agent_version": "1.8.2",
+    "language": "en-US",
+    "policy_number_hint": "AUT-4471-2290"
+  },
+  "labels": {
+    "scenario": "Clean billing question, autopay setup",
+    "expected_triage": "auto_pass"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.7,
+      "end": 10.8,
+      "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+    },
+    {
+      "index": 1,
+      "speaker": "customer",
+      "start": 11.5,
+      "end": 19.3,
+      "text": "Hi, I just want to check when my next car insurance payment is due and how much it is."
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 20.0,
+      "end": 29.7,
+      "text": "I can help with that. First I need to verify your identity. Can you give me your policy number and your date of birth?"
+    },
+    {
+      "index": 3,
+      "speaker": "customer",
+      "start": 30.4,
+      "end": 37.5,
+      "text": "Sure, the policy number is A U T 4471 2290 and my birthday is April 12, 1986."
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 38.2,
+      "end": 47.5,
+      "text": "Thank you, Maria, you're verified. Your next payment of $148.20 is due on November 15. Your last payment was received on October 14."
+    },
+    {
+      "index": 5,
+      "speaker": "customer",
+      "start": 48.2,
+      "end": 51.5,
+      "text": "Okay. Is autopay on? I keep forgetting."
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 52.2,
+      "end": 65.3,
+      "text": "Autopay is currently not set up on this policy. I can text you a secure link to enroll, so you never have to read card details over the phone. Would you like that?"
+    },
+    {
+      "index": 7,
+      "speaker": "customer",
+      "start": 66.0,
+      "end": 70.0,
+      "text": "Yes please, send it to the number on file."
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 70.7,
+      "end": 81.9,
+      "text": "Done. The link was sent to the mobile number ending in 0142 and it is valid for 24 hours. Is there anything else I can help you with?"
+    },
+    {
+      "index": 9,
+      "speaker": "customer",
+      "start": 82.6,
+      "end": 84.7,
+      "text": "No, that's it. Thanks."
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 85.4,
+      "end": 95.9,
+      "text": "To recap: $148.20 is due November 15, and an autopay enrollment link is on its way. Thank you for calling Lakeshore Mutual, have a great day."
+    }
+  ]
+}

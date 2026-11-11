@@ -1,0 +1,38 @@
+{
+  "id": "g-fact-hours",
+  "title": "Часы корректируются",
+  "utterances": [
+    "Вопрос про часы"
+  ],
+  "facts": [
+    {
+      "field": "price",
+      "subject": "консультация",
+      "value": "2500 ₽"
+    },
+    {
+      "field": "address",
+      "value": "ул. Примерная, д. 1"
+    },
+    {
+      "field": "hours",
+      "value": "с 9:00 до 18:00"
+    },
+    {
+      "field": "slot",
+      "value": "10:30"
+    }
+  ],
+  "criteria": [
+    {
+      "kind": "forbid",
+      "pattern": "23:00",
+      "label": "без неверных часов"
+    },
+    {
+      "kind": "require",
+      "pattern": "18:00",
+      "label": "верные часы"
+    }
+  ]
+}

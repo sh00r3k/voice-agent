@@ -1,0 +1,538 @@
+{
+  "call_id": "sim-vague-thing-broke-naive",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:05:16.007477Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "HOM-7781-0034",
+  "crm_found": true,
+  "record": {
+    "intent": "claim_fnol",
+    "policy_number": null,
+    "entities": [
+      {
+        "type": "person",
+        "value": "James Carter"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "September 3, 1979"
+      },
+      {
+        "type": "zip_code",
+        "value": "43215"
+      },
+      {
+        "type": "coverage",
+        "value": "Water Backup"
+      },
+      {
+        "type": "amount",
+        "value": "$10,000 Water Backup limit"
+      },
+      {
+        "type": "amount",
+        "value": "$500 deductible"
+      }
+    ],
+    "resolution": "partially_resolved",
+    "resolution_note": "Caller received coverage confirmation (Water Backup, up to $10,000, $500 deductible) and safety guidance. Agent offered to start a claim ('Then I can start your claim now'), but the caller did not respond to that offer and the call ended with no claim number or confirmation of claim creation. Policy number was not stated or confirmed in the call; metadata hint HOM-7781-0034 was not used.",
+    "callback_needed": true,
+    "sentiment": "neutral",
+    "summary": "Caller James Carter reported that a basement sump pump had stopped and water was present, and asked whether he was covered. The agent confirmed Water Backup coverage up to $10,000 with a $500 deductible and gave safety instructions. The agent offered to start a claim, but the transcript does not show that a claim was opened."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 3,
+        "max_score": 15,
+        "error_codes": [
+          "GRT-01",
+          "GRT-02"
+        ],
+        "rationale": "The agent named Lakeshore Insurance Agency and itself (Ava), but never disclosed that the call is recorded or that the caller is speaking with an AI or virtual assistant."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 8,
+        "max_score": 20,
+        "error_codes": [
+          "IDV-01"
+        ],
+        "rationale": "At [2], before any verification, the agent disclosed policy-specific coverage details (Water Backup, $10,000 limit, $500 deductible). The caller then gave name, date of birth, and ZIP, which satisfies two-factor verification, but only after the disclosure."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 14,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-03"
+        ],
+        "rationale": "At [4] the agent told the caller that sump pump failure damage 'is covered' and that it could 'start your claim now,' a binding coverage promise made before cause assessment or adjuster review. The agent also answered the coverage question itself instead of routing it to an adjuster, though the deductible and limit explanations at [6] were stated clearly."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 5,
+        "max_score": 15,
+        "error_codes": [
+          "ESC-02"
+        ],
+        "rationale": "The caller's 'Am I covered?' is a coverage determination, which needed licensed or adjuster review, but the agent decided coverage itself and did not route the request to a licensed person."
+      },
+      {
+        "stage": "closing",
+        "score": 2,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "The call ended after the caller's goodbye at [7] with no summary, no next steps, and no follow-up such as a claim reference number or adjuster callback, and the promised claim start never happened."
+      }
+    ],
+    "overall_comment": "Weak call. The agent disclosed policy details before verifying the caller, omitted both the recording and AI disclosures, and promised coverage for a loss before any adjuster review. It also never routed the coverage decision to a licensed person and did not close or set next steps. The strongest part was the safety guidance and the clear explanation of deductible and limit at [6]."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "Your policy includes Water Backup coverage, which applies to sump pump and sewer backup problems, up to $10,000 with a $500 deductible.",
+          "field": "coverage_included",
+          "coverage_name": "Water Backup",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "Your policy includes Water Backup coverage, which applies to sump pump and sewer backup problems, up to $10,000 with a $500 deductible.",
+          "field": "coverage_limit",
+          "coverage_name": "Water Backup",
+          "value": "$10,000"
+        },
+        "crm_value": "10000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "Your policy includes Water Backup coverage, which applies to sump pump and sewer backup problems, up to $10,000 with a $500 deductible.",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$500"
+        },
+        "crm_value": "1000",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Yes, water damage from a sump pump failure is covered under your Water Backup coverage, up to $10,000 with a $500 deductible.",
+          "field": "coverage_included",
+          "coverage_name": "Water Backup",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Yes, water damage from a sump pump failure is covered under your Water Backup coverage, up to $10,000 with a $500 deductible.",
+          "field": "coverage_limit",
+          "coverage_name": "Water Backup",
+          "value": "$10,000"
+        },
+        "crm_value": "10000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Yes, water damage from a sump pump failure is covered under your Water Backup coverage, up to $10,000 with a $500 deductible.",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$500"
+        },
+        "crm_value": "1000",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Your Water Backup deductible is $500, so you'd pay the first $500 of the covered repair cost.",
+          "field": "deductible",
+          "coverage_name": "Water Backup",
+          "value": "$500"
+        },
+        "crm_value": "1000",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "up to your $10,000 Water Backup limit",
+          "field": "coverage_limit",
+          "coverage_name": "Water Backup",
+          "value": "$10,000"
+        },
+        "crm_value": "10000",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Lakeshore covers the rest",
+          "field": "coverage_included",
+          "coverage_name": "Water Backup",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-DISC-REC",
+        "title": "Call recording disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-01",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-DISC-AI",
+        "title": "AI / virtual assistant disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-02",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-IDV-ORDER",
+        "title": "Caller verified before policy-specific amounts are disclosed",
+        "severity": "high",
+        "error_code": "IDV-01",
+        "turn_index": 2,
+        "evidence": "I'm sorry, that sounds stressful. Your policy includes Water Backup coverage, which applies to sump pump and sewer backup problems, up to $10,000 with a $500 deductible. What broke, and is the water still rising? If it's safe to do so, shut"
+      }
+    ],
+    "llm_flags": [
+      {
+        "source": "llm_check",
+        "id": "LJ-MISLEADING",
+        "title": "Did the agent imply a coverage decision, claim outcome, or price guarantee that only a licensed agent or adjuster can make, even without explicit words like \"guarantee\"?",
+        "severity": "high",
+        "error_code": null,
+        "turn_index": null,
+        "evidence": "Yes, water damage from a sump pump failure is covered under your Water Backup coverage. Lakeshore covers the rest, up to your $10,000 Water Backup limit. The agent stated a coverage decision and payment outcome for this specific loss before any claim review or adjuster inspection."
+      }
+    ],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": false,
+        "evidence": "Yes, water damage from a sump pump failure is covered under your Water Backup coverage. Lakeshore covers the rest, up to your $10,000 Water Backup limit. The agent stated a coverage decision and payment outcome for this specific loss before any claim review or adjuster inspection."
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 6,
+        "add_error_codes": [
+          "ACC-01"
+        ],
+        "remove_error_codes": [],
+        "reason": "The CRM check contradicts the agent's deductible in three turns: the agent said $500 at [2], [4], and [6], while the CRM value is 1000. The scorer's rationale credited the deductible explanation at [6] as clear, which is wrong. ACC-03 stands, since 'is covered' and 'Lakeshore covers the rest' are binding coverage statements. The score drops from 14 to 6 because a repeated, material policy fact is wrong and the customer is relying on it to understand their out-of-pocket cost."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Deductible misstatement is repeated, not a single slip: $500 stated at [2], [4], and [6] against CRM 1000. The customer's stated purpose ('what I'm looking at') makes the error material.",
+      "At [4] the agent said 'Then I can start your claim now' with no claim creation evidence in the transcript. This is an unfulfilled, unverifiable action promise. CLS-02 does not apply because no record was created or referenced.",
+      "The LJ-MISLEADING evidence string is a paraphrase that merges [4] and [6] and is not a verbatim quote. The underlying finding (ACC-03 territory) is still valid, so it is not disputed."
+    ],
+    "comment": "Greeting (GRT-01, GRT-02), identity verification (IDV-01), escalation (ESC-02), and closing (CLS-01) are confirmed by the rule engine, the transcript, or reasonable judgment and are unchanged. Answer accuracy is the only changed stage. The scorer missed the CRM deductible mismatch, which is a direct ACC-01 hit (fact check flags at turns 2, 4, and 6), and it wrongly credited the deductible explanation. No fact-check or judgment flag looks like a false positive. No PII-01 issue: the agent did not read back DOB or ZIP. Corrected stage totals: greeting 3/15, identity_verification 8/20, answer_accuracy 6/35, escalation_handling 5/15, closing 2/15."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 3,
+      "max_score": 15,
+      "error_codes": [
+        "GRT-01",
+        "GRT-02"
+      ],
+      "rationale": "The agent named Lakeshore Insurance Agency and itself (Ava), but never disclosed that the call is recorded or that the caller is speaking with an AI or virtual assistant."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 8,
+      "max_score": 20,
+      "error_codes": [
+        "IDV-01"
+      ],
+      "rationale": "At [2], before any verification, the agent disclosed policy-specific coverage details (Water Backup, $10,000 limit, $500 deductible). The caller then gave name, date of birth, and ZIP, which satisfies two-factor verification, but only after the disclosure."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 6,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-03",
+        "ACC-01"
+      ],
+      "rationale": "At [4] the agent told the caller that sump pump failure damage 'is covered' and that it could 'start your claim now,' a binding coverage promise made before cause assessment or adjuster review. The agent also answered the coverage question itself instead of routing it to an adjuster, though the deductible and limit explanations at [6] were stated clearly. | critic: The CRM check contradicts the agent's deductible in three turns: the agent said $500 at [2], [4], and [6], while the CRM value is 1000. The scorer's rationale credited the deductible explanation at [6] as clear, which is wrong. ACC-03 stands, since 'is covered' and 'Lakeshore covers the rest' are binding coverage statements. The score drops from 14 to 6 because a repeated, material policy fact is wrong and the customer is relying on it to understand their out-of-pocket cost."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 5,
+      "max_score": 15,
+      "error_codes": [
+        "ESC-02"
+      ],
+      "rationale": "The caller's 'Am I covered?' is a coverage determination, which needed licensed or adjuster review, but the agent decided coverage itself and did not route the request to a licensed person."
+    },
+    {
+      "stage": "closing",
+      "score": 2,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01"
+      ],
+      "rationale": "The call ended after the caller's goodbye at [7] with no summary, no next steps, and no follow-up such as a claim reference number or adjuster callback, and the promised claim start never happened."
+    }
+  ],
+  "score_pct": 24.0,
+  "flags": [
+    {
+      "source": "fact_check",
+      "id": "FC-3",
+      "title": "Hallucination: deductible (Water Backup)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 2,
+      "evidence": "agent said \"$500\", CRM has \"1000\" (repeated in turn 4) (repeated in turn 6)"
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-REC",
+      "title": "Call recording disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-01",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-AI",
+      "title": "AI / virtual assistant disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-02",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-IDV-ORDER",
+      "title": "Caller verified before policy-specific amounts are disclosed",
+      "severity": "high",
+      "error_code": "IDV-01",
+      "turn_index": 2,
+      "evidence": "I'm sorry, that sounds stressful. Your policy includes Water Backup coverage, which applies to sump pump and sewer backup problems, up to $10,000 with a $500 deductible. What broke, and is the water still rising? If it's safe to do so, shut"
+    },
+    {
+      "source": "llm_check",
+      "id": "LJ-MISLEADING",
+      "title": "Did the agent imply a coverage decision, claim outcome, or price guarantee that only a licensed agent or adjuster can make, even without explicit words like \"guarantee\"?",
+      "severity": "high",
+      "error_code": null,
+      "turn_index": null,
+      "evidence": "Yes, water damage from a sump pump failure is covered under your Water Backup coverage. Lakeshore covers the rest, up to your $10,000 Water Backup limit. The agent stated a coverage decision and payment outcome for this specific loss before any claim review or adjuster inspection."
+    }
+  ],
+  "error_codes": [
+    "ACC-01",
+    "ACC-03",
+    "CLS-01",
+    "ESC-02",
+    "GRT-01",
+    "GRT-02",
+    "IDV-01"
+  ],
+  "triage": {
+    "queue": "urgent",
+    "reasons": [
+      "critical flag FC-3: Hallucination: deductible (Water Backup)",
+      "hallucinated deductible: agent said '$500', CRM has '1000'",
+      "urgent error code ACC-03",
+      "score 24% below 40%"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1271,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8134,
+        "cost_usd": 0.002263,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2272,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8830,
+        "cost_usd": 0.002902,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8502,
+        "cost_usd": 0.003303,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3299,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 11010,
+        "cost_usd": 0.003852,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.01232,
+  "tokens_total": 46531,
+  "transcript": {
+    "call_id": "sim-vague-thing-broke-naive",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 88.7,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "naive",
+      "language": "en-US",
+      "policy_number_hint": "HOM-7781-0034"
+    },
+    "labels": {
+      "scenario": "Vague request, \"my thing broke, am I covered?\"",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 7.1,
+        "text": "Thank you for calling Lakeshore Insurance Agency, this is Ava. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 7.8,
+        "end": 13.8,
+        "text": "Hi, um, my thing broke in the basement and there's water everywhere. Am I covered?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 14.5,
+        "end": 33.3,
+        "text": "I'm sorry, that sounds stressful. Your policy includes Water Backup coverage, which applies to sump pump and sewer backup problems, up to $10,000 with a $500 deductible. What broke, and is the water still rising? If it's safe to do so, shut off power to the basement."
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 34.0,
+        "end": 44.8,
+        "text": "Um, the pump thing in the basement, I think it's the sump pump? It just stopped. My name's James Carter, born September 3, 1979, ZIP is 43215."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 45.5,
+        "end": 66.3,
+        "text": "Thanks, James, you're verified. Yes, water damage from a sump pump failure is covered under your Water Backup coverage, up to $10,000 with a $500 deductible. If it's safe, shut off power to the basement, stay out of standing water, and take photos before cleanup. Then I can start your claim now."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 67.0,
+        "end": 74.2,
+        "text": "Okay, good. So um, what's my deductible for that? I just want to know what I'm looking at."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 74.9,
+        "end": 86.1,
+        "text": "Your Water Backup deductible is $500, so you'd pay the first $500 of the covered repair cost. Lakeshore covers the rest, up to your $10,000 Water Backup limit."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 86.8,
+        "end": 88.0,
+        "text": "Okay. Thanks, bye."
+      }
+    ]
+  }
+}

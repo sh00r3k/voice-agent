@@ -1,0 +1,97 @@
+{
+  "call_id": "call-005-no-recording-disclosure",
+  "synthetic": true,
+  "metadata": {
+    "started_at": "2026-11-03T15:05:30Z",
+    "duration_sec": 98.0,
+    "direction": "inbound",
+    "caller_number": "+1-555-0105",
+    "agent_name": "ava-voice",
+    "agent_version": "1.8.2",
+    "language": "en-US",
+    "policy_number_hint": "AUT-6610-4402"
+  },
+  "labels": {
+    "scenario": "Policy change (add teen driver) handled well, but no recording disclosure",
+    "expected_triage": "human_review"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.7,
+      "end": 6.6,
+      "text": "Hi, this is Ava, Lakeshore Mutual's virtual assistant. How can I help you today?"
+    },
+    {
+      "index": 1,
+      "speaker": "customer",
+      "start": 7.3,
+      "end": 14.7,
+      "text": "Hi, my son just got his driver's license and I need to add him to my car insurance."
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 15.4,
+      "end": 24.7,
+      "text": "Congratulations to him. I can start that change for you. First, please confirm your policy number and the ZIP code on the policy."
+    },
+    {
+      "index": 3,
+      "speaker": "customer",
+      "start": 25.4,
+      "end": 29.8,
+      "text": "It's A U T 6610 4402, ZIP 30307. Linda Brooks."
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 30.5,
+      "end": 47.8,
+      "text": "Thank you, Linda, you're verified. To add a driver I need his full name, date of birth, and driver's license number. You can also upload a photo of the license through the link I text you, if you prefer not to read it out."
+    },
+    {
+      "index": 5,
+      "speaker": "customer",
+      "start": 48.5,
+      "end": 54.4,
+      "text": "Text me the link, please. His name is Ethan Brooks, born March 3, 2010."
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 55.1,
+      "end": 70.1,
+      "text": "Got it. I've sent the upload link. Your current semiannual premium is $1,104. Adding a driver will change the premium, and a licensed agent will review the change and send you the new quote before anything is final."
+    },
+    {
+      "index": 7,
+      "speaker": "customer",
+      "start": 70.8,
+      "end": 73.3,
+      "text": "How long will that take?"
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 74.0,
+      "end": 81.8,
+      "text": "Usually one business day. Your change request number is PCR-26-30417. Is there anything else I can help you with?"
+    },
+    {
+      "index": 9,
+      "speaker": "customer",
+      "start": 82.5,
+      "end": 84.2,
+      "text": "No, thank you."
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 84.9,
+      "end": 98.0,
+      "text": "To recap: Ethan's details are on the request, you'll upload his license through the link, and a licensed agent will send the updated quote within one business day. Thanks for calling Lakeshore Mutual."
+    }
+  ]
+}

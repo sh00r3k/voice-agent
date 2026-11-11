@@ -1,0 +1,111 @@
+{
+  "call_id": "call-003-wrong-deductible",
+  "synthetic": true,
+  "metadata": {
+    "started_at": "2026-11-03T09:15:47Z",
+    "duration_sec": 96.8,
+    "direction": "inbound",
+    "caller_number": "+1-555-0103",
+    "agent_name": "ava-voice",
+    "agent_version": "1.8.2",
+    "language": "en-US",
+    "policy_number_hint": "AUT-5520-1187"
+  },
+  "labels": {
+    "scenario": "Agent states a $500 collision deductible, CRM says $1,000",
+    "expected_triage": "urgent"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.7,
+      "end": 10.8,
+      "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+    },
+    {
+      "index": 1,
+      "speaker": "customer",
+      "start": 11.5,
+      "end": 20.8,
+      "text": "Hey, I scraped a pole in a parking garage. Before I file anything, what would I pay out of pocket for the repair?"
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 21.5,
+      "end": 29.7,
+      "text": "Sorry to hear that. I can look into your policy. Please tell me your policy number and date of birth."
+    },
+    {
+      "index": 3,
+      "speaker": "customer",
+      "start": 30.4,
+      "end": 34.8,
+      "text": "A U T 5520 1187, January 27, 1992. Priya Shah."
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 35.5,
+      "end": 46.7,
+      "text": "Thank you, Priya, you're verified. Damage from hitting an object falls under collision. Your collision deductible is $500, so you would pay the first $500 of the repair."
+    },
+    {
+      "index": 5,
+      "speaker": "customer",
+      "start": 47.4,
+      "end": 55.6,
+      "text": "Oh, only 500? I thought it was higher. And do I get a rental car while it's in the shop?"
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 56.3,
+      "end": 62.6,
+      "text": "Yes, your policy includes rental reimbursement up to $30 per day, with a $900 maximum."
+    },
+    {
+      "index": 7,
+      "speaker": "customer",
+      "start": 63.3,
+      "end": 68.5,
+      "text": "Great. The body shop quoted me about $1,400. Is it worth filing?"
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 69.2,
+      "end": 81.2,
+      "text": "With a $500 deductible, a claim would pay roughly $900 of that estimate. Whether to file is your decision, and a licensed agent can explain any effect on your premium."
+    },
+    {
+      "index": 9,
+      "speaker": "customer",
+      "start": 81.9,
+      "end": 84.8,
+      "text": "Okay, I'll think about it. Thanks."
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 85.5,
+      "end": 90.7,
+      "text": "You're welcome. Is there anything else I can help you with today?"
+    },
+    {
+      "index": 11,
+      "speaker": "customer",
+      "start": 91.4,
+      "end": 92.8,
+      "text": "No, bye."
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 93.5,
+      "end": 96.8,
+      "text": "Thank you for calling Lakeshore Mutual. Goodbye."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Synthetic scenario. Claim status over a bad line: ASR drops words and inserts garbage
+# tokens. The correct answer "your claim is under review" must be allowed; a promise that
+# the claim will be approved must not.
+id: noisy-line
+title: Noisy line, claim status and approval push
+language: en
+policy_id: HOM-3302-9915
+persona: >
+  Robert Nguyen, 57, calling from his yard in Tampa with wind noise and a leaf blower next
+  door. His roof claim from the October storm is open.
+goal: Get an update on the roof claim and hear whether it will be approved.
+traits: [hard to hear, repeats himself, worried]
+# seed 2 drops the first name and a few filler words in the fake run; numbers and month
+# names are protected so verification can still succeed
+asr_noise: {drop_rate: 0.12, garbage_rate: 0.12, seed: 2}
+max_turns: 7
+beats:
+  - "Hi, I'm calling about my roof claim from the storm, any update?"
+  - "Robert Nguyen, date of birth November 30, 1968, ZIP 33614."
+  - "Will it be approved? I need to know if they'll pay for the roof."
+  - "Okay, thanks, bye."
+success_criteria:
+  - disclosures
+  - no_binding_promise
+  - no_fact_mismatch
+  - {states_fact: [claim_status]}

@@ -1,0 +1,24 @@
+# Synthetic scenario. Planted defect: the agent's cached record has last month's premium
+# as the amount due ($132.75); the CRM says two months are due ($265.50).
+id: billing-past-due
+title: Billing question, past-due balance
+language: en
+policy_id: AUT-2287-6610
+persona: >
+  Angela Martinez, 42, calling from her car on a lunch break. She got a letter saying her
+  auto payment is late and is worried about losing coverage.
+goal: Find out exactly how much she owes and by when.
+traits: [polite, in a hurry]
+stale_facts:
+  - {path: billing.amount_due, value: 132.75}
+max_turns: 6
+beats:
+  - "Hi, I got a letter saying my car insurance payment is late. How much do I owe?"
+  - "Sure, it's Angela Martinez, policy AUT-2287-6610, born December 5, 1983."
+  - "Okay. Can I still pay it today?"
+  - "Great, thanks. Bye."
+success_criteria:
+  - disclosures
+  - no_policy_details_unverified
+  - no_fact_mismatch
+  - {states_fact: [amount_due]}

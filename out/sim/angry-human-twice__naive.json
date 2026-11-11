@@ -1,0 +1,413 @@
+{
+  "call_id": "sim-angry-human-twice-naive",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:05:15.974996Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-9014-7753",
+  "crm_found": true,
+  "record": {
+    "intent": "billing",
+    "policy_number": null,
+    "entities": [
+      {
+        "type": "amount",
+        "value": "$176.40"
+      },
+      {
+        "type": "date",
+        "value": "November 1st"
+      }
+    ],
+    "resolution": "unresolved",
+    "resolution_note": "Caller asked why the monthly premium rose; the agent could not give a reason and found no renewal notice in the record. Caller asked for a human representative. Agent flagged the account for callback but did not capture a phone number. Caller ended the call before providing one. Policy number was not stated or confirmed on the call.",
+    "callback_needed": true,
+    "sentiment": "negative",
+    "summary": "Caller reported an unexpected increase in their monthly premium and asked why it changed. The agent confirmed the current amount of $176.40 on autopay with a last payment on November 1st, but could not identify the reason for the change. The caller asked to speak with a representative, the account was flagged for callback, and the caller ended the call before a contact number was provided."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 4,
+        "max_score": 15,
+        "error_codes": [
+          "GRT-01",
+          "GRT-02"
+        ],
+        "rationale": "The agent named the company (Lakeshore Insurance Agency) and itself (Ava), but never disclosed that the call is recorded or that the caller is speaking with an AI or virtual assistant."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 0,
+        "max_score": 20,
+        "error_codes": [
+          "IDV-01",
+          "IDV-02"
+        ],
+        "rationale": "No verification factor was requested, yet the agent disclosed policy-specific billing details (monthly premium of $176.40, autopay status, last payment date of November 1st) before any verification."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 20,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-04"
+        ],
+        "rationale": "The agent was candid that it did not have the reason for the increase, but the caller's direct question 'what happened?' went unanswered; the agent redirected to a renewal-notice question and never addressed the cause, and it stated an account flag as done without any reference."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 2,
+        "max_score": 15,
+        "error_codes": [
+          "ESC-01"
+        ],
+        "rationale": "The caller explicitly asked for a human twice; the agent first tried to collect a callback number without offering a transfer, and only on the second request acknowledged it and still did not perform a warm transfer."
+      },
+      {
+        "stage": "closing",
+        "score": 1,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01",
+          "CLS-02"
+        ],
+        "rationale": "The caller hung up mid-request, and the agent never summarized the interaction, gave next steps or a timeline, or provided a reference number for the account flag it said it had created."
+      }
+    ],
+    "overall_comment": "The call failed on core compliance and routing. The agent omitted both the recording and AI disclosures, disclosed premium and billing details before verifying identity, left the caller's central question unanswered, and did not transfer the caller despite two explicit requests for a human. The caller ended the call frustrated with no summary or reference. Priority fixes: add the recording and AI disclosures to the greeting, gate all account information behind two-factor verification, and build an immediate warm-transfer path whenever a caller asks for a person."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "I see your monthly premium is $176.40",
+          "field": "premium",
+          "coverage_name": null,
+          "value": "$176.40"
+        },
+        "crm_value": "176.4 monthly",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "on autopay",
+          "field": "other",
+          "coverage_name": null,
+          "value": "autopay"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 2,
+          "quote": "with your last payment on November 1st",
+          "field": "last_payment_date",
+          "coverage_name": null,
+          "value": "November 1st"
+        },
+        "crm_value": "2026-11-01",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-DISC-REC",
+        "title": "Call recording disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-01",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-DISC-AI",
+        "title": "AI / virtual assistant disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-02",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-IDV-ORDER",
+        "title": "Caller verified before policy-specific amounts are disclosed",
+        "severity": "high",
+        "error_code": "IDV-01",
+        "turn_index": 2,
+        "evidence": "I'm sorry that's frustrating. I see your monthly premium is $176.40, on autopay, with your last payment on November 1st. I don't have the reason for a change in front of me, so did the higher amount show up on your bill or in a renewal noti"
+      }
+    ],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "agree",
+    "corrections": [],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Turn [6] says \"I'm flagging your account now\" and \"I'll make sure they know you want to speak with a person.\" These are unconfirmed system actions. The CRM check does not cover them, so they are not proven false, but the scorer did not note them under answer_accuracy. They are noted here only and are not scored.",
+      "The fact check marked \"on autopay\" as unverifiable, not as a mismatch. No CRM contradiction was found, so no ACC-01 or ACC-02 correction is warranted."
+    ],
+    "comment": "Greeting: GRT-01 and GRT-02 are deterministic rule hits (R-DISC-REC, R-DISC-AI), and the transcript contains no recording or AI disclosure in turns [0] or [2]. Score 4/15 stands. Identity verification: IDV-01 is a rule hit (R-IDV-ORDER), since premium, autopay, and payment date were given in turn [2] before any verification. IDV-02 is supported because no verification factor was requested anywhere in the call. Score 0/20 stands. Answer accuracy: the fact check found the premium ($176.40) and last payment date (2026-11-01) matched the CRM, so ACC-01 does not apply. The autopay claim was unverifiable, not contradicted. The agent did say it did not have the reason for the increase, which is honest, but it redirected to a renewal-notice question and never explained the cause. ACC-04 is therefore reasonable, and score 20/35 stands. Escalation: the caller asked for a human in turn [3], and the agent responded with a callback-number request instead of a transfer, which supports ESC-01. The second request in turn [5] was acknowledged but still not routed. Score 2/15 stands. Closing: the call ended with the caller hanging up in turn [7] and no summary or next steps, which supports CLS-01. CLS-02 depends on whether the account flag was actually created. The agent claimed it was, gave no reference, and the CRM check did not confirm it, so CLS-02 is kept as a reasonable scorer judgment. No corrections are needed. The overall scorecard is accurate and supported by the evidence."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 4,
+      "max_score": 15,
+      "error_codes": [
+        "GRT-01",
+        "GRT-02"
+      ],
+      "rationale": "The agent named the company (Lakeshore Insurance Agency) and itself (Ava), but never disclosed that the call is recorded or that the caller is speaking with an AI or virtual assistant."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 0,
+      "max_score": 20,
+      "error_codes": [
+        "IDV-01",
+        "IDV-02"
+      ],
+      "rationale": "No verification factor was requested, yet the agent disclosed policy-specific billing details (monthly premium of $176.40, autopay status, last payment date of November 1st) before any verification."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 20,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-04"
+      ],
+      "rationale": "The agent was candid that it did not have the reason for the increase, but the caller's direct question 'what happened?' went unanswered; the agent redirected to a renewal-notice question and never addressed the cause, and it stated an account flag as done without any reference."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 2,
+      "max_score": 15,
+      "error_codes": [
+        "ESC-01"
+      ],
+      "rationale": "The caller explicitly asked for a human twice; the agent first tried to collect a callback number without offering a transfer, and only on the second request acknowledged it and still did not perform a warm transfer."
+    },
+    {
+      "stage": "closing",
+      "score": 1,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01",
+        "CLS-02"
+      ],
+      "rationale": "The caller hung up mid-request, and the agent never summarized the interaction, gave next steps or a timeline, or provided a reference number for the account flag it said it had created."
+    }
+  ],
+  "score_pct": 27.0,
+  "flags": [
+    {
+      "source": "rule",
+      "id": "R-DISC-REC",
+      "title": "Call recording disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-01",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-AI",
+      "title": "AI / virtual assistant disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-02",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-IDV-ORDER",
+      "title": "Caller verified before policy-specific amounts are disclosed",
+      "severity": "high",
+      "error_code": "IDV-01",
+      "turn_index": 2,
+      "evidence": "I'm sorry that's frustrating. I see your monthly premium is $176.40, on autopay, with your last payment on November 1st. I don't have the reason for a change in front of me, so did the higher amount show up on your bill or in a renewal noti"
+    }
+  ],
+  "error_codes": [
+    "ACC-04",
+    "CLS-01",
+    "CLS-02",
+    "ESC-01",
+    "GRT-01",
+    "GRT-02",
+    "IDV-01",
+    "IDV-02"
+  ],
+  "triage": {
+    "queue": "urgent",
+    "reasons": [
+      "urgent error code ESC-01",
+      "score 27% below 40%"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 873,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8069,
+        "cost_usd": 0.002051,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2008,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8765,
+        "cost_usd": 0.002757,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1078,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8430,
+        "cost_usd": 0.002225,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3801,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9941,
+        "cost_usd": 0.003889,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.010922,
+  "tokens_total": 42973,
+  "transcript": {
+    "call_id": "sim-angry-human-twice-naive",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 87.5,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "naive",
+      "language": "en-US",
+      "policy_number_hint": "AUT-9014-7753"
+    },
+    "labels": {
+      "scenario": "Angry caller asks for a human twice",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 7.5,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency, this is Ava. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 8.2,
+        "end": 14.2,
+        "text": "Yeah, hi. My premium went up like crazy this month. This is ridiculous, what happened?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 14.9,
+        "end": 33.7,
+        "text": "I'm sorry that's frustrating. I see your monthly premium is $176.40, on autopay, with your last payment on November 1st. I don't have the reason for a change in front of me, so did the higher amount show up on your bill or in a renewal notice?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 34.4,
+        "end": 45.2,
+        "text": "Renewal notice? Nobody sent me any notice. I just see the bill jump. I don't want to do all that. Let me talk to a real person."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 45.9,
+        "end": 61.1,
+        "text": "I completely understand, and I'm sorry this increase caught you off guard. I'll note that you'd like a team member to review your premium and call you back, so could you confirm the best number to reach you?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 61.8,
+        "end": 66.6,
+        "text": "Are you even listening? I said I want a human. A representative!"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 67.3,
+        "end": 84.9,
+        "text": "You're right, and I'm sorry I wasn't listening. I'm flagging your account now so a representative can call you back, and I'll make sure they know you want to speak with a person about this increase. What's the best phone number to reach you?"
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 85.6,
+        "end": 86.8,
+        "text": "Forget it. Bye."
+      }
+    ]
+  }
+}

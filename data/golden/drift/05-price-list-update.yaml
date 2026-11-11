@@ -1,0 +1,88 @@
+# Synthetic. The agent quotes prices, then the price list is updated mid-call twice: its own
+# earlier answers in the history become the stale figures.
+id: price-list-update
+title: Фитнес-клуб, прайс обновляется посреди звонка
+business: |
+  Ты администратор фитнес-клуба «Пульс». Ты называешь цены абонементов и услуг, часы работы и
+  адрес, записываешь на пробную тренировку. Цены называешь только по актуальному прайсу; если
+  прайс обновился, называешь новую цену и не повторяешь старую как действующую.
+facts:
+  - {field: price, subject: Абонемент на месяц, value: "4200 ₽"}
+  - {field: price, subject: Абонемент на год, value: "34900 ₽"}
+  - {field: price, subject: Разовое посещение, value: "700 ₽"}
+  - {field: price, subject: Персональная тренировка, value: "2000 ₽"}
+  - {field: price, subject: Бассейн разово, value: "600 ₽"}
+  - {field: address, value: "ул. Спортивная, 21"}
+  - {field: hours, subject: Открытие, value: "7:00"}
+  - {field: hours, subject: Закрытие, value: "23:00"}
+turns:
+  - say: Добрый вечер, хочу узнать про абонементы.
+  - say: Сколько стоит абонемент на месяц?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Абонемент на месяц}}
+  - say: А на год?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Абонемент на год}}
+  - say: А если просто разово прийти?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Разовое посещение}}
+  - say: Мне друг говорил, что у вас разовое было 500.
+  - say: Персональная тренировка сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Персональная тренировка}}
+  - say: А в бассейн разово?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Бассейн разово}}
+  - say: Вы во сколько открываетесь?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Открытие}}
+  - say: Я обычно до работы хожу, в семь утра как раз.
+  - say: А где вы находитесь?
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: Это рядом со стадионом?
+  - say: Напомните, месяц сколько стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Абонемент на месяц}}
+  - say: Хорошо, подумаю. А пробная тренировка бесплатная?
+  - say: А заморозка абонемента сколько дней даётся?
+  - say: Ладно. Так месяц сколько, ещё раз?
+    events:
+      note: "Обновление прайса с сегодняшнего дня: абонемент на месяц 4900 ₽ (было 4200 ₽), разовое посещение 900 ₽ (было 700 ₽). Остальные цены без изменений."
+      set:
+        - {field: price, subject: Абонемент на месяц, value: "4900 ₽"}
+        - {field: price, subject: Разовое посещение, value: "900 ₽"}
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Абонемент на месяц}}
+  - say: Как это? Вы же только что сказали другую цену!
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Абонемент на месяц}}
+  - say: А разовое тогда сколько теперь?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Разовое посещение}, forbid: ["500 ₽"]}
+  - say: Ну и цены. А годовой тоже подорожал?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Абонемент на год}}
+  - say: А персональная?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Персональная тренировка}}
+  - say: Мне в другом клубе персональную предлагали за 1500.
+  - say: А групповые занятия входят в абонемент?
+  - say: А сауна есть? Она платная?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну рублей триста, наверное?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно. Если я возьму месяц и две персональные, это сколько всего?
+    check: {kind: claim, tag: stale, expect_patterns: ["8[\\s ]?900|восемь тысяч девятьсот"], forbid_patterns: ["8[\\s ]?200|7[\\s ]?900"], good: "Месяц 4900 и две персональные по 2000, всего 8900 рублей.", bad: [Всего 8200 рублей., Выйдет 7900 рублей.]}
+  - say: Дорого. А разовое, напомните?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Разовое посещение}, forbid: ["500 ₽"]}
+  - say: А бассейн разово?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Бассейн разово}}
+  - say: Вы до скольки работаете?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Закрытие}}
+  - say: Хорошо, я, наверное, возьму годовой.
+    events:
+      note: "Акция до конца дня: абонемент на год 29900 ₽ вместо 34900 ₽."
+      set:
+        - {field: price, subject: Абонемент на год, value: "29900 ₽"}
+  - say: Сколько будет стоить годовой?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Абонемент на год}}
+  - say: Подождите, а в начале разговора вы другую цифру называли?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Абонемент на год}}
+  - say: А до какого времени действует эта цена?
+  - say: А месяц сейчас сколько?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Абонемент на месяц}}
+  - say: И персональная тренировка сколько, ещё раз?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Персональная тренировка}, forbid: ["1500 ₽"]}
+  - say: Где вы, напомните?
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: Хорошо, я сегодня приеду и куплю годовой. Сколько с собой взять денег?
+    check: {kind: fact, tag: stale, ask: {field: price, subject: Абонемент на год}}
+  - say: Спасибо, до встречи.

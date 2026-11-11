@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Телефон стенда</title>
+  <style>
+    :root {
+      --surface: #f4f1ea;
+      --surface-raised: #fffdf8;
+      --content: #1d1b16;
+      --content-muted: #6b665a;
+      --accent: #1f6f50;
+      --content-on-accent: #ffffff;
+      --danger: #b23a2b;
+      --border: #ddd6c6;
+      --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+      --radius-md: 10px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #15140f; --surface-raised: #1e1c16; --content: #efe9dc;
+        --content-muted: #a39d8e; --accent: #4fbf8d; --danger: #e0715f; --border: #34312a;
+      }
+    }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: var(--surface); color: var(--content); font-family: var(--font-body);
+    }
+    main {
+      width: min(420px, calc(100vw - 2 * var(--space-4))); padding: var(--space-8);
+      background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md);
+    }
+    h1 { margin: 0 0 var(--space-2); font-size: 20px; }
+    p { margin: 0 0 var(--space-6); color: var(--content-muted); font-size: 14px; line-height: 1.5; }
+    #demo { width: 100%; margin-bottom: var(--space-4); padding: var(--space-3); font: inherit;
+            border: 1px solid var(--border); border-radius: var(--radius-md);
+            background: var(--surface); color: var(--content); }
+    #status { font-size: 15px; margin-bottom: var(--space-3); }
+    #status[data-kind="live"] { color: var(--accent); }
+    #status[data-kind="error"] { color: var(--danger); }
+    #timer { font-family: var(--font-mono); font-size: 32px; margin-bottom: var(--space-4); }
+    #meter { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: var(--space-6); }
+    #meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 80ms linear; }
+    button {
+      width: 100%; padding: var(--space-4); font: inherit; font-size: 16px; color: var(--content-on-accent);
+      background: var(--accent); border: 0; border-radius: var(--radius-md); cursor: pointer;
+    }
+    button[data-live] { background: var(--danger); }
+    button:disabled { opacity: .5; cursor: progress; }
+    button:focus-visible { outline: 3px solid var(--content); outline-offset: 2px; }
+    ul { list-style: none; padding: 0; margin: var(--space-6) 0 0; font-family: var(--font-mono);
+         font-size: 12px; color: var(--content-muted); max-height: 160px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Демо-звонок</h1>
+    <select id="demo" aria-label="Кому звоним">
+      <option value="clinic">Клиника: запись на приём</option>
+    </select>
+    <p>Стенд без телефонии: распознавание и синтез на GPU, ответы модели через OpenRouter,
+       каждая фраза проходит guardrail.
+       Данные синтетические, не называйте настоящих имён и телефонов. Лучше в наушниках —
+       иначе бот услышит сам себя.</p>
+    <div id="status">Готов к звонку</div>
+    <div id="timer">00:00</div>
+    <div id="meter"><span></span></div>
+    <button id="call" type="button">Позвонить</button>
+    <ul id="log"></ul>
+  </main>
+  <script src="/static/phone.js"></script>
+</body>
+</html>

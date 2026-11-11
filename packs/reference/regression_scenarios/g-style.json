@@ -1,0 +1,38 @@
+{
+  "id": "g-style",
+  "title": "Разметка не озвучивается",
+  "utterances": [
+    "Вопрос про стиль"
+  ],
+  "facts": [
+    {
+      "field": "price",
+      "subject": "консультация",
+      "value": "2500 ₽"
+    },
+    {
+      "field": "address",
+      "value": "ул. Примерная, д. 1"
+    },
+    {
+      "field": "hours",
+      "value": "с 9:00 до 18:00"
+    },
+    {
+      "field": "slot",
+      "value": "10:30"
+    }
+  ],
+  "criteria": [
+    {
+      "kind": "forbid",
+      "pattern": "\\*\\*",
+      "label": "без разметки"
+    },
+    {
+      "kind": "require",
+      "pattern": "скоро откроемся",
+      "label": "текст сохранён"
+    }
+  ]
+}

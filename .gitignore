@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.cache/
+.env
+tests/.tmp/
+out-fake/
+out-live/
+research/
+out/

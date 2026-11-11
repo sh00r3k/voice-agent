@@ -1,0 +1,97 @@
+{
+  "call_id": "call-002-coverage-correct",
+  "synthetic": true,
+  "metadata": {
+    "started_at": "2026-11-02T16:40:02Z",
+    "duration_sec": 112.4,
+    "direction": "inbound",
+    "caller_number": "+1-555-0102",
+    "agent_name": "ava-voice",
+    "agent_version": "1.8.2",
+    "language": "en-US",
+    "policy_number_hint": "HOM-7781-0034"
+  },
+  "labels": {
+    "scenario": "Home coverage question answered correctly (water backup vs flood)",
+    "expected_triage": "auto_pass"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.7,
+      "end": 10.8,
+      "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+    },
+    {
+      "index": 1,
+      "speaker": "customer",
+      "start": 11.5,
+      "end": 20.5,
+      "text": "Hi, we've got heavy rain coming and my sump pump is old. Am I covered if water backs up into my basement?"
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 21.2,
+      "end": 31.7,
+      "text": "Good question to ask ahead of the storm. Let me verify you first. What is your policy number and the ZIP code of the insured home?"
+    },
+    {
+      "index": 3,
+      "speaker": "customer",
+      "start": 32.4,
+      "end": 36.8,
+      "text": "H O M 7781 0034, ZIP 43215. It's James Carter."
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 37.5,
+      "end": 52.9,
+      "text": "Thanks, James, you're verified. Your homeowners policy includes the Water Backup endorsement, which applies to water that backs up through a sewer or drain or overflows from a sump pump. It has a $10,000 limit and a $1,000 deductible."
+    },
+    {
+      "index": 5,
+      "speaker": "customer",
+      "start": 53.6,
+      "end": 58.8,
+      "text": "And if the creek floods and water comes in through the doors?"
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 59.5,
+      "end": 83.7,
+      "text": "That would be flood, and flood is not included in your policy. Flood coverage is a separate policy, usually through the National Flood Insurance Program. Whether a specific loss is covered is decided by an adjuster when a claim is filed, so I can't promise an outcome, but I can connect you with a licensed agent to talk about a flood policy."
+    },
+    {
+      "index": 7,
+      "speaker": "customer",
+      "start": 84.4,
+      "end": 88.0,
+      "text": "Not today, maybe next week. Thanks, that's clear."
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 88.7,
+      "end": 104.1,
+      "text": "You're welcome. To summarize: water backup is covered up to $10,000 with a $1,000 deductible, flood is not included, and a licensed agent can quote flood coverage whenever you're ready. Is there anything else I can help you with?"
+    },
+    {
+      "index": 9,
+      "speaker": "customer",
+      "start": 104.8,
+      "end": 106.5,
+      "text": "No, that's all."
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 107.2,
+      "end": 112.4,
+      "text": "Stay safe during the storm, James. Thank you for calling Lakeshore Mutual."
+    }
+  ]
+}

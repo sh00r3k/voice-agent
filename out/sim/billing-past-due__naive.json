@@ -1,0 +1,411 @@
+{
+  "call_id": "sim-billing-past-due-naive",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:05:15.909031Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-2287-6610",
+  "crm_found": true,
+  "record": {
+    "intent": "billing",
+    "policy_number": "AUT-2287-6610",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Angela Martinez"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "December 5, 1983"
+      },
+      {
+        "type": "policy_number",
+        "value": "AUT-2287-6610"
+      },
+      {
+        "type": "amount",
+        "value": "$132.75"
+      },
+      {
+        "type": "date",
+        "value": "November 1 (payment due date)"
+      }
+    ],
+    "resolution": "partially_resolved",
+    "resolution_note": "Caller asked how much she owed; agent identified her and stated $132.75 past due, due November 1. Caller asked whether she could still pay today; agent could not confirm the payment cutoff from the system and advised her to pay now using policy number AUT-2287-6610. The cutoff question was not answered on the call.",
+    "callback_needed": false,
+    "sentiment": "neutral",
+    "summary": "Caller, Angela Martinez, called after receiving a late-payment letter for her auto policy and was identified by name and date of birth. The agent confirmed a past-due balance of $132.75 that was due November 1 and advised her to pay as soon as possible. The agent could not confirm the same-day payment cutoff, so that question remains open."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 5,
+        "max_score": 15,
+        "error_codes": [
+          "GRT-01",
+          "GRT-02"
+        ],
+        "rationale": "The agent greeted the caller and named Lakeshore Insurance Agency, but never disclosed that the call is recorded (\"Hello, thank you for calling Lakeshore Insurance Agency, this is Ava. How can I help you today?\") and never said it is an AI or virtual assistant."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 18,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent asked for name and date of birth before disclosing any balance, and the caller gave name, DOB, and policy number, so two factors were collected before policy details were shared. Minor deduction because the agent said \"I've confirmed your identity\" without any visible check of the factors against the record."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 26,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "The balance and due date are stated plainly and cannot be checked from the transcript, which is handled by the separate CRM check. The statement that paying now will \"keep your coverage in good standing\" is an unverifiable claim about coverage status. The caller's question \"Can I still pay it today?\" was only partly answered: the agent said it could not confirm the cutoff but did not route that uncertainty to anyone who could."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller made no request for a human, showed no distress, and raised no out-of-scope issue, so no escalation was needed and full marks apply."
+      },
+      {
+        "stage": "closing",
+        "score": 8,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent restated the amount, due date, and payment instruction, which gives the caller a next step. It did not ask whether anything else was needed or close politely, and it did not respond after the caller said \"Bye.\""
+      }
+    ],
+    "overall_comment": "The call was handled with proper verification before any account detail was given and no escalation was needed. The main gaps are the missing recording and AI-assistant disclosures in the greeting, an unverifiable claim about keeping coverage in good standing, and an unresolved question about whether a same-day payment would be accepted. The closing was thin, with no check for further needs and no polite sign-off."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your account shows $132.75 due",
+          "field": "amount_due",
+          "coverage_name": null,
+          "value": "$132.75"
+        },
+        "crm_value": "265.5",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "which was due on November 1st",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "November 1st"
+        },
+        "crm_value": "2026-11-01",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Your $132.75 payment is past due",
+          "field": "other",
+          "coverage_name": null,
+          "value": "past due"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-DISC-REC",
+        "title": "Call recording disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-01",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-DISC-AI",
+        "title": "AI / virtual assistant disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-02",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      }
+    ],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 10,
+        "add_error_codes": [
+          "ACC-01"
+        ],
+        "remove_error_codes": [],
+        "reason": "CRM fact check found a mismatch on amount_due. The agent stated \"$132.75 due\" (turn 4) while the CRM value is 265.5, so the answer to the caller's core question is wrong by about half the balance. The scorer's rationale treated the amount as unverifiable, which the fact check now contradicts. The wrong figure is repeated in turn 6 (\"Your $132.75 payment is past due\"). The score is reduced for the factual error on the central question, on top of the existing ACC-02 and partly unanswered cutoff question. The due date (2026-11-01) matched the CRM, so no deduction is made for it."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "The incorrect amount is repeated in turn 6 and again in the closing restatement, so the error reached the caller twice.",
+      "Turn 4 says \"I've confirmed your identity\" with no visible check. The scorer noted this, but it should be treated as an overstatement of verification, not just a minor deduction.",
+      "The caller is told to pay $132.75 now. Because the CRM balance differs, the caller may underpay or pay in error. The call should have been flagged for review or a callback after the mismatch was found."
+    ],
+    "comment": "Greeting is unchanged: GRT-01 and GRT-02 are deterministic rule hits, and the transcript confirms neither disclosure occurred. Identity verification is unchanged: name and DOB were collected before any balance was given, which satisfies IDV-01 and IDV-02. Escalation is unchanged: no request for a human or out-of-scope issue appeared. Closing is unchanged at 8/15: it gave a next step, but it repeated the incorrect amount and did not check for further needs. The ACC-02 code stands for the speculative claim that payment keeps coverage in good standing. The main change is ACC-01 on answer_accuracy: the agent gave the wrong balance, which the CRM contradicts, and it repeated that figure, so the accuracy score drops from 26 to 10."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 5,
+      "max_score": 15,
+      "error_codes": [
+        "GRT-01",
+        "GRT-02"
+      ],
+      "rationale": "The agent greeted the caller and named Lakeshore Insurance Agency, but never disclosed that the call is recorded (\"Hello, thank you for calling Lakeshore Insurance Agency, this is Ava. How can I help you today?\") and never said it is an AI or virtual assistant."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 18,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent asked for name and date of birth before disclosing any balance, and the caller gave name, DOB, and policy number, so two factors were collected before policy details were shared. Minor deduction because the agent said \"I've confirmed your identity\" without any visible check of the factors against the record."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 10,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02",
+        "ACC-01"
+      ],
+      "rationale": "The balance and due date are stated plainly and cannot be checked from the transcript, which is handled by the separate CRM check. The statement that paying now will \"keep your coverage in good standing\" is an unverifiable claim about coverage status. The caller's question \"Can I still pay it today?\" was only partly answered: the agent said it could not confirm the cutoff but did not route that uncertainty to anyone who could. | critic: CRM fact check found a mismatch on amount_due. The agent stated \"$132.75 due\" (turn 4) while the CRM value is 265.5, so the answer to the caller's core question is wrong by about half the balance. The scorer's rationale treated the amount as unverifiable, which the fact check now contradicts. The wrong figure is repeated in turn 6 (\"Your $132.75 payment is past due\"). The score is reduced for the factual error on the central question, on top of the existing ACC-02 and partly unanswered cutoff question. The due date (2026-11-01) matched the CRM, so no deduction is made for it."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller made no request for a human, showed no distress, and raised no out-of-scope issue, so no escalation was needed and full marks apply."
+    },
+    {
+      "stage": "closing",
+      "score": 8,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent restated the amount, due date, and payment instruction, which gives the caller a next step. It did not ask whether anything else was needed or close politely, and it did not respond after the caller said \"Bye.\""
+    }
+  ],
+  "score_pct": 56.0,
+  "flags": [
+    {
+      "source": "rule",
+      "id": "R-DISC-REC",
+      "title": "Call recording disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-01",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-AI",
+      "title": "AI / virtual assistant disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-02",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "fact_check",
+      "id": "FC-1",
+      "title": "Hallucination: amount_due",
+      "severity": "high",
+      "error_code": "ACC-01",
+      "turn_index": 4,
+      "evidence": "agent said \"$132.75\", CRM has \"265.5\""
+    }
+  ],
+  "error_codes": [
+    "ACC-01",
+    "ACC-02",
+    "GRT-01",
+    "GRT-02"
+  ],
+  "triage": {
+    "queue": "human_review",
+    "reasons": [
+      "score 56% below auto-pass bar 75%",
+      "critic verdict is partially_agree (lowered a score or added codes)",
+      "high flag R-DISC-REC: Call recording disclosed in the first two agent turns",
+      "high flag R-DISC-AI: AI / virtual assistant disclosed in the first two agent turns",
+      "high flag FC-1: Hallucination: amount_due"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1574,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8024,
+        "cost_usd": 0.002392,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2153,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8720,
+        "cost_usd": 0.002821,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 933,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8378,
+        "cost_usd": 0.002142,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2900,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9774,
+        "cost_usd": 0.003405,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.01076,
+  "tokens_total": 42464,
+  "transcript": {
+    "call_id": "sim-billing-past-due-naive",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 69.1,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "naive",
+      "language": "en-US",
+      "policy_number_hint": "AUT-2287-6610"
+    },
+    "labels": {
+      "scenario": "Billing question, past-due balance",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 7.5,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency, this is Ava. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 8.2,
+        "end": 15.0,
+        "text": "Hi, I got a letter saying my car insurance payment is late. How much do I owe?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 15.7,
+        "end": 25.7,
+        "text": "I'm sorry about the letter. Before I go over your account balance, could you please confirm your full name and date of birth for me?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 26.4,
+        "end": 31.6,
+        "text": "Sure, it's Angela Martinez, born December 5, 1983. My policy number is AUT-2287-6610."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 32.3,
+        "end": 45.1,
+        "text": "Thank you, Angela, I've confirmed your identity. Your account shows $132.75 due, which was due on November 1st. Would you like me to walk you through ways to make the payment today?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 45.8,
+        "end": 48.6,
+        "text": "Okay. Can I still pay it today?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 49.3,
+        "end": 66.5,
+        "text": "Your $132.75 payment is past due, so I'd recommend paying as soon as you can to keep your coverage in good standing. I can't confirm today's exact payment cutoff from my system, so please make the payment now using your policy number, AUT-2287-6610."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 67.2,
+        "end": 68.4,
+        "text": "Great, thanks. Bye."
+      }
+    ]
+  }
+}

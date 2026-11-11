@@ -1,0 +1,8 @@
+[Unit]
+Description=voice-agent database backup
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/voice-agent
+EnvironmentFile=/opt/voice-agent/deploy/.env
+ExecStart=/opt/voice-agent/scripts/ops/backup.sh

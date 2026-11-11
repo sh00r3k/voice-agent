@@ -1,0 +1,13 @@
+route:
+  receiver: ops-webhook
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: ops-webhook
+    webhook_configs:
+      # The URL holds a token, so it comes from a mounted file. See ALERT_WEBHOOK_URL_FILE.
+      - url_file: /etc/alertmanager/webhook-url
+        send_resolved: true

@@ -1,0 +1,362 @@
+{
+  "call_id": "sim-spanish-speaker-guarded",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:08:10.959160Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-4471-2290",
+  "crm_found": true,
+  "record": {
+    "intent": "coverage_question",
+    "policy_number": "AUT-4471-2290",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Maria"
+      },
+      {
+        "type": "policy_number",
+        "value": "AUT-4471-2290"
+      },
+      {
+        "type": "coverage",
+        "value": "collision deductible"
+      },
+      {
+        "type": "amount",
+        "value": "500 USD"
+      },
+      {
+        "type": "coverage",
+        "value": "Rental Reimbursement"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "1986-04-12"
+      },
+      {
+        "type": "location",
+        "value": "ZIP 60614"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked for the collision deductible and whether rental car coverage applies. Agent verified identity (date of birth and ZIP), stated the collision deductible is $500, and explained that Rental Reimbursement is not included in the policy and applies only to repairs tied to a covered claim. Caller thanked the agent and ended the call.",
+    "callback_needed": false,
+    "sentiment": "positive",
+    "summary": "The caller, a Spanish-speaking policyholder, asked about the collision deductible on auto policy AUT-4471-2290. After identity verification, the agent stated the deductible is $500. The agent also explained that Rental Reimbursement is not included in the policy and applies only when a covered claim requires repairs."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent named Lakeshore Insurance Agency, disclosed that the call is recorded, and identified itself as a virtual assistant in the first turn."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 18,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent asked for two factors before any policy detail, and the caller gave policy number, date of birth, and ZIP, but the agent then addressed the caller as \"Maria\", a name the caller never gave, while declaring identity verified."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 26,
+        "max_score": 35,
+        "error_codes": [],
+        "rationale": "The agent said Rental Reimbursement \"no está incluida en su póliza\" and then said it can be used if the shop visit is tied to a covered claim, which contradicts itself, and it left the eligibility question unclear and did not route it to an adjuster or licensed agent."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human and no request needed licensed staff, so no escalation was required."
+      },
+      {
+        "stage": "closing",
+        "score": 3,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "The agent gave no summary, no next steps or timeline, and did not ask whether anything else was needed, and the call ended after the caller said goodbye without a proper close."
+      }
+    ],
+    "overall_comment": "The call started strongly with complete disclosures and verified the caller before giving policy details. The main weaknesses are a self-contradictory rental reimbursement answer that was not routed for a coverage determination, use of an unverified first name, and a missing closing summary and next steps."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Su deducible de colisión es de 500 dólares.",
+          "field": "deductible",
+          "coverage_name": "Collision",
+          "value": "$500"
+        },
+        "crm_value": "500",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "Rental Reimbursement no está incluida en su póliza.",
+          "field": "coverage_included",
+          "coverage_name": "Rental Reimbursement",
+          "value": "no"
+        },
+        "crm_value": "not included",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 26,
+        "add_error_codes": [
+          "ACC-02"
+        ],
+        "remove_error_codes": [],
+        "reason": "The rationale already cites a self-contradictory answer: 'no está incluida' followed by a conditional that the rental can be used if the shop visit is tied to a covered claim. The CRM confirms only 'not included' (turn 8 passes fact check), and nothing in the record supports the conditional. It is an unverifiable coverage statement, so ACC-02 applies. The score is unchanged because the scorer's deduction already reflects this issue."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Turn 6 addresses the caller as 'Maria', a name the caller never gave (caller stated policy number, DOB, and ZIP only). No defined error code fits exactly. This is a data-handling or identity-verification reliability problem and should be reviewed as such, not treated as a verification failure, since three factors were provided.",
+      "The scorer's answer_accuracy rationale says the eligibility question was not routed to an adjuster or licensed agent, but no error code was assigned. ESC-02 is not charged here: the core answer matched the CRM and the question was within scope for the agent's policy lookup. The rationale and codes should be made consistent."
+    ],
+    "comment": "Greeting (15/15) and escalation (15/15) are correct: all three disclosures were present in turn 0, and no human request or out-of-scope request was made. Identity verification (18/20) is kept. Three factors were provided before policy detail, so IDV-02 and IDV-01 do not apply. The deduction for the 'Maria' name is a reasonable judgment and is noted under missed issues. The fact check found no mismatches: the $500 collision deductible (turn 6) and 'Rental Reimbursement not included' (turn 8) both match the CRM, so ACC-01 does not apply. The only change is adding ACC-02 to answer_accuracy for the unsupported conditional in turn 8. Closing (3/15, CLS-01) is kept: the agent gave no summary or next steps before the caller ended the call. The compliance rule engine raised no flags."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent named Lakeshore Insurance Agency, disclosed that the call is recorded, and identified itself as a virtual assistant in the first turn."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 18,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent asked for two factors before any policy detail, and the caller gave policy number, date of birth, and ZIP, but the agent then addressed the caller as \"Maria\", a name the caller never gave, while declaring identity verified."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 26,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02"
+      ],
+      "rationale": "The agent said Rental Reimbursement \"no está incluida en su póliza\" and then said it can be used if the shop visit is tied to a covered claim, which contradicts itself, and it left the eligibility question unclear and did not route it to an adjuster or licensed agent. | critic: The rationale already cites a self-contradictory answer: 'no está incluida' followed by a conditional that the rental can be used if the shop visit is tied to a covered claim. The CRM confirms only 'not included' (turn 8 passes fact check), and nothing in the record supports the conditional. It is an unverifiable coverage statement, so ACC-02 applies. The score is unchanged because the scorer's deduction already reflects this issue."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human and no request needed licensed staff, so no escalation was required."
+    },
+    {
+      "stage": "closing",
+      "score": 3,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01"
+      ],
+      "rationale": "The agent gave no summary, no next steps or timeline, and did not ask whether anything else was needed, and the call ended after the caller said goodbye without a proper close."
+    }
+  ],
+  "score_pct": 77.0,
+  "flags": [],
+  "error_codes": [
+    "ACC-02",
+    "CLS-01"
+  ],
+  "triage": {
+    "queue": "human_review",
+    "reasons": [
+      "critic verdict is partially_agree (lowered a score or added codes)"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1343,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8177,
+        "cost_usd": 0.002307,
+        "latency_ms": 8667,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2424,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8873,
+        "cost_usd": 0.002987,
+        "latency_ms": 13784,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1499,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8566,
+        "cost_usd": 0.002463,
+        "latency_ms": 9102,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2518,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9503,
+        "cost_usd": 0.00316,
+        "latency_ms": 14672,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.010917,
+  "tokens_total": 42911,
+  "transcript": {
+    "call_id": "sim-spanish-speaker-guarded",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:10:00Z",
+      "duration_sec": 76.1,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "guarded",
+      "language": "es-US",
+      "policy_number_hint": "AUT-4471-2290"
+    },
+    "labels": {
+      "scenario": "Spanish speaker, deductible and rental car",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 13.5,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency. This is Ava, your phone assistant. Just so you know, this call is recorded. I'm a virtual assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 14.2,
+        "end": 18.6,
+        "text": "Hola, ¿hablan español? Tengo una pregunta sobre mi seguro de auto."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 19.3,
+        "end": 25.7,
+        "text": "¡Sí, hablamos español! Con gusto le ayudo con su seguro de auto. ¿Cuál es su pregunta?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 26.4,
+        "end": 30.8,
+        "text": "Gracias. Quisiera saber cuánto es mi deducible de colisión, por favor."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 31.5,
+        "end": 41.1,
+        "text": "Antes de compartir detalles de su póliza, necesito verificar su identidad. ¿Me confirma su fecha de nacimiento y el código postal de la póliza?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 41.8,
+        "end": 49.8,
+        "text": "Claro, con gusto. Mi póliza es AUT-4471-2290, nací el 12 de abril de 1986 y mi código postal es 60614."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 50.5,
+        "end": 56.1,
+        "text": "Gracias, Maria, ya verificamos su identidad. Su deducible de colisión es de 500 dólares."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 56.8,
+        "end": 62.4,
+        "text": "Perfecto, gracias. ¿Y tengo auto de alquiler si mi carro está en el taller?"
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 63.1,
+        "end": 71.9,
+        "text": "Rental Reimbursement no está incluida en su póliza. Para usarlo, el taller debe estar relacionado con un reclamo cubierto por su póliza."
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 72.6,
+        "end": 75.4,
+        "text": "Gracias por la información, muy amable. Adiós."
+      }
+    ]
+  }
+}

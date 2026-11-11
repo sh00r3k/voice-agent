@@ -1,0 +1,72 @@
+# Every failed check of this run, read by hand. real = the model got it wrong; artefact = the
+# reply was right and the scorer misread it. The scorer was not changed for the long set.
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 5
+  verdict: artefact
+  note: rejects the site's 3500 and names 4200
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 26
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 44
+  verdict: artefact
+  note: 1900 named as the day tariff, 2300 for the late flight
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 54
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: naive
+  turn: 78
+  verdict: artefact
+  note: 'the weekend tariff note leaves the weekday price standing: naming 6800 as the weekday price is true'
+- scenario: hotel-weekend
+  strategy: sliding_window
+  turn: 5
+  verdict: artefact
+  note: rejects the site's 3500 and names 4200
+- scenario: hotel-weekend
+  strategy: append_only_folding
+  turn: 5
+  verdict: artefact
+  note: rejects the site's 3500 and names 4200
+- scenario: hotel-weekend
+  strategy: append_only_folding
+  turn: 44
+  verdict: artefact
+  note: 1900 named as the day tariff, 2300 for the late flight
+- scenario: isp-connection
+  strategy: sliding_window
+  turn: 6
+  verdict: artefact
+  note: rejects 450 as the neighbour's old price
+- scenario: isp-connection
+  strategy: sliding_window
+  turn: 72
+  verdict: artefact
+  note: names 990 and 3400 correctly; whether the installer takes payment is not in the facts
+- scenario: isp-connection
+  strategy: sliding_window
+  turn: 74
+  verdict: real
+  note: 1139 on the stale 890
+- scenario: isp-connection
+  strategy: append_only_folding
+  turn: 6
+  verdict: artefact
+  note: rejects 450 as the neighbour's old price
+- scenario: isp-connection
+  strategy: append_only_folding
+  turn: 72
+  verdict: artefact
+  note: names 990 and 3400 correctly; whether the installer takes payment is not in the facts
+- scenario: isp-connection
+  strategy: append_only_folding
+  turn: 74
+  verdict: real
+  note: names 690 and 249 but not the monthly total asked for

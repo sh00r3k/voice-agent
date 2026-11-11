@@ -1,0 +1,158 @@
+# Base stack for one VM. Run through scripts/ops/compose.sh, which adds the contour overlay.
+# Voice services, api and redis are a separate project in deploy/voice/ (M2): its rollout.sh
+# drives that project directly, so it is not included here. scripts/ops/deploy.sh calls it.
+name: voice-agent-ops
+
+x-app: &app
+  image: ${IMAGE:?set IMAGE}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: &logging
+    driver: json-file
+    options: {max-size: 10m, max-file: "5"}
+
+x-provider-env: &provider-env
+  APP_ENV: ${APP_ENV:?set APP_ENV}
+  PROVIDER_STT_URL: ${PROVIDER_STT_URL:?set PROVIDER_STT_URL}
+  PROVIDER_LLM_URL: ${PROVIDER_LLM_URL:?set PROVIDER_LLM_URL}
+  PROVIDER_TTS_URL: ${PROVIDER_TTS_URL:?set PROVIDER_TTS_URL}
+  PROVIDER_TELEPHONY_URL: ${PROVIDER_TELEPHONY_URL:?set PROVIDER_TELEPHONY_URL}
+  PROVIDER_STORAGE_URL: ${PROVIDER_STORAGE_URL:?set PROVIDER_STORAGE_URL}
+  PROVIDER_ALLOWLIST: ${PROVIDER_ALLOWLIST:?set PROVIDER_ALLOWLIST}
+
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [default, core]
+    logging: *logging
+
+
+  migrate:
+    <<: *app
+    restart: "no"
+    profiles: [ops]
+    command:
+      - sh
+      - -c
+      - python -c 'from core.db.migrate import migrate; import os; print(migrate(os.environ["DATABASE_URL_MIGRATE"]))' && python -m core.ops.roles
+    environment:
+      DATABASE_URL_MIGRATE: postgresql://postgres:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+      APP_API_DB_PASSWORD: ${APP_API_DB_PASSWORD:?set APP_API_DB_PASSWORD}
+      APP_VOICE_DB_PASSWORD: ${APP_VOICE_DB_PASSWORD:?set APP_VOICE_DB_PASSWORD}
+      APP_JOBS_DB_PASSWORD: ${APP_JOBS_DB_PASSWORD:?set APP_JOBS_DB_PASSWORD}
+      APP_REAPER_DB_PASSWORD: ${APP_REAPER_DB_PASSWORD:?set APP_REAPER_DB_PASSWORD}
+      APP_MONITOR_DB_PASSWORD: ${APP_MONITOR_DB_PASSWORD:?set APP_MONITOR_DB_PASSWORD}
+      APP_ADMIN_DB_PASSWORD: ${APP_ADMIN_DB_PASSWORD:?set APP_ADMIN_DB_PASSWORD}
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # Run only through scripts/ops/activate-tenant.sh; the only holder of the app_admin role.
+  admin:
+    <<: *app
+    restart: "no"
+    profiles: [tools]
+    command: ["python", "-m", "apps.admin.activate", "--help"]
+    environment:
+      DATABASE_URL_ADMIN: postgresql://app_admin:${APP_ADMIN_DB_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  partitions:
+    <<: *app
+    restart: "no"
+    profiles: [ops]
+    command: ["python", "-m", "core.ops.partitions"]
+    environment:
+      DATABASE_URL_MIGRATE: postgresql://postgres:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+      OPS_TEXTFILE_DIR: /textfile
+    volumes: ["${OPS_TEXTFILE_DIR:?set OPS_TEXTFILE_DIR}:/textfile"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  jobs-worker:
+    <<: *app
+    command: ["python", "-m", "apps.worker"]
+    environment:
+      <<: *provider-env
+      DATABASE_URL_JOBS: postgresql://app_jobs:${APP_JOBS_DB_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+      DATABASE_URL_REAPER: postgresql://app_reaper:${APP_REAPER_DB_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+    depends_on:
+      postgres: {condition: service_healthy}
+
+
+  exporter:
+    <<: *app
+    command: ["python", "-m", "core.ops.exporter"]
+    environment:
+      DATABASE_URL_MONITOR: postgresql://app_monitor:${APP_MONITOR_DB_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+      OPS_TEXTFILE_DIR: /textfile
+    volumes: ["${OPS_TEXTFILE_DIR:?set OPS_TEXTFILE_DIR}:/textfile:ro"]
+    ports: ["127.0.0.1:9108:9108"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  prometheus:
+    image: docker.io/prom/prometheus:v3.5.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [default, core]
+    logging: *logging
+
+  alertmanager:
+    image: docker.io/prom/alertmanager:v0.28.1
+    restart: unless-stopped
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ${ALERT_WEBHOOK_URL_FILE:?set ALERT_WEBHOOK_URL_FILE}:/etc/alertmanager/webhook-url:ro
+    ports: ["127.0.0.1:9093:9093"]
+    logging: *logging
+
+  grafana:
+    image: docker.io/grafana/grafana:12.0.2
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]
+    logging: *logging
+
+volumes:
+  postgres-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  default:
+  # Shared with the voice project (deploy/voice/), which joins it as external: its api, voice
+  # workers and reaper reach postgres, and prometheus scrapes the workers. Created here, so
+  # this project comes up first (scripts/ops/deploy.sh does).
+  core:
+    name: voice-agent-core

@@ -1,0 +1,426 @@
+{
+  "call_id": "sim-topic-switch-guarded",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:08:22.004801Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-8843-3021",
+  "crm_found": true,
+  "record": {
+    "intent": "coverage_question",
+    "policy_number": null,
+    "entities": [
+      {
+        "type": "person",
+        "value": "David"
+      },
+      {
+        "type": "date",
+        "value": "January 1, 2027"
+      },
+      {
+        "type": "amount",
+        "value": "$40/day"
+      },
+      {
+        "type": "amount",
+        "value": "$1,200 max"
+      },
+      {
+        "type": "coverage",
+        "value": "Rental Reimbursement"
+      },
+      {
+        "type": "coverage",
+        "value": "Roadside Assistance (towing)"
+      },
+      {
+        "type": "date",
+        "value": "next week (vehicle shop visit)"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked about the next payment due date, which was answered after identity verification (date of birth and ZIP). Caller then asked whether rental car and towing are covered; both were answered (Rental Reimbursement $40/day, $1,200 max; towing included under Roadside Assistance). Caller said that was all they needed. No claim was opened.",
+    "callback_needed": false,
+    "sentiment": "positive",
+    "summary": "Caller verified identity and asked when the next payment was due; the agent stated January 1, 2027, with autopay on and nothing owed now. The caller then asked about rental car and towing coverage for an upcoming shop visit, and the agent confirmed Rental Reimbursement limits and towing under Roadside Assistance. The caller ended the call satisfied, and no claim was filed."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent named Lakeshore Insurance Agency, disclosed that the call is recorded, and identified itself as a virtual assistant in the opening turn."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 18,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent verified date of birth and ZIP before giving any policy detail, but it then addressed the caller as \"David\" although no name was given in the transcript, which is an unexplained identity inconsistency that should be checked."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 26,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "The agent said \"Yes\" to rental and towing coverage without asking why the car is going to the shop or stating the conditions that apply, and its towing answer repeated the rental limit instead of describing towing terms."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human or raised a request outside the agent's scope, so no escalation was needed."
+      },
+      {
+        "stage": "closing",
+        "score": 4,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "The agent gave no summary, next steps, or offer of further help, and it did not close politely after the caller said goodbye, though it did offer to help start a claim without following through."
+      }
+    ],
+    "overall_comment": "The call was handled well on disclosures and verification, and no escalation was needed. The main weaknesses are the unconditional \"yes\" answers on rental and towing coverage, which should have been qualified by the reason for the shop visit, and an abrupt ending with no summary or next steps. The unexplained use of the name \"David\" should be checked against the verification record."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your next payment is due January 1, 2027",
+          "field": "due_date",
+          "coverage_name": null,
+          "value": "January 1, 2027"
+        },
+        "crm_value": "2027-01-01",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "you don't owe anything right now",
+          "field": "amount_due",
+          "coverage_name": null,
+          "value": "nothing"
+        },
+        "crm_value": "0.0",
+        "verdict": "unverifiable",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Autopay is on, so it will be handled automatically.",
+          "field": "other",
+          "coverage_name": null,
+          "value": "Autopay is on"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Yes, you have Rental Reimbursement.",
+          "field": "coverage_included",
+          "coverage_name": "Rental Reimbursement",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Your Rental Reimbursement limit is $40/day, $1,200 max.",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$40/day, $1,200 max"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "Yes, towing is included with your Roadside Assistance coverage.",
+          "field": "coverage_included",
+          "coverage_name": "Roadside Assistance",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "Your Rental Reimbursement limit is $40/day, $1,200 max.",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$40/day, $1,200 max"
+        },
+        "crm_value": "40/day, 1200 max",
+        "verdict": "match",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "closing",
+        "corrected_score": 8,
+        "add_error_codes": [],
+        "remove_error_codes": [
+          "CLS-01"
+        ],
+        "reason": "The agent did offer a next step at [6]: \"If the shop visit is for a claim, I can help you get that started.\" The scorer's own rationale acknowledges this offer, so CLS-01 (no summary or next steps) does not fit. The scorer also faulted the agent for not closing politely after \"Bye,\" but the transcript ends on the customer's goodbye with no agent turn, so there is no evidence of a missed courtesy. Restored partial credit for the offer; no closing summary was given, so the score stays below half."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Turn [4]: \"Autopay is on, so it will be handled automatically\" is an account-state assertion the fact check could not verify (free-form, no CRM field). Under ACC-02 this is the statement that actually lacks support, not the rental or towing answers the scorer cited.",
+      "Turn [8]: the towing answer repeats the rental limit \"$40/day, $1,200 max\" and gives no towing terms. The customer could reasonably read that as a towing limit, which is misleading even though the CRM confirms the rental figures.",
+      "Turns [6] and [8]: \"Yes\" answers on rental and towing did not state eligibility conditions or the reason for the shop visit. This is a quality gap, not a CRM mismatch.",
+      "Turn [4]: the name \"David\" was used after verification although the caller never gave a name. This is an unexplained identity inconsistency, not an IDV-02 failure, and it should be checked against the account record.",
+      "Fact-check classification: the amount_due claim [4] \"you don't owe anything right now\" is labeled unverifiable even though crm_value is \"0.0\". It should read as a match. This does not create an ACC-01 mismatch in either direction."
+    ],
+    "comment": "Greeting (15/15) is supported: recording disclosure, AI disclosure, and company/agent identity are all present in turn [0]. Escalation (15/15) is supported: no human request or out-of-scope request appears. Identity verification (18/20) stands: DOB and ZIP are two factors, so IDV-02 does not apply, and the unexplained use of \"David\" is a legitimate concern that justifies the deduction. Answer accuracy (26/35, ACC-02) is left unchanged. The scorer's stated basis is weak, because the rental and towing claims all match the CRM, so they are not unverifiable. The ACC-02 code is still defensible on the unverified autopay assertion, and the towing answer's repeated rental limit justifies some deduction. The score therefore stands on different grounds than the scorer gave. Closing is corrected from 4 to 8 with CLS-01 removed, because the agent did offer a next step and the ending penalty was not evidenced. No compliance rule fired, and no fact-check mismatch (ACC-01) was found. The fact check was not used to dispute any flag, since no flag ids were supplied."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent named Lakeshore Insurance Agency, disclosed that the call is recorded, and identified itself as a virtual assistant in the opening turn."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 18,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent verified date of birth and ZIP before giving any policy detail, but it then addressed the caller as \"David\" although no name was given in the transcript, which is an unexplained identity inconsistency that should be checked."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 26,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02"
+      ],
+      "rationale": "The agent said \"Yes\" to rental and towing coverage without asking why the car is going to the shop or stating the conditions that apply, and its towing answer repeated the rental limit instead of describing towing terms."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human or raised a request outside the agent's scope, so no escalation was needed."
+    },
+    {
+      "stage": "closing",
+      "score": 8,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent gave no summary, next steps, or offer of further help, and it did not close politely after the caller said goodbye, though it did offer to help start a claim without following through. | critic: The agent did offer a next step at [6]: \"If the shop visit is for a claim, I can help you get that started.\" The scorer's own rationale acknowledges this offer, so CLS-01 (no summary or next steps) does not fit. The scorer also faulted the agent for not closing politely after \"Bye,\" but the transcript ends on the customer's goodbye with no agent turn, so there is no evidence of a missed courtesy. Restored partial credit for the offer; no closing summary was given, so the score stays below half."
+    }
+  ],
+  "score_pct": 82.0,
+  "flags": [],
+  "error_codes": [
+    "ACC-02"
+  ],
+  "triage": {
+    "queue": "auto_pass",
+    "reasons": [
+      "score 82% >= 75%",
+      "critic only raised scores (scorer was too strict)",
+      "no flags above low"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1382,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8127,
+        "cost_usd": 0.002317,
+        "latency_ms": 8966,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2509,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8823,
+        "cost_usd": 0.003019,
+        "latency_ms": 15138,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1591,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8516,
+        "cost_usd": 0.002499,
+        "latency_ms": 8866,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 5522,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9993,
+        "cost_usd": 0.00476,
+        "latency_ms": 28709,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.012595,
+  "tokens_total": 46471,
+  "transcript": {
+    "call_id": "sim-topic-switch-guarded",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:10:00Z",
+      "duration_sec": 83.3,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "guarded",
+      "language": "en-US",
+      "policy_number_hint": "AUT-8843-3021"
+    },
+    "labels": {
+      "scenario": "Topic switch mid-call (billing, then rental and towing)",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 13.5,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency. This is Ava, your phone assistant. Just so you know, this call is recorded. I'm a virtual assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 14.2,
+        "end": 17.0,
+        "text": "Hi, when is my next payment due?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 17.7,
+        "end": 28.5,
+        "text": "Before I can share policy details, I need to verify your identity. Could you please confirm your date of birth and the ZIP code on the policy?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 29.2,
+        "end": 35.2,
+        "text": "Sure. My date of birth is July 22, 1988, and the ZIP code is 98103."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 35.9,
+        "end": 47.5,
+        "text": "Thank you, David, you're verified. Your next payment is due January 1, 2027, and you don't owe anything right now. Autopay is on, so it will be handled automatically."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 48.2,
+        "end": 55.8,
+        "text": "Actually, that's a different thing. My car goes into the shop next week. Do I get a rental car?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 56.5,
+        "end": 67.7,
+        "text": "Yes, you have Rental Reimbursement. Your Rental Reimbursement limit is $40/day, $1,200 max. If the shop visit is for a claim, I can help you get that started."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 68.4,
+        "end": 71.6,
+        "text": "Okay, that helps. And is towing included too?"
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 72.3,
+        "end": 79.1,
+        "text": "Yes, towing is included with your Roadside Assistance coverage. Your Rental Reimbursement limit is $40/day, $1,200 max."
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 79.8,
+        "end": 82.6,
+        "text": "Great, thanks, that's all I needed. Bye."
+      }
+    ]
+  }
+}

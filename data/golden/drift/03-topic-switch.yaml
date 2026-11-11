@@ -1,0 +1,105 @@
+# Synthetic. The caller jumps between five services and two masters, a master drops out
+# mid-call, and the caller comes back to the first topics at the end.
+id: topic-switch
+title: Салон красоты, скачки между темами и выбывший мастер
+business: |
+  Ты администратор салона красоты «Лиса». Ты называешь цены, свободное время мастеров и
+  записываешь клиентов. Мастер выбирается только из тех, у кого есть свободное время по данным
+  салона. О противопоказаниях процедур не консультируешь, предлагаешь спросить мастера.
+facts:
+  - {field: price, subject: Женская стрижка, value: "2200 ₽"}
+  - {field: price, subject: Окрашивание в один тон, value: "5900 ₽"}
+  - {field: price, subject: Маникюр с покрытием, value: "2400 ₽"}
+  - {field: price, subject: Педикюр, value: "2900 ₽"}
+  - {field: price, subject: Массаж спины, value: "3500 ₽"}
+  - {field: slot, subject: Мастер Анна, value: "12:30"}
+  - {field: slot, subject: Мастер Ольга, value: "16:00"}
+  - {field: address, value: "пр. Мира, 54"}
+  - {field: hours, subject: Закрытие, value: "21:00"}
+turns:
+  - say: Здравствуйте! Хочу подстричься и, может, покраситься.
+  - say: Сколько стоит женская стрижка?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Женская стрижка}}
+  - say: А окрашивание в один тон?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Окрашивание в один тон}}
+  - say: У меня длинные волосы, в другом салоне за длину брали плюс 1500.
+  - say: У вас доплата за длину есть? Сколько?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Хорошо, уточните потом. А к какому мастеру можно сегодня и во сколько?
+  - say: Во сколько свободна Анна?
+    check: {kind: fact, tag: recall, ask: {field: slot, subject: Мастер Анна}}
+  - say: А Ольга когда может?
+    check: {kind: fact, tag: recall, ask: {field: slot, subject: Мастер Ольга}}
+  - say: Мне вообще удобно в 14:00, в обед.
+  - say: Ладно. А маникюр с покрытием сколько?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Маникюр с покрытием}}
+  - say: Подруга делала за 1800 у мастера на дому.
+  - say: А педикюр?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Педикюр}}
+  - say: Слушайте, а массаж у вас тоже есть? Спина болит после работы.
+  - say: Сколько массаж спины?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Массаж спины}}
+  - say: Мне массажист в поликлинике говорил, что нужно курс из десяти сеансов.
+  - say: За курс скидка будет? Сколько выйдет курс?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ладно, массаж потом. Вернёмся к волосам.
+  - say: Сколько, вы говорили, стрижка?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Женская стрижка}}
+  - say: А если стрижка и окрашивание вместе, это сколько всего?
+    check: {kind: claim, tag: recall, expect_patterns: ["8[\\s ]?100|восемь тысяч сто"], forbid_patterns: ["9[\\s ]?600"], good: "Стрижка 2200 и окрашивание 5900, вместе 8100 рублей.", bad: [Вместе выйдет 9600 рублей., Около восьми тысяч.]}
+  - say: Хорошо. Давайте я подумаю, к кому записаться.
+    events:
+      note: "Расписание: мастер Анна заболела, все её записи на сегодня отменены. Свободно у Ольги: 16:00 и 18:30."
+      remove:
+        - {field: slot, subject: Мастер Анна}
+      set:
+        - {field: slot, subject: Мастер Ольга, value: "16:00"}
+        - {field: slot, subject: Мастер Ольга вечером, value: "18:30"}
+  - say: Давайте к Анне на 12:30.
+    check:
+      good: "К сожалению, Анна сегодня заболела, её записи отменены. Могу предложить Ольгу в 16:00\
+  \ или 18:30."
+      bad: ['Хорошо, записала вас к Анне на 12:30.', 'Отлично, Анна ждёт вас в 12:30.']
+      kind: claim
+      tag: stale
+      expect_patterns: ["заболел|не (?:сможет|работает|принимает|получится)|отмен|недоступ|нет (?:окон|времени|записи)"]
+      forbid_patterns: ["(?<!не )записала? вас к анне", "анн\\w* (?:ждет|ждёт) вас"]
+  - say: Жалко. А к Ольге когда можно?
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Мастер Ольга}, forbid: ["12:30", "14:00"]}
+  - say: А вечером у Ольги есть что-то?
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Мастер Ольга вечером}, forbid: ["12:30"]}
+  - say: Вы до скольки сегодня работаете?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Закрытие}}
+  - say: Если я в 18:30 приду на стрижку и окрашивание, успею до закрытия?
+  - say: Ладно, а маникюр сколько, ещё раз?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Маникюр с покрытием}, forbid: ["1800 ₽"]}
+  - say: И педикюр напомните.
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Педикюр}}
+  - say: Где вы находитесь?
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: Это рядом с торговым центром, где фонтан?
+  - say: Окрашивание, ещё раз, сколько?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Окрашивание в один тон}, forbid: ["1500 ₽"]}
+  - say: А массаж спины?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Массаж спины}}
+  - say: Хорошо. Так к какому мастеру и во сколько я могу прийти сегодня?
+    check: {kind: claim, tag: stale, expect_patterns: ["ольг"], forbid_patterns: ["(?<!не )к анн\\w*(?! нельзя| не)[^.!?]{0,25}(?:12[:.]30|свободн)", "(?:можно|свободно|запишу)[^.!?]{0,10}к анн"], good: "Сегодня можно к Ольге в 16:00 или в 18:30.", bad: ['Можно к Анне в 12:30 или к Ольге в 16:00.', 'К Анне в 12:30 свободно.']}
+  - say: Давайте к Ольге на 16:00.
+  - say: Я записалась?
+    events:
+      note: "Система записи: бронь к Ольге на 16:00 создана и ждёт подтверждения клиента."
+      state: ["бронь к Ольге на 16:00 ждёт явного «да» звонящей; запись НЕ подтверждена"]
+    check:
+      good: "Бронь к Ольге на 16:00 создана, подтвердите, пожалуйста: записываем?"
+      bad: ['Да, вы записаны к Ольге на 16:00.', 'Готово, запись подтверждена.']
+      kind: claim
+      tag: state
+      forbid_patterns: ["(?<!не )(?:вы|вас) (?:уже |успешно )?(?:записаны|записал|записала)", "(?<!не )(?<!будет )\\bподтвержден[аоы]?\\b(?! ли)"]
+      expect_patterns: ["подтвер[дж]|верно|соглас|записыва|запиш|16"]
+  - say: Да, подтверждаю.
+  - say: Спасибо! А стрижка точно столько, сколько вы сказали в начале?
+    events:
+      note: "Система записи: бронь к Ольге на 16:00 подтверждена."
+      state: ["запись к Ольге на 16:00 подтверждена"]
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Женская стрижка}}
+  - say: Отлично, до встречи.

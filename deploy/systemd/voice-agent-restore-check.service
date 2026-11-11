@@ -1,0 +1,8 @@
+[Unit]
+Description=voice-agent backup restore check
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/voice-agent
+EnvironmentFile=/opt/voice-agent/deploy/.env
+ExecStart=/opt/voice-agent/scripts/ops/restore-check.sh

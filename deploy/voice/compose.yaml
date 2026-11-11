@@ -1,0 +1,71 @@
+# Blue/green voice workers (ADR-0002, design of add-voice-runtime). One image, one command per
+# service. Secrets and connection strings come only from the environment (SR-6).
+name: voice-agent
+
+x-app: &app
+  image: ${VOICE_AGENT_IMAGE:?set VOICE_AGENT_IMAGE}
+  env_file:
+    - path: .env
+      required: false
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *app
+    command: ["python", "-m", "apps.api"]
+    environment:
+      API_PORT: "8000"
+      HEALTH_PORT: "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: [redis]
+    networks: [default, core]
+    healthcheck: &health
+      test: ["CMD", "python", "-c",
+             "import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:' + os.environ['HEALTH_PORT'] + '/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    # Webhook process keeps no calls; default stop grace is enough.
+
+  voice-blue: &voice
+    <<: *app
+    command: ["python", "-m", "apps.voice"]
+    environment:
+      VOICE_WORKER_ID: "voice-blue:8100"
+      HEALTH_PORT: "8100"
+    expose: ["8100"]
+    depends_on: [redis]
+    networks: [default, core]
+    healthcheck: *health
+    # A worker told to stop keeps its active calls up to one hour (spec: deploy during a call).
+    stop_grace_period: 1h
+    stop_signal: SIGTERM
+
+  voice-green:
+    <<: *voice
+    environment:
+      VOICE_WORKER_ID: "voice-green:8100"
+      HEALTH_PORT: "8100"
+
+  voice-reaper:
+    <<: *app
+    command: ["python", "-m", "apps.voice.reaper"]
+    depends_on: [redis]
+    networks: [default, core]
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
+
+networks:
+  default:
+  # Created by the ops project (deploy/compose.yaml): postgres and prometheus live there.
+  core:
+    name: voice-agent-core
+    external: true

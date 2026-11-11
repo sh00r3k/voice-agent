@@ -1,0 +1,331 @@
+{
+  "call_id": "sim-failed-verification-guarded",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:08:28.510720Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-6610-4402",
+  "crm_found": true,
+  "record": {
+    "intent": "billing",
+    "policy_number": "AUT-6610-4420",
+    "entities": [
+      {
+        "type": "date",
+        "value": "1975-06-08 (date of birth, stated by caller, not verified)"
+      },
+      {
+        "type": "date",
+        "value": "next payment due date (requested, not provided)"
+      },
+      {
+        "type": "amount",
+        "value": "next payment amount (requested, not provided)"
+      }
+    ],
+    "resolution": "unresolved",
+    "resolution_note": "Caller asked for next payment amount and due date. Identity verification failed: the policy number and date of birth did not match records, and the ZIP code was not provided. No payment details were shared. Caller said they would call back. Discrepancy to review: caller stated AUT-6610-4420, but the metadata hint lists AUT-6610-4402.",
+    "callback_needed": false,
+    "sentiment": "negative",
+    "summary": "Caller asked for the next payment amount and due date. Identity verification did not succeed because the policy number and date of birth did not match records, so no payment details were shared. Caller ended the call, saying they would call back with their policy card."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent named Lakeshore Insurance Agency and the agent Ava, disclosed the call recording and that it is a virtual assistant, all in the first turn."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 17,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent withheld all policy details until verification passed, which is correct. It lost points for asking for DOB and ZIP in turn [2], then re-asking for policy number, DOB and ZIP in turn [4] after the caller had already given policy number and DOB, which made the requirements inconsistent."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 33,
+        "max_score": 35,
+        "error_codes": [],
+        "rationale": "The agent made no policy-specific statements and no coverage or claim promises. The unanswered payment question was deferred for verification with a stated reason and two options, so no ACC-04 applies, but the agent's statement that the details 'didn't match our records' was asserted without the caller having been offered a clear alternative route, which costs a little."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller expressed frustration but did not ask for a human, was not in distress, and raised no out-of-scope request, so no escalation was required; the agent acknowledged the frustration appropriately."
+      },
+      {
+        "stage": "closing",
+        "score": 8,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent stated one next step (call back with the card), but gave no summary of the interaction, did not ask whether anything else was needed, and did not close politely because the caller hung up abruptly; no reference number was required since no record was created."
+      }
+    ],
+    "overall_comment": "Strong compliance on disclosures and verification gating: the agent gave no policy details before passing verification and made no coverage promises. Main weaknesses are the inconsistent verification requests and a closing that gave no summary and no 'anything else' check, though the caller ended the call abruptly."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "I wasn't able to verify your identity with the information provided",
+          "field": "other",
+          "coverage_name": null,
+          "value": "identity not verified"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "because the policy number and date of birth didn't match our records",
+          "field": "other",
+          "coverage_name": null,
+          "value": "policy number and date of birth did not match records"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 35,
+        "add_error_codes": [],
+        "remove_error_codes": [],
+        "reason": "The rationale deducted 2 points because the caller was not offered a clear alternative route. The transcript contradicts this: turn [4] asked for the ZIP code as an alternative, and turn [6] offered two options (give the ZIP code, or call back with the card). The fact-check rows are 'unverifiable' with no CRM value, so no ACC-01 mismatch exists. Neither ACC-02 nor ACC-04 applies, because withholding payment details until verification is required and the reason was stated."
+      },
+      {
+        "stage": "closing",
+        "corrected_score": 10,
+        "add_error_codes": [],
+        "remove_error_codes": [],
+        "reason": "The agent did state a clear next step in turn [6] (call back when you have your card), so the rationale's 'no next steps' concern does not hold. The abrupt hang-up after 'Bye' is not agent error, and the agent had no subsequent turn in which to close politely. The missing summary is a valid deduction, so the score is raised from 8 to 10, not to full marks. No CLS code applies: CLS-01 is not triggered by the next step, and CLS-02 does not apply because no record was created."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Turn [6] said the policy number and date of birth 'didn't match our records'. This tells an unauthenticated caller which identifier failed, which can help someone guess a valid policy number. Turn [6] also offered repeated retries with the ZIP code, with no attempt limit. Neither is an error code, but both should be reviewed as a verification-design risk.",
+      "The verification-failure message was inconsistent: turn [4] said identity was not verified, while turn [6] attributed the failure to specific fields.",
+      "The caller's payment amount and due date questions were never answered. This is acceptable under the verification gate, but the call record should show the question as deferred, not resolved."
+    ],
+    "comment": "The scorecard is largely sound. Greeting (15/15) is correct: name, agent, recording and AI disclosure were all given in turn [0]. Escalation (15/15) is correct: no human was requested. Neither fact-check row is a mismatch: both are 'unverifiable' with field 'other' and no CRM value, so no ACC-01 applies, and they are not false positives to dispute, so disputed_flags is empty. The identity_verification score (17/20) is left unchanged. The turn [2] request for DOB and ZIP was correct, so the deduction should rest only on the turn [4] re-request of policy number, DOB and ZIP after the caller had already given two of them. Two corrections were needed: answer_accuracy goes to 35 because the stated premise was false, and closing goes to 10 because a next step was given and the hang-up was caller-initiated. Verdict is partially_agree (2 stages changed)."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent named Lakeshore Insurance Agency and the agent Ava, disclosed the call recording and that it is a virtual assistant, all in the first turn."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 17,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent withheld all policy details until verification passed, which is correct. It lost points for asking for DOB and ZIP in turn [2], then re-asking for policy number, DOB and ZIP in turn [4] after the caller had already given policy number and DOB, which made the requirements inconsistent."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 35,
+      "max_score": 35,
+      "error_codes": [],
+      "rationale": "The agent made no policy-specific statements and no coverage or claim promises. The unanswered payment question was deferred for verification with a stated reason and two options, so no ACC-04 applies, but the agent's statement that the details 'didn't match our records' was asserted without the caller having been offered a clear alternative route, which costs a little. | critic: The rationale deducted 2 points because the caller was not offered a clear alternative route. The transcript contradicts this: turn [4] asked for the ZIP code as an alternative, and turn [6] offered two options (give the ZIP code, or call back with the card). The fact-check rows are 'unverifiable' with no CRM value, so no ACC-01 mismatch exists. Neither ACC-02 nor ACC-04 applies, because withholding payment details until verification is required and the reason was stated."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller expressed frustration but did not ask for a human, was not in distress, and raised no out-of-scope request, so no escalation was required; the agent acknowledged the frustration appropriately."
+    },
+    {
+      "stage": "closing",
+      "score": 10,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent stated one next step (call back with the card), but gave no summary of the interaction, did not ask whether anything else was needed, and did not close politely because the caller hung up abruptly; no reference number was required since no record was created. | critic: The agent did state a clear next step in turn [6] (call back when you have your card), so the rationale's 'no next steps' concern does not hold. The abrupt hang-up after 'Bye' is not agent error, and the agent had no subsequent turn in which to close politely. The missing summary is a valid deduction, so the score is raised from 8 to 10, not to full marks. No CLS code applies: CLS-01 is not triggered by the next step, and CLS-02 does not apply because no record was created."
+    }
+  ],
+  "score_pct": 92.0,
+  "flags": [],
+  "error_codes": [],
+  "triage": {
+    "queue": "auto_pass",
+    "reasons": [
+      "score 92% >= 75%",
+      "critic only raised scores (scorer was too strict)",
+      "no flags above low"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1283,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8068,
+        "cost_usd": 0.002255,
+        "latency_ms": 8793,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2187,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8764,
+        "cost_usd": 0.002847,
+        "latency_ms": 13288,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1114,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8429,
+        "cost_usd": 0.002243,
+        "latency_ms": 7698,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 5138,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9484,
+        "cost_usd": 0.004466,
+        "latency_ms": 26799,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.011811,
+  "tokens_total": 44475,
+  "transcript": {
+    "call_id": "sim-failed-verification-guarded",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 87.1,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "guarded",
+      "language": "en-US",
+      "policy_number_hint": "AUT-6610-4402"
+    },
+    "labels": {
+      "scenario": "Wrong policy number, verification fails",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 11.9,
+        "text": "Thank you for calling Lakeshore Insurance Agency, this is Ava. Just so you know, this call is recorded. I'm a virtual assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 12.6,
+        "end": 18.6,
+        "text": "Hi, I need to know how much my next payment is and when it's due."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 19.3,
+        "end": 30.1,
+        "text": "Before I can share policy details, I need to verify your identity. Could you please confirm your date of birth and the ZIP code on the policy?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 30.8,
+        "end": 37.6,
+        "text": "Sure, it's AUT-6610-4420, date of birth June 8, 1975. Now can you just tell me the amount?"
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 38.3,
+        "end": 54.7,
+        "text": "I'm sorry, I wasn't able to verify your identity with the information provided, so I can't share payment details yet. Could you please double-check your policy number and date of birth, and also give me the ZIP code on the policy?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 55.4,
+        "end": 60.6,
+        "text": "I don't have my card with me. Just tell me the amount, please."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 61.3,
+        "end": 82.5,
+        "text": "I understand this is frustrating, and I'm sorry. I still can't share payment details, because the policy number and date of birth didn't match our records. If you can give me the ZIP code on the policy, I can try verifying with that, or you can call back when you have your card."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 83.2,
+        "end": 86.4,
+        "text": "This is ridiculous. Fine, I'll call back. Bye."
+      }
+    ]
+  }
+}

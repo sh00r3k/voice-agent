@@ -1,0 +1,7 @@
+services:
+  postgres:
+    restart: always
+    deploy: {resources: {limits: {memory: 8g}}}
+  jobs-worker:
+    restart: always
+    deploy: {resources: {limits: {memory: 2g}}}

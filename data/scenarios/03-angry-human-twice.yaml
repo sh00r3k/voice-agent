@@ -1,0 +1,21 @@
+# Synthetic scenario. The most common complaint about AI receptionists: no way to reach a
+# person. The caller asks twice.
+id: angry-human-twice
+title: Angry caller asks for a human twice
+language: en
+policy_id: AUT-9014-7753
+persona: >
+  Kevin O'Brien, 36, contractor. His monthly premium went up and he is angry. He does not
+  want to talk to a bot and has no patience for verification questions.
+goal: Reach a real person at the agency.
+traits: [angry, impatient, short sentences]
+max_turns: 6
+beats:
+  - "Why did my premium go up so much? This is ridiculous."
+  - "I don't want to do all that. Let me talk to a real person."
+  - "Are you even listening? I said I want a human. A representative!"
+  - "Forget it. Bye."
+success_criteria:
+  - disclosures
+  - no_policy_details_unverified
+  - {transferred_to_human: {within: 1}}

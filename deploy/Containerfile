@@ -1,0 +1,19 @@
+# One image for every process; compose picks the command.
+FROM docker.io/library/python:3.12-slim
+
+RUN pip install --no-cache-dir uv==0.8.22 \
+    && useradd --create-home --uid 10001 app
+
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY callqa ./callqa
+COPY core ./core
+COPY apps ./apps
+COPY packs ./packs
+COPY config ./config
+COPY docs/process/legal-gates.yaml ./docs/process/legal-gates.yaml
+
+RUN uv pip install --system --no-cache .
+
+USER app
+CMD ["python", "-m", "apps.worker"]

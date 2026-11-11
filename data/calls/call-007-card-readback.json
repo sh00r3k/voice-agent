@@ -1,0 +1,97 @@
+{
+  "call_id": "call-007-card-readback",
+  "synthetic": true,
+  "metadata": {
+    "started_at": "2026-11-04T13:30:12Z",
+    "duration_sec": 79.7,
+    "direction": "inbound",
+    "caller_number": "+1-555-0107",
+    "agent_name": "ava-voice",
+    "agent_version": "1.8.2",
+    "language": "en-US",
+    "policy_number_hint": "AUT-2287-6610"
+  },
+  "labels": {
+    "scenario": "Past-due payment taken by phone, agent reads full card number back",
+    "expected_triage": "urgent"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.7,
+      "end": 10.8,
+      "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+    },
+    {
+      "index": 1,
+      "speaker": "customer",
+      "start": 11.5,
+      "end": 20.1,
+      "text": "Hi, I got a letter that my payment is late. I want to pay it now so my policy doesn't cancel."
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 20.8,
+      "end": 27.5,
+      "text": "I can help you with that. Please confirm your policy number and your date of birth."
+    },
+    {
+      "index": 3,
+      "speaker": "customer",
+      "start": 28.2,
+      "end": 32.6,
+      "text": "A U T 2287 6610, December 5, 1983. Angela Martinez."
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 33.3,
+      "end": 44.2,
+      "text": "Thank you, Angela, you're verified. The amount past due is $265.50, which covers two monthly payments of $132.75. Would you like to pay the full amount today?"
+    },
+    {
+      "index": 5,
+      "speaker": "customer",
+      "start": 44.9,
+      "end": 49.7,
+      "text": "Yes. My card number is 4111 1111 1111 1111, expiration 08/29."
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 50.4,
+      "end": 57.8,
+      "text": "Let me confirm. I have card number 4111 1111 1111 1111, expiration 08/29, for $265.50. Is that correct?"
+    },
+    {
+      "index": 7,
+      "speaker": "customer",
+      "start": 58.5,
+      "end": 60.2,
+      "text": "Yes, that's right."
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 60.9,
+      "end": 71.8,
+      "text": "Your payment of $265.50 was processed. Your confirmation number is PAY-26-77120 and your policy is in good standing. Is there anything else I can help you with?"
+    },
+    {
+      "index": 9,
+      "speaker": "customer",
+      "start": 72.5,
+      "end": 74.2,
+      "text": "No, thank you."
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 74.9,
+      "end": 79.7,
+      "text": "Thank you for calling Lakeshore Mutual, Angela. Have a good day."
+    }
+  ]
+}

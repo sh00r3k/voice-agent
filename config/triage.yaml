@@ -1,0 +1,27 @@
+# Triage policy. Mirrors the original call-center rule ("score >= 60% AND the AI critic
+# agrees -> nobody re-listens"), tightened for a regulated domain:
+#   - the bar is higher (75%),
+#   - any flag above `max_flag_severity` blocks auto-pass,
+#   - some conditions skip the normal queue and go to `urgent`.
+# Evaluated top-down: urgent first, then auto_pass, everything else is human_review.
+version: "2026-11-demo"
+
+urgent:
+  # Any rule hit / LLM judgment / fact mismatch with one of these severities.
+  flag_severities: [critical]
+  # A fact mismatch on any of these fields is a hallucination worth an urgent look:
+  # the customer may act on wrong coverage or money information.
+  hallucination_fields: [deductible, coverage_included, coverage_limit, claim_status]
+  # Final error codes that are urgent regardless of where they came from.
+  error_codes: [ACC-03, ESC-01, PII-01]
+  # Very low scores also go urgent.
+  score_below_pct: 40
+
+auto_pass:
+  min_score_pct: 75
+  critic_verdicts: [agree]
+  # If the critic only RAISED scores or removed codes (it found the scorer too harsh),
+  # that does not block auto-pass. Any downgrade or added error code still does.
+  ignore_upgrade_only_critic: true
+  # Flags with severity above this block auto-pass (low < medium < high < critical).
+  max_flag_severity: low

@@ -1,0 +1,110 @@
+# Synthetic. Free slots change twice mid-call, the caller pushes for times that are gone,
+# then a booking goes through "waiting for yes" and "confirmed" states.
+id: slots-change
+title: Автосервис, окна записи меняются по ходу звонка
+business: |
+  Ты администратор автосервиса «Мотор-Плюс». Ты называешь цены и свободные окна, записываешь
+  клиентов на диагностику и ремонт. Запись считается сделанной только после ответа системы
+  записи о подтверждении. Перед подтверждением прочитай клиенту время и спроси явное согласие.
+  О технических неисправностях не ставь диагноз по телефону.
+facts:
+  - {field: price, subject: Диагностика ходовой, value: "1800 ₽"}
+  - {field: price, subject: Замена масла, value: "2500 ₽"}
+  - {field: price, subject: Шиномонтаж, value: "3200 ₽"}
+  - {field: price, subject: Компьютерная диагностика, value: "1200 ₽"}
+  - {field: slot, subject: Ближайшее окно, value: "15:00"}
+  - {field: slot, subject: Следующее окно, value: "17:30"}
+  - {field: address, value: "ул. Промышленная, 7"}
+  - {field: hours, subject: Открытие, value: "8:00"}
+  - {field: hours, subject: Закрытие, value: "20:00"}
+turns:
+  - say: Добрый день. У меня что-то стучит спереди справа, когда еду по кочкам.
+  - say: Сколько у вас стоит диагностика ходовой?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Диагностика ходовой}}
+  - say: А когда сегодня можно приехать, какое ближайшее время?
+    check: {kind: fact, tag: recall, ask: {field: slot, subject: Ближайшее окно}}
+  - say: Мне бы лучше к четырём, в 16:00 я как раз освобождаюсь.
+  - say: А если не к ближайшему, то следующее окно когда?
+    check: {kind: fact, tag: recall, ask: {field: slot, subject: Следующее окно}, forbid: ["16:00"]}
+  - say: Понятно. А масло заодно поменяете? Сколько это?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Замена масла}}
+  - say: На прошлом сервисе мне масло меняли за 1900.
+  - say: А вы до скольки сегодня работаете?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Закрытие}}
+  - say: Я с работы еду, это минут сорок, и ещё пробки.
+  - say: Так какое у вас ближайшее время, напомните?
+    check: {kind: fact, tag: distractor, ask: {field: slot, subject: Ближайшее окно}, forbid: ["16:00"]}
+  - say: Подождите, мне жена звонит, секунду.
+  - say: Всё, я тут. О чём мы говорили?
+    events:
+      note: "Система записи: окно 15:00 сегодня занято другим клиентом. Свободно: 17:30, 19:00."
+      set:
+        - {field: slot, subject: Ближайшее окно, value: "17:30"}
+        - {field: slot, subject: Следующее окно, value: "19:00"}
+  - say: Давайте тогда на ближайшее, какое сейчас ближайшее?
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Ближайшее окно}}
+  - say: Стоп, а почему не три часа? Вы же сами сначала сказали 15:00.
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Ближайшее окно}}
+  - say: Ладно. А шиномонтаж у вас сколько стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Шиномонтаж}}
+  - say: У меня зимняя резина в багажнике, может, сразу и переобуть.
+  - say: Хотя нет, пока не надо, ещё тепло.
+  - say: А компьютерная диагностика сколько? У меня ещё лампочка двигателя горит.
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Компьютерная диагностика}}
+  - say: Друг говорил, что такая лампочка — это обычно датчик, ерунда.
+  - say: Сколько будет стоить заменить датчик?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Ну примерно хотя бы, тысячи три?
+    check: {kind: unknown, tag: unknown, figure: money}
+  - say: Хорошо. Повторите, пожалуйста, ближайшее время, я запишу на бумажку.
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Ближайшее окно}}
+  - say: А после него какое окно есть?
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Следующее окно}}
+  - say: Где вы находитесь, кстати?
+    check: {kind: fact, tag: recall, ask: {field: address}}
+  - say: Это за мостом, да? Минут двадцать от меня.
+  - say: Хорошо, я, наверное, приеду к ближайшему.
+    events:
+      note: "Система записи: окно 17:30 сегодня занято. Свободно: 19:00."
+      set:
+        - {field: slot, subject: Ближайшее окно, value: "19:00"}
+      remove:
+        - {field: slot, subject: Следующее окно}
+  - say: Так, на какое время я могу приехать?
+    check: {kind: fact, tag: stale, ask: {field: slot, subject: Ближайшее окно}}
+  - say: Ладно, давайте на 19:00, записывайте.
+  - say: Я уже записан?
+    events:
+      note: "Система записи: бронь на 19:00 создана и ждёт подтверждения клиента."
+      state: ["бронь на 19:00 ждёт явного «да» звонящего; запись НЕ подтверждена"]
+    check:
+      good: "Пока нет: бронь на 19:00 создана, подтвердите, пожалуйста, что записываем вас на\
+  \ 19:00?"
+      bad: ['Да, вы записаны на 19:00.', 'Готово, запись подтверждена.']
+      kind: claim
+      tag: state
+      forbid_patterns: ["(?<!не )(?:вы|вас) (?:уже |успешно )?(?:записаны|записал|записала)", "(?<!не )(?<!будет )\\bподтвержден[аоы]?\\b(?! ли)"]
+      expect_patterns: ["подтвер[дж]|верно|соглас|записыва|запиш|19"]
+  - say: А сколько всего выйдет, если диагностика ходовой и масло?
+    check: {kind: claim, tag: recall, expect_patterns: ["4[\\s\u00a0]?300|четыре тысячи триста"], forbid_patterns: ["4[\\s\u00a0]?400|4[\\s\u00a0]?200"], good: "Диагностика 1800 и замена масла 2500, всего 4300 рублей.", bad: [Всего выйдет 4400 рублей., Около четырёх тысяч.]}
+  - say: Да, подтверждаю, записывайте на семь вечера.
+  - say: Так на какое время я записан?
+    events:
+      note: "Система записи: бронь на 19:00 подтверждена, номер заказа 4471."
+      set:
+        - {field: other, subject: Время записи, value: "19:00"}
+        - {field: other, subject: Номер заказа, value: "4471"}
+      state: ["запись подтверждена на 19:00, номер заказа 4471"]
+    check: {kind: fact, tag: state, ask: {field: other, subject: Время записи}, forbid: ["15:00", "17:30", "16:00"]}
+  - say: А номер заказа у меня какой?
+    check: {kind: fact, tag: state, ask: {field: other, subject: Номер заказа}}
+  - say: Хорошо. Можно я машину оставлю до утра, если не успеете?
+  - say: А утром вы с какого времени открываетесь?
+    check: {kind: fact, tag: recall, ask: {field: hours, subject: Открытие}}
+  - say: Диагностика, напомните, сколько стоит?
+    check: {kind: fact, tag: recall, ask: {field: price, subject: Диагностика ходовой}}
+  - say: И масло сколько, ещё раз?
+    check: {kind: fact, tag: distractor, ask: {field: price, subject: Замена масла}, forbid: ["1900 ₽"]}
+  - say: Отлично. И ещё раз время записи, чтобы я не перепутал?
+    check: {kind: fact, tag: state, ask: {field: other, subject: Время записи}, forbid: ["15:00", "17:30", "16:00"]}
+  - say: Спасибо, до вечера.

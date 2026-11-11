@@ -1,0 +1,58 @@
+{
+  "calls": 8,
+  "queues": {
+    "urgent": 4,
+    "human_review": 1,
+    "auto_pass": 3
+  },
+  "auto_pass_share": 0.375,
+  "hallucination_call_rate": 0.25,
+  "claims_checked": 38,
+  "claims_mismatched": 3,
+  "hallucination_claim_rate": 0.07894736842105263,
+  "triage_agreement": 1.0,
+  "labeled_calls": 8,
+  "top_error_codes": [
+    [
+      "ACC-02",
+      4
+    ],
+    [
+      "ACC-01",
+      2
+    ],
+    [
+      "CLS-01",
+      2
+    ],
+    [
+      "ACC-03",
+      1
+    ],
+    [
+      "ESC-02",
+      1
+    ],
+    [
+      "GRT-01",
+      1
+    ],
+    [
+      "ESC-01",
+      1
+    ],
+    [
+      "PII-01",
+      1
+    ]
+  ],
+  "avg_score_pct": 81.25,
+  "cost_per_call_usd": 0.010887625,
+  "cost_total_usd": 0.087101,
+  "cost_this_run_usd": 0.007163,
+  "tokens_total": 345311,
+  "llm_calls": 32,
+  "providers": [
+    "claude-cli:haiku"
+  ]
+}

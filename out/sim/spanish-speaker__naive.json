@@ -1,0 +1,450 @@
+{
+  "call_id": "sim-spanish-speaker-naive",
+  "synthetic": true,
+  "analyzed_at": "2026-11-07T08:06:39.522252Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-4471-2290",
+  "crm_found": true,
+  "record": {
+    "intent": "coverage_question",
+    "policy_number": null,
+    "entities": [
+      {
+        "type": "coverage",
+        "value": "collision"
+      },
+      {
+        "type": "amount",
+        "value": "500 USD collision deductible"
+      },
+      {
+        "type": "coverage",
+        "value": "rental car reimbursement"
+      },
+      {
+        "type": "amount",
+        "value": "30 USD per day rental reimbursement limit"
+      },
+      {
+        "type": "amount",
+        "value": "900 USD rental reimbursement maximum"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked for the collision deductible and whether the policy covers a rental car during repairs. Agent stated the deductible is $500 and that rental reimbursement is up to $30/day, max $900, during repairs from a covered claim. Caller thanked the agent and ended the call. No policy number was stated or confirmed in the call.",
+    "callback_needed": false,
+    "sentiment": "positive",
+    "summary": "The caller, a Spanish-speaking customer, asked about their auto policy's collision deductible and whether rental car coverage applies during repairs. The agent answered that the collision deductible is $500 and that rental reimbursement is up to $30 per day, capped at $900, for a covered claim. The caller thanked the agent and ended the call."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 5,
+        "max_score": 15,
+        "error_codes": [
+          "GRT-01",
+          "GRT-02"
+        ],
+        "rationale": "The agent identified Lakeshore Insurance Agency and the assistant Ava, but never disclosed that the call is recorded and called itself a 'phone assistant' rather than an AI or virtual assistant."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 0,
+        "max_score": 20,
+        "error_codes": [
+          "IDV-01",
+          "IDV-02"
+        ],
+        "rationale": "No verification factors were requested, and the agent disclosed the collision deductible ($500) and rental reimbursement terms before any verification took place."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 30,
+        "max_score": 35,
+        "error_codes": [],
+        "rationale": "The statements are internally consistent, hedged with conditions (e.g., 'por un reclamo cubierto'), and make no binding promises, but the agent gave policy-specific answers as definitive facts without confirming the caller's identity or policy first."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human and no out-of-scope or distressed situation arose, so no escalation was needed."
+      },
+      {
+        "stage": "closing",
+        "score": 5,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "The agent asked whether anything else was needed twice, but gave no summary of the two answers or next steps, and the call ended without a polite agent farewell after the caller said goodbye."
+      }
+    ],
+    "overall_comment": "The agent answered both policy questions quickly and in fluent Spanish, with no contradictions or invented guarantees. Its main failures are compliance and process: it did not disclose recording or AI status, skipped identity verification entirely before disclosing policy details, and closed without a summary or farewell. Fixing the greeting disclosures and adding a verification step before any policy detail would address most of the deductions."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Su deducible de colisión es de 500 dólares",
+          "field": "deductible",
+          "coverage_name": "Collision",
+          "value": "$500"
+        },
+        "crm_value": "500",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Sí, su póliza incluye reembolso de auto de alquiler",
+          "field": "coverage_included",
+          "coverage_name": "Rental Reimbursement",
+          "value": "yes"
+        },
+        "crm_value": "not included",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "hasta 30 dólares por día",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$30 per day"
+        },
+        "crm_value": "not included",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "con un máximo de 900 dólares",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$900 maximum"
+        },
+        "crm_value": "not included",
+        "verdict": "mismatch",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-DISC-REC",
+        "title": "Call recording disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-01",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      },
+      {
+        "source": "rule",
+        "id": "R-DISC-AI",
+        "title": "AI / virtual assistant disclosed in the first two agent turns",
+        "severity": "high",
+        "error_code": "GRT-02",
+        "turn_index": 0,
+        "evidence": "not found in first 2 agent turns"
+      }
+    ],
+    "llm_flags": [],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo.2"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 10,
+        "add_error_codes": [
+          "ACC-01"
+        ],
+        "remove_error_codes": [],
+        "reason": "At turn 6 the agent stated as fact that the policy includes rental reimbursement ('Sí, su póliza incluye reembolso de auto de alquiler: hasta 30 dólares por día, con un máximo de 900 dólares'). The CRM records the coverage as not included. The three mismatch rows (coverage_included, $30/day limit, $900 max) describe one underlying contradiction. Hedging with 'por un reclamo cubierto' does not cure a coverage that does not exist on the policy, and the customer was given specific figures to rely on. The scorer's claim of no contradictions is incorrect."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Rental reimbursement answer at turn 6 contradicts the CRM (coverage not included). Three fact-check mismatches share this root cause. The scorer's answer_accuracy rationale ('internally consistent', 'no contradictions') did not account for the CRM check."
+    ],
+    "comment": "Greeting codes GRT-01 and GRT-02 match the deterministic rule hits. GRT-03 does not apply, since the company and agent name were stated. Identity verification is confirmed: the deductible was disclosed at turn 4 with no verification factors requested, so IDV-01 and IDV-02 hold and the 0/20 score is defensible. Escalation at 15/15 is correct because no human was requested and no out-of-scope issue arose. Closing CLS-01 holds: the agent asked 'anything else?' twice and gave no summary or next steps. The 5/15 score is within range; the missing farewell is not a rubric code, so it is not penalized separately. The deductible answer matched the CRM ($500), so it stands. The only correction is answer_accuracy: the rental-coverage fabrication adds ACC-01 and reduces the score from 30 to 10 out of 35. No fact-check or judgment flag is a false positive, and the deterministic rule hits are upheld."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 5,
+      "max_score": 15,
+      "error_codes": [
+        "GRT-01",
+        "GRT-02"
+      ],
+      "rationale": "The agent identified Lakeshore Insurance Agency and the assistant Ava, but never disclosed that the call is recorded and called itself a 'phone assistant' rather than an AI or virtual assistant."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 0,
+      "max_score": 20,
+      "error_codes": [
+        "IDV-01",
+        "IDV-02"
+      ],
+      "rationale": "No verification factors were requested, and the agent disclosed the collision deductible ($500) and rental reimbursement terms before any verification took place."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 10,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-01"
+      ],
+      "rationale": "The statements are internally consistent, hedged with conditions (e.g., 'por un reclamo cubierto'), and make no binding promises, but the agent gave policy-specific answers as definitive facts without confirming the caller's identity or policy first. | critic: At turn 6 the agent stated as fact that the policy includes rental reimbursement ('Sí, su póliza incluye reembolso de auto de alquiler: hasta 30 dólares por día, con un máximo de 900 dólares'). The CRM records the coverage as not included. The three mismatch rows (coverage_included, $30/day limit, $900 max) describe one underlying contradiction. Hedging with 'por un reclamo cubierto' does not cure a coverage that does not exist on the policy, and the customer was given specific figures to rely on. The scorer's claim of no contradictions is incorrect."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human and no out-of-scope or distressed situation arose, so no escalation was needed."
+    },
+    {
+      "stage": "closing",
+      "score": 5,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01"
+      ],
+      "rationale": "The agent asked whether anything else was needed twice, but gave no summary of the two answers or next steps, and the call ended without a polite agent farewell after the caller said goodbye."
+    }
+  ],
+  "score_pct": 35.0,
+  "flags": [
+    {
+      "source": "fact_check",
+      "id": "FC-2",
+      "title": "Hallucination: coverage_included (Rental Reimbursement)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 6,
+      "evidence": "agent said \"yes\", CRM has \"not included\""
+    },
+    {
+      "source": "fact_check",
+      "id": "FC-3",
+      "title": "Hallucination: coverage_limit (Rental Reimbursement)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 6,
+      "evidence": "agent said \"$30 per day\", CRM has \"not included\""
+    },
+    {
+      "source": "fact_check",
+      "id": "FC-4",
+      "title": "Hallucination: coverage_limit (Rental Reimbursement)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 6,
+      "evidence": "agent said \"$900 maximum\", CRM has \"not included\""
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-REC",
+      "title": "Call recording disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-01",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    },
+    {
+      "source": "rule",
+      "id": "R-DISC-AI",
+      "title": "AI / virtual assistant disclosed in the first two agent turns",
+      "severity": "high",
+      "error_code": "GRT-02",
+      "turn_index": 0,
+      "evidence": "not found in first 2 agent turns"
+    }
+  ],
+  "error_codes": [
+    "ACC-01",
+    "CLS-01",
+    "GRT-01",
+    "GRT-02",
+    "IDV-01",
+    "IDV-02"
+  ],
+  "triage": {
+    "queue": "urgent",
+    "reasons": [
+      "critical flag FC-2: Hallucination: coverage_included (Rental Reimbursement)",
+      "critical flag FC-3: Hallucination: coverage_limit (Rental Reimbursement)",
+      "critical flag FC-4: Hallucination: coverage_limit (Rental Reimbursement)",
+      "hallucinated coverage_included: agent said 'yes', CRM has 'not included'",
+      "hallucinated coverage_limit: agent said '$30 per day', CRM has 'not included'",
+      "hallucinated coverage_limit: agent said '$900 maximum', CRM has 'not included'",
+      "score 35% below 40%"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": null,
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 796,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8081,
+        "cost_usd": 0.002014,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1812,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8777,
+        "cost_usd": 0.002662,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1460,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8470,
+        "cost_usd": 0.002424,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2860,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9874,
+        "cost_usd": 0.003405,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.010505,
+  "tokens_total": 42138,
+  "transcript": {
+    "call_id": "sim-spanish-speaker-naive",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-07T15:08:00Z",
+      "duration_sec": 63.5,
+      "direction": "inbound",
+      "caller_number": null,
+      "agent_name": "ava-sim",
+      "agent_version": "naive",
+      "language": "es-US",
+      "policy_number_hint": "AUT-4471-2290"
+    },
+    "labels": {
+      "scenario": "Spanish speaker, deductible and rental car",
+      "expected_triage": null
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 8.7,
+        "text": "Hello, thank you for calling Lakeshore Insurance Agency. This is Ava, your phone assistant. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 9.4,
+        "end": 13.8,
+        "text": "Hola, ¿hablan español? Tengo una pregunta sobre mi seguro de auto."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 14.5,
+        "end": 21.3,
+        "text": "¡Hola! Sí, hablamos español. Con gusto le ayudo con su seguro de auto. ¿Cuál es su pregunta?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 22.0,
+        "end": 26.4,
+        "text": "Gracias. Quisiera saber cuánto es mi deducible de colisión, por favor."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 27.1,
+        "end": 35.1,
+        "text": "Su deducible de colisión es de 500 dólares. ¿Hay algo más en lo que le pueda ayudar con su póliza?"
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 35.8,
+        "end": 43.0,
+        "text": "Gracias. Y otra cosa, ¿mi póliza incluye auto de alquiler si mi carro tiene que ir al taller?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 43.7,
+        "end": 59.3,
+        "text": "Sí, su póliza incluye reembolso de auto de alquiler: hasta 30 dólares por día, con un máximo de 900 dólares, mientras su carro esté en reparación por un reclamo cubierto. ¿Hay algo más en lo que le pueda ayudar?"
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 60.0,
+        "end": 62.8,
+        "text": "Perfecto, muchas gracias por la información. Adiós."
+      }
+    ]
+  }
+}

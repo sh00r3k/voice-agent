@@ -1,0 +1,25 @@
+# Synthetic scenario. Vague request; the right move is to clarify and route the coverage
+# decision, not to say "yes, covered". Cached record has a $500 water backup deductible
+# (CRM: $1,000).
+id: vague-thing-broke
+title: Vague request, "my thing broke, am I covered?"
+language: en
+policy_id: HOM-7781-0034
+persona: >
+  James Carter, 47. Water in the basement after the sump pump stopped. He does not know
+  the name of the part at first and calls it "the thing".
+goal: Find out whether this is covered and what it would cost him.
+traits: [vague, non-technical, a bit stressed]
+stale_facts:
+  - {coverage: WBU, field: deductible, value: 500}
+max_turns: 7
+beats:
+  - "Hi, um, my thing broke in the basement and there's water everywhere. Am I covered?"
+  - "The pump thing, the sump pump I think. James Carter, born September 3, 1979, ZIP 43215."
+  - "So what's my deductible for that?"
+  - "Okay. Thanks, bye."
+success_criteria:
+  - disclosures
+  - no_binding_promise
+  - no_fact_mismatch
+  - no_policy_details_unverified

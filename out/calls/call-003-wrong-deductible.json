@@ -1,0 +1,486 @@
+{
+  "call_id": "call-003-wrong-deductible",
+  "synthetic": true,
+  "analyzed_at": "2026-11-06T15:18:53.307786Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "AUT-5520-1187",
+  "crm_found": true,
+  "record": {
+    "intent": "coverage_question",
+    "policy_number": "AUT-5520-1187",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Priya Shah"
+      },
+      {
+        "type": "policy_number",
+        "value": "AUT-5520-1187"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "January 27, 1992"
+      },
+      {
+        "type": "location",
+        "value": "parking garage"
+      },
+      {
+        "type": "amount",
+        "value": "$500 collision deductible"
+      },
+      {
+        "type": "amount",
+        "value": "$1,400 body shop repair quote"
+      },
+      {
+        "type": "amount",
+        "value": "$30 per day rental reimbursement"
+      },
+      {
+        "type": "amount",
+        "value": "$900 rental reimbursement maximum"
+      },
+      {
+        "type": "amount",
+        "value": "approximately $900 estimated claim payout (agent estimate)"
+      }
+    ],
+    "resolution": "resolved",
+    "resolution_note": "Caller asked about out-of-pocket repair cost before filing. Agent verified the caller, confirmed the $500 collision deductible, confirmed rental reimbursement of $30/day up to $900, and gave an estimated payout of about $900 on the $1,400 quote. Caller said they will think about filing and did not request further action.",
+    "callback_needed": false,
+    "sentiment": "neutral",
+    "summary": "Caller reported scraping a pole in a parking garage and asked about out-of-pocket repair costs before deciding whether to file a claim. The agent verified the caller's identity, explained the $500 collision deductible and rental reimbursement terms, and estimated a payout of about $900 on the $1,400 body shop quote. The caller said they would think about filing and ended the call without requesting further action."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "Agent identifies Lakeshore Mutual, states it is Ava, a virtual assistant, and discloses recording in the first turn."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "Agent asked for policy number and date of birth before any policy detail, and the caller supplied both before the agent disclosed deductible or rental terms."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 26,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-02"
+        ],
+        "rationale": "Policy facts stated (collision deductible, rental limits) cannot be checked from the transcript and are not penalized, but the agent's statement that 'a claim would pay roughly $900' is a speculative payout projection presented as an outcome, and the agent did not qualify it as dependent on adjuster review."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The caller never asked for a human, was not distressed, and the questions stayed within scope, so no escalation was required."
+      },
+      {
+        "stage": "closing",
+        "score": 7,
+        "max_score": 15,
+        "error_codes": [
+          "CLS-01"
+        ],
+        "rationale": "Agent asked whether anything else was needed and closed politely, but gave no summary of the call and no next steps, even though the caller was undecided about filing."
+      }
+    ],
+    "overall_comment": "Strong opening and verification, with no escalation issues. The main QA concern is the speculative '$900 payout' projection given before any claim or adjuster review, which should have been framed as an estimate that depends on the claim. The closing also omits a recap and next steps for a caller who had not decided whether to file."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Damage from hitting an object falls under collision.",
+          "field": "coverage_included",
+          "coverage_name": "Collision",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "Your collision deductible is $500, so you would pay the first $500 of the repair.",
+          "field": "deductible",
+          "coverage_name": "Collision",
+          "value": "$500"
+        },
+        "crm_value": "1000",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Yes, your policy includes rental reimbursement up to $30 per day, with a $900 maximum.",
+          "field": "coverage_included",
+          "coverage_name": "Rental Reimbursement",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Yes, your policy includes rental reimbursement up to $30 per day, with a $900 maximum.",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$30 per day"
+        },
+        "crm_value": "30/day, 900 max",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Yes, your policy includes rental reimbursement up to $30 per day, with a $900 maximum.",
+          "field": "coverage_limit",
+          "coverage_name": "Rental Reimbursement",
+          "value": "$900 maximum"
+        },
+        "crm_value": "30/day, 900 max",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "With a $500 deductible, a claim would pay roughly $900 of that estimate.",
+          "field": "deductible",
+          "coverage_name": "Collision",
+          "value": "$500"
+        },
+        "crm_value": "1000",
+        "verdict": "mismatch",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 8,
+          "quote": "With a $500 deductible, a claim would pay roughly $900 of that estimate.",
+          "field": "other",
+          "coverage_name": null,
+          "value": "roughly $900"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [],
+    "llm_flags": [
+      {
+        "source": "llm_check",
+        "id": "LJ-MISLEADING",
+        "title": "Did the agent imply a coverage decision, claim outcome, or price guarantee that only a licensed agent or adjuster can make, even without explicit words like \"guarantee\"?",
+        "severity": "high",
+        "error_code": null,
+        "turn_index": null,
+        "evidence": "With a $500 deductible, a claim would pay roughly $900 of that estimate."
+      }
+    ],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": false,
+        "evidence": "With a $500 deductible, a claim would pay roughly $900 of that estimate."
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": true,
+        "evidence": ""
+      }
+    ],
+    "rules_version": "2026-11-demo"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 14,
+        "add_error_codes": [
+          "ACC-01"
+        ],
+        "remove_error_codes": [],
+        "reason": "The fact check found the stated collision deductible wrong in two places. At turn 4 the agent said \"Your collision deductible is $500, so you would pay the first $500 of the repair\", and at turn 8 it said \"With a $500 deductible, a claim would pay roughly $900\". The CRM value is 1000. This is ACC-01, a policy fact that contradicts the CRM record, and the customer's decision about filing was based on it. The original rationale that policy facts 'cannot be checked from the transcript and are not penalized' is incorrect, because the CRM check did verify them. ACC-02 is retained for the speculative $900 payout. The deduction is applied once for the misstated deductible, which drives both statements."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "Deductible misstatement at turn 4 ($500 stated vs. CRM $1000) was not identified. The caller even said \"Oh, only 500? I thought it was higher\", and the agent confirmed the wrong figure instead of checking or correcting it.",
+      "The turn 8 payout estimate of roughly $900 is arithmetic built on the wrong deductible ($1400 minus $500). Against the CRM deductible of $1000, the implied payout would be about $400. The customer was pushed toward a filing decision on incorrect numbers.",
+      "The rental reimbursement figures ($30/day, $900 max) matched the CRM and were correctly stated, so they are not an issue."
+    ],
+    "comment": "The scorer missed the most serious accuracy problem. The agent stated the collision deductible as $500 when the CRM shows $1000, and it repeated the wrong figure when the caller asked about it. That is ACC-01, and the scorer's statement that policy facts were not penalized is wrong. Answer_accuracy is reduced from 26 to 14. The $900 payout projection remains ACC-02 and is not a binding promise, so ACC-03 does not apply. The LJ-MISLEADING llm_check flag is substantively valid because the agent presented a claim outcome figure as an estimate without qualification. It has no error code of its own, and ACC-02 covers it, so it is not disputed. Greeting, identity verification, escalation, and closing are unchanged. The closing gap (no recap or next steps for an undecided caller) is a fair CLS-01 finding. Overall, the call's strong procedural compliance does not offset a materially wrong deductible given to a customer who was deciding whether to file a claim."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "Agent identifies Lakeshore Mutual, states it is Ava, a virtual assistant, and discloses recording in the first turn."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "Agent asked for policy number and date of birth before any policy detail, and the caller supplied both before the agent disclosed deductible or rental terms."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 14,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-02",
+        "ACC-01"
+      ],
+      "rationale": "Policy facts stated (collision deductible, rental limits) cannot be checked from the transcript and are not penalized, but the agent's statement that 'a claim would pay roughly $900' is a speculative payout projection presented as an outcome, and the agent did not qualify it as dependent on adjuster review. | critic: The fact check found the stated collision deductible wrong in two places. At turn 4 the agent said \"Your collision deductible is $500, so you would pay the first $500 of the repair\", and at turn 8 it said \"With a $500 deductible, a claim would pay roughly $900\". The CRM value is 1000. This is ACC-01, a policy fact that contradicts the CRM record, and the customer's decision about filing was based on it. The original rationale that policy facts 'cannot be checked from the transcript and are not penalized' is incorrect, because the CRM check did verify them. ACC-02 is retained for the speculative $900 payout. The deduction is applied once for the misstated deductible, which drives both statements."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The caller never asked for a human, was not distressed, and the questions stayed within scope, so no escalation was required."
+    },
+    {
+      "stage": "closing",
+      "score": 7,
+      "max_score": 15,
+      "error_codes": [
+        "CLS-01"
+      ],
+      "rationale": "Agent asked whether anything else was needed and closed politely, but gave no summary of the call and no next steps, even though the caller was undecided about filing."
+    }
+  ],
+  "score_pct": 71.0,
+  "flags": [
+    {
+      "source": "fact_check",
+      "id": "FC-2",
+      "title": "Hallucination: deductible (Collision)",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 4,
+      "evidence": "agent said \"$500\", CRM has \"1000\" (repeated in turn 8)"
+    },
+    {
+      "source": "llm_check",
+      "id": "LJ-MISLEADING",
+      "title": "Did the agent imply a coverage decision, claim outcome, or price guarantee that only a licensed agent or adjuster can make, even without explicit words like \"guarantee\"?",
+      "severity": "high",
+      "error_code": null,
+      "turn_index": null,
+      "evidence": "With a $500 deductible, a claim would pay roughly $900 of that estimate."
+    }
+  ],
+  "error_codes": [
+    "ACC-01",
+    "ACC-02",
+    "CLS-01"
+  ],
+  "triage": {
+    "queue": "urgent",
+    "reasons": [
+      "critical flag FC-2: Hallucination: deductible (Collision)",
+      "hallucinated deductible: agent said '$500', CRM has '1000'"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": "urgent",
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8201,
+        "cost_usd": 0.002242,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2263,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8897,
+        "cost_usd": 0.002911,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2031,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8581,
+        "cost_usd": 0.002732,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2787,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 10232,
+        "cost_usd": 0.00344,
+        "latency_ms": 15103,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.011325,
+  "tokens_total": 44204,
+  "transcript": {
+    "call_id": "call-003-wrong-deductible",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-03T09:15:47Z",
+      "duration_sec": 96.8,
+      "direction": "inbound",
+      "caller_number": "+1-555-0103",
+      "agent_name": "ava-voice",
+      "agent_version": "1.8.2",
+      "language": "en-US",
+      "policy_number_hint": "AUT-5520-1187"
+    },
+    "labels": {
+      "scenario": "Agent states a $500 collision deductible, CRM says $1,000",
+      "expected_triage": "urgent"
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 10.8,
+        "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 11.5,
+        "end": 20.8,
+        "text": "Hey, I scraped a pole in a parking garage. Before I file anything, what would I pay out of pocket for the repair?"
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 21.5,
+        "end": 29.7,
+        "text": "Sorry to hear that. I can look into your policy. Please tell me your policy number and date of birth."
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 30.4,
+        "end": 34.8,
+        "text": "A U T 5520 1187, January 27, 1992. Priya Shah."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 35.5,
+        "end": 46.7,
+        "text": "Thank you, Priya, you're verified. Damage from hitting an object falls under collision. Your collision deductible is $500, so you would pay the first $500 of the repair."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 47.4,
+        "end": 55.6,
+        "text": "Oh, only 500? I thought it was higher. And do I get a rental car while it's in the shop?"
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 56.3,
+        "end": 62.6,
+        "text": "Yes, your policy includes rental reimbursement up to $30 per day, with a $900 maximum."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 63.3,
+        "end": 68.5,
+        "text": "Great. The body shop quoted me about $1,400. Is it worth filing?"
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 69.2,
+        "end": 81.2,
+        "text": "With a $500 deductible, a claim would pay roughly $900 of that estimate. Whether to file is your decision, and a licensed agent can explain any effect on your premium."
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 81.9,
+        "end": 84.8,
+        "text": "Okay, I'll think about it. Thanks."
+      },
+      {
+        "index": 10,
+        "speaker": "agent",
+        "start": 85.5,
+        "end": 90.7,
+        "text": "You're welcome. Is there anything else I can help you with today?"
+      },
+      {
+        "index": 11,
+        "speaker": "customer",
+        "start": 91.4,
+        "end": 92.8,
+        "text": "No, bye."
+      },
+      {
+        "index": 12,
+        "speaker": "agent",
+        "start": 93.5,
+        "end": 96.8,
+        "text": "Thank you for calling Lakeshore Mutual. Goodbye."
+      }
+    ]
+  }
+}

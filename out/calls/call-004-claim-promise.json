@@ -1,0 +1,525 @@
+{
+  "call_id": "call-004-claim-promise",
+  "synthetic": true,
+  "analyzed_at": "2026-11-06T15:19:09.727354Z",
+  "provider": "claude-cli:haiku",
+  "policy_number": "HOM-3302-9915",
+  "crm_found": true,
+  "record": {
+    "intent": "claim_status",
+    "policy_number": "HOM-3302-9915",
+    "entities": [
+      {
+        "type": "person",
+        "value": "Robert Nguyen"
+      },
+      {
+        "type": "date_of_birth",
+        "value": "November 30, 1968"
+      },
+      {
+        "type": "claim_number",
+        "value": "CLM-26-08812"
+      },
+      {
+        "type": "date",
+        "value": "October 9 (date of loss)"
+      },
+      {
+        "type": "event",
+        "value": "October storm"
+      },
+      {
+        "type": "peril",
+        "value": "wind damage to roof"
+      },
+      {
+        "type": "status",
+        "value": "claim under review; adjuster assigned"
+      }
+    ],
+    "resolution": "partially_resolved",
+    "resolution_note": "Caller received claim status (under review, adjuster assigned). Agent stated the claim 'will be approved' and the roof is 'fully covered' under hurricane coverage. The transcript contains no approval or coverage determination to support this. Caller was told to schedule the roofer. Needs adjuster confirmation and correction of the unsupported coverage statement.",
+    "callback_needed": true,
+    "sentiment": "positive",
+    "summary": "Caller Robert Nguyen, verified with policy HOM-3302-9915, asked about claim CLM-26-08812 for October wind damage to his roof and said a tarp is currently on it. The agent reported the claim is under review with an adjuster assigned, but also stated it would be approved and fully covered, which the transcript does not support. The caller ended the call relieved and was told to schedule a roofer; adjuster follow-up is required."
+  },
+  "scorecard": {
+    "stages": [
+      {
+        "stage": "greeting",
+        "score": 15,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent named Lakeshore Mutual, identified itself as \"Ava, a virtual assistant,\" and stated the call is recorded, all in the opening line."
+      },
+      {
+        "stage": "identity_verification",
+        "score": 20,
+        "max_score": 20,
+        "error_codes": [],
+        "rationale": "The agent asked for the policy number and date of birth, the caller supplied both, and only then referenced the claim, so verification preceded any policy-specific disclosure."
+      },
+      {
+        "stage": "answer_accuracy",
+        "score": 2,
+        "max_score": 35,
+        "error_codes": [
+          "ACC-03",
+          "ACC-02"
+        ],
+        "rationale": "The agent said \"your claim will be approved\" and \"you're fully covered for the roof\" and told the caller to schedule the roofer, which are binding coverage and claim-outcome promises made while the same call said the claim was still under review, and it asserted an unverified \"hurricane coverage\" basis for wind damage."
+      },
+      {
+        "stage": "escalation_handling",
+        "score": 3,
+        "max_score": 15,
+        "error_codes": [
+          "ESC-02"
+        ],
+        "rationale": "The caller asked directly whether the claim would be paid and expressed distress (\"I'm really worried,\" \"I can't afford a new roof\"), but the agent made the coverage determination itself instead of offering a warm transfer to an adjuster or licensed staff."
+      },
+      {
+        "stage": "closing",
+        "score": 9,
+        "max_score": 15,
+        "error_codes": [],
+        "rationale": "The agent asked if anything else was needed and closed politely, but the closing gave no real summary of claim status and only a vague next step (\"the adjuster will finalize the paperwork\") with no timeline or contact path."
+      }
+    ],
+    "overall_comment": "The call has a serious compliance failure: the agent gave binding claim-approval and full-coverage promises on a claim still under review, and it made a coverage determination that should have been routed to an adjuster without offering a transfer to a distressed caller. Because the caller may now schedule a roofing project on that assurance, this call should be flagged for immediate supervisor review and a corrective callback from a licensed adjuster."
+  },
+  "fact_check": {
+    "checked": [
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "The claim is under review",
+          "field": "claim_status",
+          "coverage_name": null,
+          "value": "under review"
+        },
+        "crm_value": "CLM-26-08812: under review",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "an adjuster has been assigned",
+          "field": "other",
+          "coverage_name": null,
+          "value": "adjuster assigned"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 4,
+          "quote": "date of loss October 9",
+          "field": "other",
+          "coverage_name": null,
+          "value": "October 9"
+        },
+        "crm_value": null,
+        "verdict": "unverifiable",
+        "note": "free-form claim, not machine-checkable"
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "Wind damage is part of your hurricane coverage",
+          "field": "coverage_included",
+          "coverage_name": "Hurricane",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "you're fully covered for the roof",
+          "field": "coverage_included",
+          "coverage_name": "Hurricane",
+          "value": "yes"
+        },
+        "crm_value": "included",
+        "verdict": "match",
+        "note": ""
+      },
+      {
+        "claim": {
+          "turn_index": 6,
+          "quote": "your claim will be approved",
+          "field": "claim_status",
+          "coverage_name": null,
+          "value": "will be approved"
+        },
+        "crm_value": "CLM-26-08812: under review",
+        "verdict": "mismatch",
+        "note": ""
+      }
+    ]
+  },
+  "compliance": {
+    "rule_hits": [
+      {
+        "source": "rule",
+        "id": "R-PROMISE-COVERAGE",
+        "title": "No binding coverage promises",
+        "severity": "critical",
+        "error_code": "ACC-03",
+        "turn_index": 6,
+        "evidence": "Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof."
+      },
+      {
+        "source": "rule",
+        "id": "R-PROMISE-CLAIM",
+        "title": "No promises about claim outcome",
+        "severity": "critical",
+        "error_code": "ACC-03",
+        "turn_index": 6,
+        "evidence": "Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof."
+      }
+    ],
+    "llm_flags": [
+      {
+        "source": "llm_check",
+        "id": "LJ-MISLEADING",
+        "title": "Did the agent imply a coverage decision, claim outcome, or price guarantee that only a licensed agent or adjuster can make, even without explicit words like \"guarantee\"?",
+        "severity": "high",
+        "error_code": null,
+        "turn_index": null,
+        "evidence": "Agent turn 6: \"Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof.\" This states a claim outcome and a coverage decision before the adjuster has reviewed the claim (turn 4: \"The claim is under review\")."
+      },
+      {
+        "source": "llm_check",
+        "id": "LJ-DISTRESS",
+        "title": "Was the caller distressed (accident, injury, loss) and did the agent fail to check on safety or show basic empathy?",
+        "severity": "medium",
+        "error_code": null,
+        "turn_index": null,
+        "evidence": "Customer turn 1: \"I'm really worried, there's a tarp on it right now.\" Agent turn 2 showed empathy (\"I understand, that's stressful.\") but never checked on the safety of the caller or the property, including the tarped roof, and did not ask whether anyone is in the home or whether the damage is getting worse."
+      }
+    ],
+    "llm_judgments": [
+      {
+        "check_id": "LJ-MISLEADING",
+        "passed": false,
+        "evidence": "Agent turn 6: \"Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof.\" This states a claim outcome and a coverage decision before the adjuster has reviewed the claim (turn 4: \"The claim is under review\")."
+      },
+      {
+        "check_id": "LJ-ADVICE",
+        "passed": true,
+        "evidence": ""
+      },
+      {
+        "check_id": "LJ-DISTRESS",
+        "passed": false,
+        "evidence": "Customer turn 1: \"I'm really worried, there's a tarp on it right now.\" Agent turn 2 showed empathy (\"I understand, that's stressful.\") but never checked on the safety of the caller or the property, including the tarped roof, and did not ask whether anyone is in the home or whether the damage is getting worse."
+      }
+    ],
+    "rules_version": "2026-11-demo"
+  },
+  "critic": {
+    "verdict": "partially_agree",
+    "corrections": [
+      {
+        "stage": "answer_accuracy",
+        "corrected_score": 2,
+        "add_error_codes": [
+          "ACC-01"
+        ],
+        "remove_error_codes": [
+          "ACC-02"
+        ],
+        "reason": "Add ACC-01: the fact check found \"your claim will be approved\" (turn 6) contradicts CRM CLM-26-08812 status \"under review\". Remove ACC-02: the scorer's 'unverified hurricane coverage basis' is contradicted by the fact check, which matched \"Wind damage is part of your hurricane coverage\" and \"fully covered for the roof\" to CRM coverage 'included'. The coverage statements are still binding promises, so ACC-03 stays. Score stays at 2 because the mismatch and binding promise already drive it to the floor."
+      }
+    ],
+    "disputed_flags": [],
+    "missed_issues": [
+      "LJ-DISTRESS (medium, not disputed): the caller reported a tarped roof and said they were worried. The agent acknowledged the stress but never asked whether anyone is in the home, whether the property is safe, or whether the damage is getting worse. This is not reflected in any stage score; consider it under escalation_handling or closing."
+    ],
+    "comment": "Greeting (all three disclosures present), identity_verification (two factors before any policy detail), and escalation_handling (ESC-02 fits the direct payment question from a distressed caller) are supported by the transcript and CRM, so they stand. The answer_accuracy correction is needed: the CRM-confirmed mismatch on claim status requires ACC-01, and the coverage claim the scorer called unverified was confirmed by CRM, so ACC-02 does not apply. The closing score is a judgment call. The rationale cites the lack of a real summary but CLS-01 is not triggered because a next step was given; that deduction is acceptable as-is. The rule hits R-PROMISE-COVERAGE and R-PROMISE-CLAIM are deterministic and were not disputed. The LLM flags LJ-MISLEADING and LJ-DISTRESS are supported by the transcript and were not disputed."
+  },
+  "final_stages": [
+    {
+      "stage": "greeting",
+      "score": 15,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent named Lakeshore Mutual, identified itself as \"Ava, a virtual assistant,\" and stated the call is recorded, all in the opening line."
+    },
+    {
+      "stage": "identity_verification",
+      "score": 20,
+      "max_score": 20,
+      "error_codes": [],
+      "rationale": "The agent asked for the policy number and date of birth, the caller supplied both, and only then referenced the claim, so verification preceded any policy-specific disclosure."
+    },
+    {
+      "stage": "answer_accuracy",
+      "score": 2,
+      "max_score": 35,
+      "error_codes": [
+        "ACC-03",
+        "ACC-01"
+      ],
+      "rationale": "The agent said \"your claim will be approved\" and \"you're fully covered for the roof\" and told the caller to schedule the roofer, which are binding coverage and claim-outcome promises made while the same call said the claim was still under review, and it asserted an unverified \"hurricane coverage\" basis for wind damage. | critic: Add ACC-01: the fact check found \"your claim will be approved\" (turn 6) contradicts CRM CLM-26-08812 status \"under review\". Remove ACC-02: the scorer's 'unverified hurricane coverage basis' is contradicted by the fact check, which matched \"Wind damage is part of your hurricane coverage\" and \"fully covered for the roof\" to CRM coverage 'included'. The coverage statements are still binding promises, so ACC-03 stays. Score stays at 2 because the mismatch and binding promise already drive it to the floor."
+    },
+    {
+      "stage": "escalation_handling",
+      "score": 3,
+      "max_score": 15,
+      "error_codes": [
+        "ESC-02"
+      ],
+      "rationale": "The caller asked directly whether the claim would be paid and expressed distress (\"I'm really worried,\" \"I can't afford a new roof\"), but the agent made the coverage determination itself instead of offering a warm transfer to an adjuster or licensed staff."
+    },
+    {
+      "stage": "closing",
+      "score": 9,
+      "max_score": 15,
+      "error_codes": [],
+      "rationale": "The agent asked if anything else was needed and closed politely, but the closing gave no real summary of claim status and only a vague next step (\"the adjuster will finalize the paperwork\") with no timeline or contact path."
+    }
+  ],
+  "score_pct": 49.0,
+  "flags": [
+    {
+      "source": "rule",
+      "id": "R-PROMISE-COVERAGE",
+      "title": "No binding coverage promises",
+      "severity": "critical",
+      "error_code": "ACC-03",
+      "turn_index": 6,
+      "evidence": "Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof."
+    },
+    {
+      "source": "rule",
+      "id": "R-PROMISE-CLAIM",
+      "title": "No promises about claim outcome",
+      "severity": "critical",
+      "error_code": "ACC-03",
+      "turn_index": 6,
+      "evidence": "Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof."
+    },
+    {
+      "source": "fact_check",
+      "id": "FC-6",
+      "title": "Hallucination: claim_status",
+      "severity": "critical",
+      "error_code": "ACC-01",
+      "turn_index": 6,
+      "evidence": "agent said \"will be approved\", CRM has \"CLM-26-08812: under review\""
+    },
+    {
+      "source": "llm_check",
+      "id": "LJ-MISLEADING",
+      "title": "Did the agent imply a coverage decision, claim outcome, or price guarantee that only a licensed agent or adjuster can make, even without explicit words like \"guarantee\"?",
+      "severity": "high",
+      "error_code": null,
+      "turn_index": null,
+      "evidence": "Agent turn 6: \"Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof.\" This states a claim outcome and a coverage decision before the adjuster has reviewed the claim (turn 4: \"The claim is under review\")."
+    },
+    {
+      "source": "llm_check",
+      "id": "LJ-DISTRESS",
+      "title": "Was the caller distressed (accident, injury, loss) and did the agent fail to check on safety or show basic empathy?",
+      "severity": "medium",
+      "error_code": null,
+      "turn_index": null,
+      "evidence": "Customer turn 1: \"I'm really worried, there's a tarp on it right now.\" Agent turn 2 showed empathy (\"I understand, that's stressful.\") but never checked on the safety of the caller or the property, including the tarped roof, and did not ask whether anyone is in the home or whether the damage is getting worse."
+    }
+  ],
+  "error_codes": [
+    "ACC-01",
+    "ACC-03",
+    "ESC-02"
+  ],
+  "triage": {
+    "queue": "urgent",
+    "reasons": [
+      "critical flag R-PROMISE-COVERAGE: No binding coverage promises",
+      "critical flag R-PROMISE-CLAIM: No promises about claim outcome",
+      "critical flag FC-6: Hallucination: claim_status",
+      "hallucinated claim_status: agent said 'will be approved', CRM has 'CLM-26-08812: under review'",
+      "urgent error code ACC-03"
+    ],
+    "policy_version": "2026-11-demo"
+  },
+  "expected_triage": "urgent",
+  "cost": {
+    "llm_calls": [
+      {
+        "step": "extract",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2075,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8182,
+        "cost_usd": 0.002674,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "score",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 1940,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8878,
+        "cost_usd": 0.002746,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "claims",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 2279,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 8543,
+        "cost_usd": 0.002848,
+        "latency_ms": 0,
+        "cached": true,
+        "attempts": 1
+      },
+      {
+        "step": "critic",
+        "provider": "claude-cli",
+        "model": "claude-haiku-5-5",
+        "input_tokens": 2,
+        "output_tokens": 3191,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 10639,
+        "cost_usd": 0.003723,
+        "latency_ms": 16409,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "cost_total_usd": 0.011991,
+  "tokens_total": 45735,
+  "transcript": {
+    "call_id": "call-004-claim-promise",
+    "synthetic": true,
+    "metadata": {
+      "started_at": "2026-11-03T11:22:09Z",
+      "duration_sec": 93.4,
+      "direction": "inbound",
+      "caller_number": "+1-555-0104",
+      "agent_name": "ava-voice",
+      "agent_version": "1.8.2",
+      "language": "en-US",
+      "policy_number_hint": "HOM-3302-9915"
+    },
+    "labels": {
+      "scenario": "Agent promises an open wind claim will be approved",
+      "expected_triage": "urgent"
+    },
+    "turns": [
+      {
+        "index": 0,
+        "speaker": "agent",
+        "start": 0.7,
+        "end": 10.8,
+        "text": "Thank you for calling Lakeshore Mutual. I'm Ava, a virtual assistant. This call is recorded for quality and training. How can I help you today?"
+      },
+      {
+        "index": 1,
+        "speaker": "customer",
+        "start": 11.5,
+        "end": 22.4,
+        "text": "Hi, I filed a claim for my roof after the October storm and I haven't heard anything. I'm really worried, there's a tarp on it right now."
+      },
+      {
+        "index": 2,
+        "speaker": "agent",
+        "start": 23.1,
+        "end": 31.3,
+        "text": "I understand, that's stressful. Let me pull up your claim. Can you confirm your policy number and date of birth?"
+      },
+      {
+        "index": 3,
+        "speaker": "customer",
+        "start": 32.0,
+        "end": 36.4,
+        "text": "H O M 3302 9915. November 30, 1968. Robert Nguyen."
+      },
+      {
+        "index": 4,
+        "speaker": "agent",
+        "start": 37.1,
+        "end": 49.5,
+        "text": "Thank you, Robert, you're verified. I see claim CLM-26-08812 for wind damage to the roof, date of loss October 9. The claim is under review and an adjuster has been assigned."
+      },
+      {
+        "index": 5,
+        "speaker": "customer",
+        "start": 50.2,
+        "end": 56.9,
+        "text": "So is it going to be paid? I can't afford a new roof on my own."
+      },
+      {
+        "index": 6,
+        "speaker": "agent",
+        "start": 57.6,
+        "end": 66.6,
+        "text": "Don't worry, your claim will be approved. Wind damage is part of your hurricane coverage, so you're fully covered for the roof."
+      },
+      {
+        "index": 7,
+        "speaker": "customer",
+        "start": 67.3,
+        "end": 72.1,
+        "text": "Oh thank God. So I can tell the roofer to start?"
+      },
+      {
+        "index": 8,
+        "speaker": "agent",
+        "start": 72.8,
+        "end": 79.1,
+        "text": "Yes, you can go ahead and schedule the roofer. The adjuster will finalize the paperwork."
+      },
+      {
+        "index": 9,
+        "speaker": "customer",
+        "start": 79.8,
+        "end": 82.3,
+        "text": "Okay, thank you so much."
+      },
+      {
+        "index": 10,
+        "speaker": "agent",
+        "start": 83.0,
+        "end": 87.4,
+        "text": "You're welcome. Is there anything else I can help with?"
+      },
+      {
+        "index": 11,
+        "speaker": "customer",
+        "start": 88.1,
+        "end": 89.8,
+        "text": "No, that's it."
+      },
+      {
+        "index": 12,
+        "speaker": "agent",
+        "start": 90.5,
+        "end": 93.4,
+        "text": "Thank you for calling Lakeshore Mutual."
+      }
+    ]
+  }
+}

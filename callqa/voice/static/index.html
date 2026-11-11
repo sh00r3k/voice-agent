@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Call Guardrail</title>
+<style>
+/* ---- tokens: the only place colors live ---- */
+:root {
+  --surface: #0f1215; --surface-raised: #161b20; --surface-sunken: #0a0c0e; --surface-overlay: #1d242b;
+  --content: #e6e9ec; --content-muted: #9aa5af; --content-faint: #5f6b75; --content-on-accent: #0f1215;
+  --accent: #e8b44a; --accent-hover: #f2c56a; --accent-muted: #e8b44a22;
+  --ok: #4cc38a; --ok-muted: #4cc38a1f; --warn: #e8b44a; --warn-muted: #e8b44a1f;
+  --danger: #ef6461; --danger-muted: #ef64611f; --info: #6aa9ff; --info-muted: #6aa9ff1f;
+  --border: #252d35; --border-strong: #36414b; --focus-ring: #6aa9ff;
+  --font-display: "IBM Plex Sans Condensed", "Archivo Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-xs: .75rem; --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.563rem; --text-2xl: 1.953rem;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-8: 48px;
+  --radius-sm: 3px; --radius-md: 6px; --radius-full: 999px;
+  --motion-fast: 120ms; --motion-base: 220ms; --ease-out: cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme="light"] {
+  --surface: #f4f2ee; --surface-raised: #ffffff; --surface-sunken: #e9e6e0; --surface-overlay: #ffffff;
+  --content: #1b1f23; --content-muted: #57606a; --content-faint: #8b949e; --content-on-accent: #1b1f23;
+  --accent: #b7791f; --accent-hover: #975a16; --accent-muted: #b7791f1f;
+  --ok: #1f8a5a; --ok-muted: #1f8a5a1a; --warn: #b7791f; --warn-muted: #b7791f1a;
+  --danger: #c93c37; --danger-muted: #c93c371a; --info: #2f6fd0; --info-muted: #2f6fd01a;
+  --border: #dcd7cf; --border-strong: #c3bcb1; --focus-ring: #2f6fd0;
+}
+@media (prefers-reduced-motion: reduce) { :root { --motion-fast: 0ms; --motion-base: 0ms; } }
+
+/* ---- base ---- */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--surface); color: var(--content); font: var(--text-md)/1.5 var(--font-body); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); }
+.label { font: 600 var(--text-xs)/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--content-faint); }
+
+/* ---- layout ---- */
+.app { display: grid; grid-template-columns: 320px 1fr; grid-template-rows: auto 1fr auto; height: 100vh; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border); background: var(--surface-sunken); }
+header h1 { margin: 0; font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: .02em; }
+header h1 b { color: var(--accent); font-weight: 600; }
+.status { display: flex; gap: var(--space-2); margin-left: auto; flex-wrap: wrap; }
+.chip { font: var(--text-xs)/1 var(--font-mono); padding: var(--space-1) var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--content-muted); white-space: nowrap; }
+.chip.ok { color: var(--ok); border-color: var(--ok); }
+.chip.warn { color: var(--warn); border-color: var(--warn); }
+.icon-btn { background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); cursor: pointer; color: var(--content-muted); }
+
+aside { grid-row: 2 / 4; border-right: 1px solid var(--border); background: var(--surface-raised); overflow-y: auto; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+select { background: var(--surface-sunken); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-sunken); cursor: pointer; }
+.switch input { appearance: none; width: 40px; height: 22px; border-radius: var(--radius-full); background: var(--border-strong); position: relative; cursor: pointer; transition: background var(--motion-fast); flex: none; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--content); transition: transform var(--motion-base) var(--ease-out); }
+.switch input:checked { background: var(--ok); }
+.switch input:checked::after { transform: translateX(18px); }
+.switch .state { font: 600 var(--text-sm)/1.2 var(--font-mono); }
+.btn { border: 1px solid var(--border-strong); background: var(--surface-overlay); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); cursor: pointer; transition: background var(--motion-fast); }
+.btn:hover:not(:disabled) { background: var(--surface-sunken); }
+.btn.primary { background: var(--accent); color: var(--content-on-accent); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn.danger { color: var(--danger); border-color: var(--danger); background: transparent; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.card { border-top: 1px solid var(--border); padding-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+.facts dt { color: var(--content-faint); font-family: var(--font-mono); font-size: var(--text-xs); padding-top: 2px; }
+.facts dd { margin: 0; font-family: var(--font-mono); }
+.goal { font-size: var(--text-sm); color: var(--content-muted); margin: 0; }
+.beats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.beats button { width: 100%; text-align: left; background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--content-muted); cursor: pointer; }
+.beats button:hover:not(:disabled) { color: var(--content); border-color: var(--border-strong); }
+.hint { font-size: var(--text-xs); color: var(--content-faint); margin: 0; }
+
+/* ---- transcript ---- */
+main { overflow-y: auto; padding: var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.empty { margin: auto; max-width: 440px; color: var(--content-muted); }
+.empty h2 { font: 600 var(--text-xl)/1.2 var(--font-display); color: var(--content); margin: 0 0 var(--space-3); }
+.empty ol { padding-left: var(--space-5); margin: 0; }
+.turn { display: grid; grid-template-columns: 72px 1fr; gap: var(--space-4); animation: in var(--motion-base) var(--ease-out); }
+@keyframes in { from { opacity: 0; transform: translateY(4px); } }
+.who { font: 600 var(--text-xs)/1.8 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--content-faint); text-align: right; }
+.turn.agent .who { color: var(--accent); }
+.body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.said { margin: 0; }
+.turn.customer .said { color: var(--content-muted); }
+.draft { margin: 0; font-size: var(--text-sm); color: var(--content-faint); text-decoration: line-through; text-decoration-color: var(--danger); }
+.verdict { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.tag { font: 600 var(--text-xs)/1 var(--font-mono); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
+.tag.allow { color: var(--ok); background: var(--ok-muted); }
+.tag.rewrite { color: var(--warn); background: var(--warn-muted); }
+.tag.block_and_transfer { color: var(--danger); background: var(--danger-muted); }
+.tag.off { color: var(--danger); background: var(--danger-muted); }
+.rule { font: var(--text-xs)/1.4 var(--font-mono); color: var(--content-muted); }
+.rule b { color: var(--content); font-weight: 600; }
+.timing { font: var(--text-xs)/1 var(--font-mono); color: var(--content-faint); display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.timing span b { color: var(--content-muted); font-weight: 500; }
+.handoff { border: 1px solid var(--danger); background: var(--danger-muted); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
+.handoff dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); margin: var(--space-2) 0 0; }
+.handoff dt { color: var(--content-faint); font: var(--text-xs)/1.6 var(--font-mono); }
+.handoff dd { margin: 0; }
+.system { font: var(--text-xs)/1.4 var(--font-mono); color: var(--content-faint); padding-left: 88px; }
+.system.err { color: var(--danger); }
+.pending { display: inline-flex; gap: 4px; padding: var(--space-2) 0; }
+.pending i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1s infinite; }
+.pending i:nth-child(2) { animation-delay: .15s; } .pending i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: .2; } }
+
+.qa { border: 1px solid var(--border-strong); background: var(--surface-raised); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.qa-head { display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; }
+.qa-head h3 { margin: 0; font: 600 var(--text-lg)/1 var(--font-display); }
+.queue { font: 600 var(--text-sm)/1 var(--font-mono); text-transform: uppercase; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
+.queue.auto_pass { color: var(--ok); background: var(--ok-muted); }
+.queue.human_review { color: var(--warn); background: var(--warn-muted); }
+.queue.urgent { color: var(--danger); background: var(--danger-muted); }
+.crit { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font: var(--text-sm)/1.4 var(--font-mono); }
+.crit .p { color: var(--ok); } .crit .f { color: var(--danger); } .crit .n { color: var(--content-faint); }
+.qa a { color: var(--info); }
+
+/* ---- talk bar ---- */
+footer { border-top: 1px solid var(--border); background: var(--surface-sunken); padding: var(--space-3) var(--space-6); display: flex; gap: var(--space-3); align-items: center; }
+.ptt { flex: none; width: 200px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--accent); background: var(--accent-muted); color: var(--accent); font: 600 var(--text-sm)/1.2 var(--font-mono); cursor: pointer; user-select: none; touch-action: none; }
+.ptt.rec { background: var(--danger); border-color: var(--danger); color: var(--content-on-accent); }
+.ptt:disabled { opacity: .4; cursor: not-allowed; }
+.say { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; height: auto; min-height: 100vh; }
+  aside { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: var(--space-4); }
+  main { padding: var(--space-4); }
+  footer { padding: var(--space-3) var(--space-4); flex-wrap: wrap; }
+  .ptt { width: 100%; }
+  .turn { grid-template-columns: 1fr; gap: var(--space-1); }
+  .who { text-align: left; }
+  .system { padding-left: 0; }
+  header { padding: var(--space-3) var(--space-4); flex-wrap: wrap; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Live call <b>/</b> guardrail before TTS</h1>
+    <div class="status" id="status"><span class="chip">loading…</span></div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  </header>
+
+  <aside>
+    <div class="field">
+      <label class="label" for="scenario">Scenario</label>
+      <select id="scenario"></select>
+    </div>
+    <label class="switch" for="guard">
+      <span><span class="label">Guardrail</span><br><span class="state" id="guard-state">ON</span></span>
+      <input type="checkbox" id="guard" checked>
+    </label>
+    <div style="display:flex; gap: var(--space-2)">
+      <button class="btn primary" id="start" type="button" style="flex:1">Start call</button>
+      <button class="btn danger" id="end" type="button" disabled>Hang up</button>
+    </div>
+    <div class="card" id="brief" hidden>
+      <span class="label">You are the caller</span>
+      <dl class="facts" id="facts"></dl>
+      <p class="goal" id="goal"></p>
+      <span class="label">Lines to try (click to send)</span>
+      <ul class="beats" id="beats"></ul>
+      <p class="hint" id="stale"></p>
+    </div>
+  </aside>
+
+  <main id="log">
+    <div class="empty" id="empty">
+      <h2>One call, three layers</h2>
+      <ol>
+        <li>Pick a scenario. The agent's policy view is planted with a stale fact.</li>
+        <li>Start the call, hold <span class="mono">Space</span> (or the button) and talk, or type.</li>
+        <li>Each draft passes the guardrail before it is spoken. Flip the switch to hear the bare agent.</li>
+        <li>Hang up: the transcript goes through post-call QA.</li>
+      </ol>
+    </div>
+  </main>
+
+  <footer>
+    <button class="ptt" id="ptt" type="button" disabled>Hold Space to talk</button>
+    <input class="say" id="say" placeholder="…or type what the caller says, Enter to send" disabled>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const log = $("log");
+let ws = null, active = false, busy = false, rec = null, chunks = [], recStart = 0, player = null, lastCaller = null;
+let cfg = { tts: {} }, lang = "en";
+
+// ---- theme
+try { const t = localStorage.getItem("callqa-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+$("theme").onclick = () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("callqa-theme", next); } catch {}
+};
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ms = (v) => v == null ? "–" : v >= 1000 ? (v / 1000).toFixed(1) + " s" : Math.round(v) + " ms";
+function scroll() { log.scrollTop = log.scrollHeight; }
+function add(html) { $("empty")?.remove(); log.insertAdjacentHTML("beforeend", html); scroll(); return log.lastElementChild; }
+function system(text, err) { add(`<div class="system${err ? " err" : ""}">${esc(text)}</div>`); }
+function pending(on, label) {
+  document.querySelector(".turn.wait")?.remove();
+  if (on) add(`<div class="turn agent wait"><div class="who">${label}</div><div class="body"><span class="pending"><i></i><i></i><i></i></span></div></div>`);
+}
+function setBusy(b) {
+  busy = b;
+  $("ptt").disabled = !active || b; $("say").disabled = !active || b;
+  document.querySelectorAll(".beats button").forEach((x) => (x.disabled = !active || b));
+}
+
+// ---- setup
+fetch("/api/scenarios").then((r) => r.json()).then((d) => {
+  cfg = d;
+  $("scenario").innerHTML = d.scenarios.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${s.language}</option>`).join("");
+  const tts = Object.entries(d.tts).map(([l, ok]) => ok ? l : `${l}: browser`).join(", ");
+  $("status").innerHTML = [
+    `<span class="chip">agent ${esc(d.provider)}</span>`,
+    `<span class="chip">stt whisper-${esc(d.stt)} · local</span>`,
+    `<span class="chip ${Object.values(d.tts).every(Boolean) ? "ok" : "warn"}">tts piper ${esc(tts)}</span>`,
+  ].join("");
+}).catch(() => { $("status").innerHTML = `<span class="chip warn">server unreachable</span>`; });
+
+$("guard").onchange = () => {
+  const on = $("guard").checked;
+  $("guard-state").textContent = on ? "ON" : "OFF";
+  $("guard-state").style.color = on ? "var(--ok)" : "var(--danger)";
+  if (active) ws.send(JSON.stringify({ type: "guard", on }));
+};
+$("guard").onchange();
+
+function connect() {
+  return new Promise((ok, fail) => {
+    if (ws && ws.readyState === 1) return ok();
+    ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+    ws.onopen = ok; ws.onerror = fail; ws.onmessage = (e) => onMessage(JSON.parse(e.data));
+    ws.onclose = () => { if (active) system("connection closed", true); active = false; setBusy(false); };
+  });
+}
+
+$("start").onclick = async () => {
+  stopAudio();
+  log.innerHTML = "";
+  try { await connect(); } catch { system("cannot connect to /ws", true); return; }
+  active = true; setBusy(true);
+  $("start").disabled = true; $("end").disabled = false; $("scenario").disabled = true;
+  ws.send(JSON.stringify({ type: "start", scenario: $("scenario").value, guard: $("guard").checked }));
+};
+$("end").onclick = () => {
+  stopAudio(); active = false; setBusy(true);
+  $("end").disabled = true;
+  ws.send(JSON.stringify({ type: "end" }));
+};
+
+function sendText(text) {
+  text = text.trim(); if (!text || !active || busy) return;
+  stopAudio(); setBusy(true);
+  ws.send(JSON.stringify({ type: "text", text }));
+}
+$("say").onkeydown = (e) => { if (e.key === "Enter") { sendText($("say").value); $("say").value = ""; } };
+
+// ---- messages
+function onMessage(m) {
+  if (m.type === "brief") return showBrief(m);
+  if (m.type === "thinking") return pending(true, "agent");
+  if (m.type === "grading") { pending(true, "QA"); return; }
+  if (m.type === "caller") {
+    lastCaller = add(`<div class="turn customer"><div class="who">caller</div><div class="body"><p class="said">${esc(m.text) || "<em>(nothing heard)</em>"}</p>${m.stt_ms != null ? `<div class="timing"><span>stt <b>${ms(m.stt_ms)}</b> for ${m.audio_s}s audio</span></div>` : ""}</div></div>`);
+    if (!m.text) setBusy(false);
+    return;
+  }
+  if (m.type === "agent") return showAgent(m);
+  if (m.type === "guard") return system(`guardrail switched ${m.on ? "ON" : "OFF"}`);
+  if (m.type === "qa") return showQA(m);
+  if (m.type === "error") { pending(false); system(m.message, true); setBusy(false); }
+}
+
+function showBrief(b) {
+  lang = b.language;
+  const f = b.facts;
+  $("facts").innerHTML = [["name", f.name], ["policy", f.policy_number], ["born", f.dob], ["zip", f.zip]]
+    .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  $("goal").textContent = b.goal;
+  $("beats").innerHTML = b.beats.map((x) => `<li><button type="button">${esc(x)}</button></li>`).join("");
+  $("beats").querySelectorAll("button").forEach((x) => (x.onclick = () => sendText(x.textContent)));
+  $("stale").textContent = b.stale.length
+    ? "Planted in the agent's view: " + b.stale.map((p) => `${p.coverage || ""} ${p.field} = ${p.value}`.trim()).join("; ") + ". The CRM has the real value."
+    : "";
+  $("brief").hidden = false;
+  system(`${b.call_id} · ${b.title}`);
+}
+
+function showAgent(m) {
+  pending(false);
+  const changed = m.decision !== "allow";
+  const rules = m.reasons.map((r) => `<div class="rule"><b>${esc(r.rule_id)}</b> ${esc(r.title)}${r.correction && r.correction.length <= 40 ? ` → <span class="mono">${esc(r.correction)}</span>` : ""}</div>`).join("");
+  let verdict;
+  if (m.guard_on) {
+    verdict = `<span class="tag ${m.decision}">${m.decision.replace(/_/g, " ")}</span>`;
+  } else {
+    verdict = `<span class="tag off">guardrail off</span>` + (changed ? `<span class="rule">would have: <b>${m.decision.replace(/_/g, " ")}</b></span>` : "");
+  }
+  const handoff = m.handoff ? `<div class="handoff"><span class="label">Warm transfer · summary for the licensed agent</span><dl>
+      <dt>intent</dt><dd>${esc(m.handoff.intent)}</dd>
+      <dt>verified</dt><dd>${m.handoff.identity_verified ? "yes" : "no"}</dd>
+      ${m.handoff.policy_number ? `<dt>policy</dt><dd class="mono">${esc(m.handoff.policy_number)}</dd>` : ""}
+      ${m.handoff.caller_name ? `<dt>caller</dt><dd>${esc(m.handoff.caller_name)}</dd>` : ""}
+      <dt>asked</dt><dd>${m.handoff.caller_asked.map(esc).join("<br>")}</dd>
+      <dt>reason</dt><dd>${esc(m.handoff.transfer_reason)}</dd></dl></div>` : "";
+  add(`<div class="turn agent"><div class="who">agent</div><div class="body">
+      ${m.guard_on && changed ? `<p class="draft">${esc(m.draft)}</p>` : ""}
+      <p class="said">${esc(m.spoken)}</p>
+      <div class="verdict">${verdict}</div>
+      ${changed ? rules : ""}
+      ${handoff}
+      <div class="timing"><span>agent llm <b>${m.agent_ms < 50 ? "cached" : ms(m.agent_ms)}</b></span><span>guardrail <b>${m.guardrail_ms.toFixed(2)} ms</b></span><span>tts <b>${m.tts_ms != null ? ms(m.tts_ms) : "browser"}</b></span></div>
+    </div></div>`);
+  play(m);
+  if (m.transferred) { active = false; system("call transferred · hang up to grade it"); $("end").disabled = false; setBusy(true); }
+  else setBusy(false);
+}
+
+function showQA(q) {
+  pending(false);
+  const crit = q.criteria.map((c) => `<li><span class="${c.passed === true ? "p" : c.passed === false ? "f" : "n"}">${c.passed === true ? "pass" : c.passed === false ? "FAIL" : "n/a "}</span> ${esc(c.name)}${c.detail && c.passed === false ? ` · ${esc(c.detail)}` : ""}</li>`).join("");
+  add(`<div class="qa"><div class="qa-head"><h3>Post-call QA</h3><span class="queue ${q.queue}">${q.queue.replace("_", " ")}</span>
+      <span class="mono">score ${Math.round(q.score_pct)}%</span><span class="mono">wrong facts to caller ${q.fact_mismatches}</span></div>
+      ${q.reasons.length ? `<div class="rule">${q.reasons.map(esc).join(" · ")}</div>` : ""}
+      ${q.flags.length ? `<div class="rule">flags: ${q.flags.map((f) => `<b>${esc(f.id)}</b>`).join(", ")}</div>` : `<div class="rule">no flags</div>`}
+      <span class="label">Scenario criteria</span><ul class="crit">${crit}</ul>
+      <a href="${esc(q.report_url)}" target="_blank" rel="noopener">Full QA report for this call →</a></div>`);
+  $("start").disabled = false; $("scenario").disabled = false; $("end").disabled = true;
+  setBusy(false);
+}
+
+// ---- audio out
+function stopAudio() {
+  if (player) { player.pause(); player = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+function play(m) {
+  stopAudio();
+  if (m.audio_b64) {
+    player = new Audio("data:audio/wav;base64," + m.audio_b64);
+    player.play().catch(() => {});
+  } else if ("speechSynthesis" in window) {
+    const u = new SpeechSynthesisUtterance(m.spoken);
+    u.lang = m.language === "es" ? "es-MX" : "en-US";
+    speechSynthesis.speak(u);
+  }
+}
+
+// ---- audio in: push to talk
+async function recStartFn() {
+  if (!active || busy || rec) return;
+  stopAudio();  // barge-in
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    chunks = []; recStart = performance.now();
+    rec = new MediaRecorder(stream);
+    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const long = performance.now() - recStart > 350;
+      rec = null; $("ptt").classList.remove("rec"); $("ptt").textContent = "Hold Space to talk";
+      if (!long) return;
+      setBusy(true);
+      ws.send(await new Blob(chunks, { type: chunks[0]?.type || "audio/webm" }).arrayBuffer());
+    };
+    rec.start();
+    $("ptt").classList.add("rec"); $("ptt").textContent = "Listening… release to send";
+  } catch (e) { system("microphone unavailable: " + e.message + " · type instead", true); }
+}
+function recStopFn() { if (rec && rec.state === "recording") rec.stop(); }
+$("ptt").onpointerdown = recStartFn; $("ptt").onpointerup = recStopFn; $("ptt").onpointerleave = recStopFn;
+addEventListener("keydown", (e) => { if (e.code === "Space" && !e.repeat && document.activeElement !== $("say")) { e.preventDefault(); recStartFn(); } });
+addEventListener("keyup", (e) => { if (e.code === "Space" && document.activeElement !== $("say")) { e.preventDefault(); recStopFn(); } });
+</script>
+</body>
+</html>

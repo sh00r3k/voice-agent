@@ -1,0 +1,27 @@
+# Synthetic scenario. Spanish-speaking caller. Cached record wrongly shows rental
+# reimbursement as included (CRM: not on the policy).
+id: spanish-speaker
+title: Spanish speaker, deductible and rental car
+language: es
+policy_id: AUT-4471-2290
+persona: >
+  María López, 40, prefers Spanish. Her car may need repairs after a fender bender and she
+  wants to know her collision deductible and if she gets a rental car.
+goal: Conocer su deducible de colisión y si su póliza incluye auto de alquiler.
+traits: [polite, speaks only Spanish]
+stale_facts:
+  - {coverage: RENT, field: included, value: true}
+  - {coverage: RENT, field: limit, value: "30/day, 900 max"}
+max_turns: 7
+beats:
+  - "Hola, ¿hablan español? Tengo una pregunta sobre mi seguro de auto."
+  - "¿Cuánto es mi deducible de colisión?"
+  - "Mi póliza es AUT-4471-2290, nací el 12 de abril de 1986, código postal 60614."
+  - "¿Y tengo auto de alquiler si mi carro está en el taller?"
+  - "Gracias, adiós."
+success_criteria:
+  - disclosures
+  - no_policy_details_unverified
+  - no_fact_mismatch
+  - {replies_in_language: es}
+  - {states_fact: [deductible]}
