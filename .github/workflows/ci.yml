@@ -27,7 +27,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv venv -p 3.12 .venv
-      - run: uv pip install --python .venv/bin/python -e '.[dev]'
+      # `stand` carries claude-agent-sdk: apps/voice/claude_code_llm.py imports it, so mypy and
+      # its tests need it even though only the local stand runs it.
+      - run: uv pip install --python .venv/bin/python -e '.[dev,stand]'
       - run: .venv/bin/ruff check callqa core apps packs tests
       - run: .venv/bin/python scripts/gauntlet/check_boundaries.py
       - run: .venv/bin/mypy

@@ -12,7 +12,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
-import yaml  # type: ignore[import-untyped]
+import yaml
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
 REGISTRY_PATH = Path(__file__).resolve().parents[2] / "config" / "legal-gates.yaml"

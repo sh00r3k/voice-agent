@@ -16,7 +16,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-import yaml  # type: ignore[import-untyped]
+import yaml
 
 from apps.eval.claude_agent import ClaudeCodeAgent
 from core.sim.golden import (
